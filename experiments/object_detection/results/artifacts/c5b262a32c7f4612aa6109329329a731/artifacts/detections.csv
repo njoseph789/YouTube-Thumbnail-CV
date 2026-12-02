@@ -1,0 +1,128 @@
+image,model,prompt_category,label,score,x1,y1,x2,y2,x1_norm,y1_norm,x2_norm,y2_norm,img_w,img_h
+allenpan__LGD6ustR8Zs.jpg,tiny,people,head,0.53235,365.5,63.0,794.5,485.4,0.28558,0.08744,0.62073,0.67412,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,people,person,0.48593,148.6,62.6,990.1,716.4,0.11607,0.08690,0.77353,0.99507,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,people,hand,0.50564,799.9,366.8,988.7,632.9,0.62495,0.50945,0.77243,0.87909,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,people,hand,0.43963,147.5,438.7,298.5,710.8,0.11524,0.60925,0.23317,0.98728,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,people,basketball player,0.34778,149.0,62.7,990.5,716.2,0.11639,0.08713,0.77386,0.99471,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,people,woman,0.30033,149.7,62.4,991.0,715.9,0.11695,0.08669,0.77423,0.99435,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,accessories,baseball cap,0.36517,971.9,125.7,1049.9,208.6,0.75932,0.17454,0.82027,0.28968,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,accessories,helmet,0.33167,365.9,62.4,791.2,484.4,0.28586,0.08671,0.61810,0.67282,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,accessories,hard hat,0.28299,365.9,62.4,791.2,484.4,0.28586,0.08671,0.61810,0.67282,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,accessories,ear protection,0.33968,445.4,294.0,547.8,461.9,0.34801,0.40834,0.42794,0.64153,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,accessories,hard hat,0.31165,365.3,62.5,792.0,484.3,0.28537,0.08685,0.61877,0.67269,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,accessories,welding mask,0.30458,365.3,62.5,792.0,484.3,0.28537,0.08685,0.61877,0.67269,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,cartoon_characters,cartoon character,0.55256,148.3,60.7,992.4,713.9,0.11587,0.08432,0.77528,0.99149,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,cartoon_characters,cartoon character,0.25327,361.0,61.8,800.0,492.4,0.28206,0.08582,0.62501,0.68383,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,cartoon_characters,anime character,0.34403,361.0,61.8,800.0,492.4,0.28206,0.08582,0.62501,0.68383,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,cartoon_characters,emoji,0.45318,362.3,61.9,799.1,489.4,0.28303,0.08603,0.62431,0.67979,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,sports,basketball jersey,0.34925,274.7,397.7,878.1,716.7,0.21461,0.55236,0.68600,0.99547,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,sports,jersey,0.60709,274.7,397.7,878.1,716.7,0.21461,0.55236,0.68600,0.99547,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,sports,basketball jersey,0.64397,365.4,62.1,792.8,485.0,0.28543,0.08629,0.61937,0.67355,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,sports,team logo,0.45136,379.6,570.3,746.8,672.2,0.29657,0.79205,0.58344,0.93366,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,sports,basketball court,0.34675,6.7,8.0,1266.7,713.4,0.00525,0.01109,0.98958,0.99080,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,food,petri dish,0.33068,971.4,124.1,1050.1,209.3,0.75891,0.17232,0.82036,0.29075,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,food,burger,0.40642,364.7,61.7,793.5,485.0,0.28492,0.08564,0.61990,0.67361,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,food,petri dish,0.30670,752.7,73.0,935.3,183.9,0.58805,0.10143,0.73067,0.25544,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,food,petri dish,0.33716,751.7,43.3,937.2,185.2,0.58729,0.06011,0.73215,0.25722,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,alarm clock,0.69082,365.4,61.0,791.7,488.0,0.28546,0.08471,0.61849,0.67778,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,milk bottle,0.35696,1163.9,181.9,1191.9,218.0,0.90929,0.25263,0.93121,0.30274,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,circuit board,0.37784,2.3,1.6,412.3,446.5,0.00177,0.00226,0.32212,0.62016,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,video game console,0.37532,855.8,151.0,977.4,199.5,0.66859,0.20974,0.76363,0.27708,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,pegboard,0.31601,855.8,151.0,977.4,199.5,0.66859,0.20974,0.76363,0.27708,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,workbench,0.34004,4.8,381.9,1162.5,716.8,0.00378,0.53046,0.90817,0.99559,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,metal box,0.36836,937.1,505.5,1163.6,716.6,0.73211,0.70209,0.90906,0.99525,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,toolbox,0.25625,937.1,505.5,1163.6,716.6,0.73211,0.70209,0.90906,0.99525,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,3D printed part,0.30109,380.3,571.8,744.6,671.5,0.29712,0.79420,0.58169,0.93268,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,light bulb,0.35079,444.9,294.3,547.6,461.6,0.34757,0.40878,0.42780,0.64108,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,milk bottle,0.36396,971.7,125.1,1049.8,209.0,0.75913,0.17375,0.82013,0.29032,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,jars,0.30200,971.7,125.1,1049.8,209.0,0.75913,0.17375,0.82013,0.29032,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,tools_electronics,jars,0.38563,1162.8,181.6,1225.6,221.3,0.90847,0.25222,0.95751,0.30737,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,vehicles_structures,tree,0.49750,1084.5,87.9,1253.8,215.7,0.84725,0.12215,0.97955,0.29958,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,vehicles_structures,building,0.31659,5.0,4.2,1273.4,715.4,0.00390,0.00579,0.99488,0.99366,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,vehicles_structures,reservoir,0.31043,4.7,4.5,1273.2,715.9,0.00369,0.00619,0.99467,0.99431,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,mandalorian helmet,0.71395,364.4,61.6,792.4,485.4,0.28467,0.08559,0.61903,0.67411,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,armor suit,0.35431,274.5,399.0,876.0,715.5,0.21444,0.55411,0.68440,0.99373,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,iron man suit,0.50582,274.5,399.0,876.0,715.5,0.21444,0.55411,0.68440,0.99373,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,ice cube,0.44090,971.2,123.7,1050.0,210.2,0.75874,0.17181,0.82029,0.29196,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,money,0.29412,855.8,149.8,977.3,200.4,0.66856,0.20800,0.76354,0.27831,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,dollar bills,0.33685,855.8,149.8,977.3,200.4,0.66856,0.20800,0.76354,0.27831,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,green slime,0.36973,1083.0,85.1,1253.7,218.3,0.84611,0.11826,0.97948,0.30325,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,magnifying glass,0.44665,443.8,293.7,549.2,463.2,0.34671,0.40786,0.42904,0.64328,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,green slime,0.31657,1163.9,181.0,1193.5,218.8,0.90930,0.25132,0.93240,0.30390,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,weapons_effects,armor suit,0.32646,274.6,399.3,876.7,715.4,0.21457,0.55455,0.68496,0.99365,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,dragon ball character,0.59285,362.8,61.1,795.9,488.8,0.28341,0.08487,0.62178,0.67890,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,garbage bag,0.34199,799.0,42.3,909.5,93.3,0.62418,0.05871,0.71052,0.12957,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,garbage bag,0.34298,794.6,38.8,930.8,99.3,0.62081,0.05387,0.72722,0.13789,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,action figure,0.43376,148.2,60.9,997.7,713.0,0.11579,0.08455,0.77948,0.99026,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,trash can,0.39820,970.8,124.1,1050.7,210.2,0.75846,0.17230,0.82087,0.29192,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,squirtle,0.30298,442.7,292.9,550.5,462.9,0.34587,0.40674,0.43004,0.64298,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,pixel art,0.36183,8.4,10.8,1262.8,711.6,0.00660,0.01502,0.98656,0.98835,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,games_characters,garbage bag,0.32285,752.0,40.2,937.7,185.1,0.58750,0.05583,0.73257,0.25713,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,logos,nintendo switch,0.36554,853.9,152.4,972.7,201.5,0.66715,0.21168,0.75993,0.27982,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,logos,google logo,0.32986,361.7,60.1,793.8,487.7,0.28254,0.08351,0.62017,0.67734,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,logos,playstation logo,0.29199,361.7,60.1,793.8,487.7,0.28254,0.08351,0.62017,0.67734,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,logos,epic games logo,0.36216,377.0,568.0,748.9,672.1,0.29454,0.78887,0.58509,0.93347,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,logos,playstation logo,0.30305,361.8,60.6,793.5,487.7,0.28266,0.08418,0.61991,0.67743,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,overlays,border outline,0.34279,3.5,2.5,387.6,443.9,0.00275,0.00344,0.30278,0.61648,1280,720
+allenpan__LGD6ustR8Zs.jpg,tiny,overlays,speech bubble,0.31025,365.2,60.9,791.3,484.7,0.28533,0.08460,0.61818,0.67324,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,crowd of people,0.55231,9.1,4.5,1266.9,714.8,0.00709,0.00625,0.98975,0.99273,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,head,0.46578,729.4,11.9,1257.1,649.3,0.56984,0.01647,0.98207,0.90178,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,person,0.40746,557.6,8.6,1272.2,716.5,0.43565,0.01188,0.99389,0.99510,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,beard,0.43511,783.3,397.6,1132.0,647.9,0.61196,0.55223,0.88437,0.89989,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,basketball player,0.41574,558.0,8.2,1272.0,716.0,0.43592,0.01139,0.99378,0.99446,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,hair,0.42904,5.3,3.0,573.9,716.3,0.00417,0.00416,0.44837,0.99487,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,people,woman,0.35674,5.6,3.4,574.9,716.6,0.00441,0.00479,0.44917,0.99524,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,accessories,glasses,0.77542,740.5,279.3,1141.2,398.7,0.57854,0.38789,0.89157,0.55380,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,accessories,ear protection,0.30751,1128.0,308.3,1247.6,469.1,0.88125,0.42814,0.97465,0.65157,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,cartoon_characters,cartoon character,0.50071,557.7,8.7,1270.6,715.0,0.43573,0.01214,0.99266,0.99307,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,cartoon_characters,anime character,0.26929,557.7,8.7,1270.6,715.0,0.43573,0.01214,0.99266,0.99307,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,cartoon_characters,cartoon character,0.27574,5.8,3.1,575.4,715.1,0.00454,0.00428,0.44951,0.99320,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,cartoon_characters,anime character,0.48915,5.8,3.1,575.4,715.1,0.00454,0.00428,0.44951,0.99320,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,cartoon_characters,cartoon character,0.33622,6.1,3.6,576.0,715.0,0.00477,0.00505,0.44996,0.99307,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,cartoon_characters,emoji,0.37862,6.1,3.6,576.0,715.0,0.00477,0.00505,0.44996,0.99307,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,sports,basketball jersey,0.26123,558.9,518.6,1276.7,717.4,0.43668,0.72035,0.99741,0.99643,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,sports,jersey,0.54703,558.9,518.6,1276.7,717.4,0.43668,0.72035,0.99741,0.99643,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,sports,basketball court,0.39013,6.6,3.6,1271.7,715.1,0.00514,0.00498,0.99354,0.99324,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,sports,team logo,0.30585,5.0,2.9,579.8,713.9,0.00392,0.00407,0.45296,0.99158,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,sports,basketball jersey,0.30471,4.9,3.1,578.8,714.6,0.00384,0.00428,0.45219,0.99245,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,food,chicken nuggets,0.33698,846.1,466.4,993.8,505.1,0.66104,0.64781,0.77637,0.70156,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,food,cotton candy,0.32125,846.1,466.4,993.8,505.1,0.66104,0.64781,0.77637,0.70156,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,vehicles_structures,reservoir,0.32263,5.9,3.7,1273.4,715.0,0.00462,0.00513,0.99485,0.99305,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,weapons_effects,armor suit,0.35088,559.3,516.5,1275.4,716.6,0.43691,0.71743,0.99640,0.99529,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,weapons_effects,iron man suit,0.43186,559.3,516.5,1275.4,716.6,0.43691,0.71743,0.99640,0.99529,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,weapons_effects,magnifying glass,0.31054,737.5,273.1,1139.4,401.5,0.57616,0.37929,0.89017,0.55760,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,games_characters,pixel art,0.46449,9.0,4.9,1268.9,713.5,0.00705,0.00686,0.99136,0.99095,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,games_characters,garbage bag,0.30531,556.4,515.6,805.1,715.5,0.43466,0.71607,0.62902,0.99380,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,games_characters,action figure,0.35703,8.5,6.1,578.0,714.4,0.00666,0.00846,0.45160,0.99222,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,games_characters,action figure,0.39371,562.6,11.6,1271.0,714.4,0.43956,0.01605,0.99295,0.99225,1280,720
+Almost Friday TV___hkvBPBN6oA.jpg,tiny,logos,epic games logo,0.31357,45.6,552.2,617.5,682.8,0.03566,0.76696,0.48245,0.94828,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,crowd of people,0.54070,10.0,3.9,1269.5,714.5,0.00783,0.00547,0.99181,0.99234,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,beard,0.34435,836.6,558.4,1139.1,703.7,0.65359,0.77550,0.88991,0.97737,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,beard,0.31036,820.0,526.4,1157.9,703.7,0.64061,0.73115,0.90464,0.97733,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,basketball player,0.36468,681.7,4.7,1275.4,715.8,0.53256,0.00652,0.99642,0.99416,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,astronaut,0.26950,681.7,4.7,1275.4,715.8,0.53256,0.00652,0.99642,0.99416,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,head,0.26345,26.4,4.4,639.8,480.7,0.02063,0.00606,0.49982,0.66769,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,hair,0.30036,26.4,4.4,639.8,480.7,0.02063,0.00606,0.49982,0.66769,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,person,0.31812,5.9,3.7,641.5,715.8,0.00462,0.00518,0.50116,0.99412,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,beard,0.31883,802.4,444.4,1175.1,702.1,0.62687,0.61723,0.91801,0.97514,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,people,woman,0.33138,8.1,4.8,640.0,715.0,0.00631,0.00669,0.49997,0.99306,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,accessories,glasses,0.73189,787.4,261.3,1188.3,398.8,0.61513,0.36293,0.92838,0.55388,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,accessories,headphones,0.27697,43.6,215.8,153.2,441.3,0.03405,0.29979,0.11972,0.61286,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,accessories,ear protection,0.32193,43.6,215.8,153.2,441.3,0.03405,0.29979,0.11972,0.61286,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,cartoon_characters,cartoon character,0.37821,6.3,3.5,640.9,713.3,0.00490,0.00480,0.50073,0.99073,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,cartoon_characters,anime character,0.49586,6.3,3.5,640.9,713.3,0.00490,0.00480,0.50073,0.99073,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,cartoon_characters,cartoon character,0.46265,677.4,4.0,1273.3,715.0,0.52920,0.00562,0.99477,0.99303,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,cartoon_characters,anime character,0.41849,677.4,4.0,1273.3,715.0,0.52920,0.00562,0.99477,0.99303,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,cartoon_characters,cartoon character,0.32572,6.8,4.3,641.9,713.4,0.00532,0.00594,0.50148,0.99081,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,cartoon_characters,emoji,0.38893,6.8,4.3,641.9,713.4,0.00532,0.00594,0.50148,0.99081,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,sports,basketball court,0.39579,6.9,3.2,1271.5,714.8,0.00541,0.00442,0.99339,0.99271,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,sports,team logo,0.38305,88.0,550.2,722.4,675.3,0.06872,0.76412,0.56440,0.93794,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,sports,jersey,0.30074,733.3,638.6,1277.1,717.4,0.57288,0.88690,0.99772,0.99642,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,food,chicken nuggets,0.30809,342.7,436.9,473.0,497.8,0.26775,0.60674,0.36955,0.69144,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,food,oreo cookies,0.29326,342.7,436.9,473.0,497.8,0.26775,0.60674,0.36955,0.69144,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,food,cotton candy,0.27301,342.7,436.9,473.0,497.8,0.26775,0.60674,0.36955,0.69144,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,weapons_effects,magnifying glass,0.33010,784.4,255.9,1172.3,401.6,0.61282,0.35547,0.91587,0.55780,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,games_characters,pixel art,0.51280,10.2,4.7,1268.5,713.2,0.00800,0.00646,0.99104,0.99049,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,logos,epic games logo,0.34046,86.8,547.2,720.9,675.8,0.06778,0.75993,0.56322,0.93854,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,overlays,circle,0.28313,104.1,369.0,148.3,441.4,0.08132,0.51246,0.11590,0.61309,1280,720
+Almost Friday TV__P6EtEMbuF-k.jpg,tiny,overlays,sticker,0.31566,104.1,369.0,148.3,441.4,0.08132,0.51246,0.11590,0.61309,1280,720
