@@ -9,6 +9,7 @@ Open-vocabulary detectors (Grounding DINO tiny/base, OWLv2) run over the 100-ima
 |---|---|---|---|
 | **1** | `results/trial_1_all_labels/` | Every keyword in `prompts.KEYWORDS` (153) for every model. | tiny, base, owlv2 |
 | **2** | `results/trial_2_pruned_labels/` | Labels the EDA found redundant or unreliable are no longer searched for (`prompts.REMOVED_TRIAL2`): base 147 keywords, OWLv2 117. | base, owlv2 |
+| **3** | `results/trial_3_no_inner_boxes/` | Trial 2 detections with every box dropped that sits inside a larger box of the same model (`drop_inner_boxes.py`; at least 0.9 of its area inside, IoU below 0.8). No model rerun. | base, owlv2 |
 
 Trial 1 is the baseline and is never overwritten. Everything that differs between the trials is in
 `prompts.py` (`TRIALS`, `REMOVED_TRIAL2`, `keywords_for`, `prompts_for`); the scripts take `--trial 1|2`
@@ -88,3 +89,18 @@ Image-level mAP against `ground_truth.csv` (100 images; run on an Intel Arc B580
 - Per-keyword AP is in `results/<trial folder>/per_keyword_ap.csv`; annotated images are in
   `results/<trial folder>/annotated/` (`compare/` has base on the left and OWLv2 on the right in trial 2).
 
+
+## Trial 3 (inner boxes dropped)
+
+`python experiments/object_detection/drop_inner_boxes.py`, then `evaluate.py --trial 3` and `draw_boxes.py --trial 3`.
+
+| Trial 3 vs trial 2 | Base | OWLv2 |
+|---|---|---|
+| Boxes | 2003 -> 528 | 3930 -> 665 |
+| mAP, own keywords | 0.552 -> 0.411 | 0.739 -> 0.364 |
+| `mAP_common` | 0.600 -> 0.459 | 0.743 -> 0.362 |
+| Micro F1 | 0.413 -> 0.191 | 0.421 -> 0.298 |
+
+mAP falls because a keyword that only appears inside a larger box (glasses, beard, finger, hand) is
+no longer detected in that image. OWLv2 loses more, since it labels many parts. Image-level scoring
+does not reward keeping only the outer box.

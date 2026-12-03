@@ -80,7 +80,7 @@ def main():
                     help="which trial's detections to draw (default 2)")
     ap.add_argument("--results", type=Path, default=None, help="default: results/<trial folder>")
     ap.add_argument("--models", nargs="+", default=None,
-                    help="default: base owlv2 for trial 2, tiny base for trial 1")
+                    help="default: base owlv2 for trials 2 and 3, tiny base for trial 1")
     ap.add_argument("--min-score", type=float, default=0.0,
                     help="hide detections below this score (tiny is very cluttered)")
     ap.add_argument("--out", type=Path, default=None, help="default: <results>/annotated")
@@ -88,7 +88,7 @@ def main():
     if args.results is None:
         args.results = RESULTS / TRIALS[args.trial]
     if args.models is None:
-        args.models = ["base", "owlv2"] if args.trial == 2 else ["tiny", "base"]
+        args.models = ["base", "owlv2"] if args.trial >= 2 else ["tiny", "base"]
     if args.out is None:
         args.out = args.results / "annotated"
 
