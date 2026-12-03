@@ -99,11 +99,15 @@ PROMPTS = {name: make_prompt(kws) for name, kws in KEYWORDS.items()}
 # Trial 6 = trial 5 plus more labels dropped (results/trial_6_more_labels_dropped).
 # Trial 7 = trial 6 plus `plate of food` dropped, and base boxes relabelled for training: woman/boy ->
 # person, epic games logo/ubereats logo -> overlayed text (results/trial_7_relabeled_for_training).
+# Trial 8 = Grounding DINO base searching only for `epic games logo` and `ubereats logo` (one prompt),
+# raw detections, no box filtering (results/trial_8_logos_only).
+LOGOS_ONLY = {"logos": ["epic games logo", "ubereats logo"]}
 TRIALS = {1: "trial_1_all_labels", 2: "trial_2_pruned_labels", 3: "trial_3_no_inner_boxes",
           4: "trial_4_inner_of_hand_head",
           5: "trial_5_epic_games_logo",
           6: "trial_6_more_labels_dropped",
-          7: "trial_7_relabeled_for_training"}
+          7: "trial_7_relabeled_for_training",
+          8: "trial_8_logos_only"}
 
 _REMOVED_BOTH = ["basketball player", "emoji", "action figure", "astronaut"]
 REMOVED_TRIAL2 = {
@@ -126,6 +130,8 @@ def keywords_for(model, trial=2):
     """Category -> keyword list that `model` searches for in `trial` (empty categories dropped)."""
     if trial == 1:
         return {c: list(k) for c, k in KEYWORDS.items()}
+    if trial == 8:
+        return {c: list(k) for c, k in LOGOS_ONLY.items()}
     removed = set(REMOVED_TRIAL2[model])
     kept = {c: [k for k in kws if k not in removed] for c, kws in KEYWORDS.items()}
     return {c: k for c, k in kept.items() if k}

@@ -158,6 +158,20 @@ epic games logo and ubereats logo become `overlayed text` (the old name stays in
 `keyword_scores.csv` and the ground truth keep the original labels, so metrics for trial 7 are not meaningful.
 Same-label duplicates (about 57 pairs at IoU 0.8 or more) are not merged yet.
 
+## Trial 8 (logos only)
+
+`python experiments/object_detection/run_baseline.py --trial 8 --models base`, then `draw_boxes.py --trial 8 --models base`.
+Grounding DINO base searches the 100-image subset for only `epic games logo` and `ubereats logo` (one prompt,
+`prompts.LOGOS_ONLY`), default thresholds (box 0.30, text 0.25), raw detections with no box filtering. Output in
+`results/trial_8_logos_only/`.
+
+| Label | Boxes | Images with a box | Mean score | Max score |
+|---|---|---|---|---|
+| epic games logo | 183 | 92 | 0.37 | 0.63 |
+| ubereats logo | 163 | 89 | 0.35 | 0.51 |
+
+Both labels fire on almost every image at low scores, so the two prompts are probably not separating the logos well.
+
 ## Labelling the full dataset
 
 `label_dataset.py` pseudo-labels the thumbnail dataset with the trial 7 pipeline (Grounding DINO base, fp32,

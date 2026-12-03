@@ -216,3 +216,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Nothing in the existing tables is touched; teammates can query it or export it.
 - Consequences: The dataset's tables show an expiration of Dec 25, 2026 in the console (sandbox); if that applies to the new table too, it needs billing enabled on the project or an export before then. Not yet written to BigQuery: needs the labels (labelling not restarted) and the user's browser login for write access.
 - Files affected: experiments/object_detection/label_dataset.py, README.md
+
+## D-098: Trial 8 - Grounding DINO base, logos only, on the 100-image subset
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The user wanted a separate experiment that runs only Grounding DINO base over the labeled subset and looks only for the ubereats logo and epic games logo, called trial 8, on a new branch.
+- Options considered: branch from local main (stale, lacked trials 4-7 and PR #12); branch from origin/main; new script vs reuse run_baseline.py with a new trial id.
+- Decision: Branch `eda/trial-8-logos-only` from origin/main (local main was behind, so the first branch was deleted before any commit and recreated). Reuse run_baseline.py and draw_boxes.py via `--trial 8`; `prompts.LOGOS_ONLY` holds the two keywords in one "logos" prompt; default thresholds; no box filtering. Ran base only on 100 images (labels.csv in the folder is not an image).
+- Rationale: Smallest change, same outputs and MLflow layout as other trials, thresholds comparable.
+- Consequences: 346 raw boxes (183 epic, 163 ubereats), mean scores about 0.35 to 0.37, so both labels fire on ~90% of images at low confidence; next step is checking the annotated images and probably a higher threshold. Not evaluated against ground truth.
+- Files affected: experiments/object_detection/prompts.py, experiments/object_detection/README.md, experiments/object_detection/results/trial_8_logos_only/
