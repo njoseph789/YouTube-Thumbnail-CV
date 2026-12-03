@@ -142,6 +142,63 @@ def epic_beats_ubereats_mask(df):
     return uber & (overlap_matrix(df) & epic[None, :]).any(axis=1)
 
 
+def trial_rules(trial):
+    """(drop_labels, outer_labels, precedence) for a trial number (3 to 7)."""
+    outer_labels, precedence = None, ()
+    if trial >= 4:
+        outer_labels = set(OUTER_LABELS_TRIAL4)
+    if trial >= 5:
+        outer_labels |= PRECEDENCE_TRIAL5
+        precedence = PRECEDENCE_TRIAL5
+    drop_labels = set(DROP_LABELS) | (DROP_LABELS_TRIAL5 if trial >= 5 else set()) | (
+        DROP_LABELS_TRIAL6 if trial >= 6 else set()) | (DROP_LABELS_TRIAL7 if trial >= 7 else set())
+    return drop_labels, outer_labels, precedence
+
+
+def inner_flags(det, trial):
+    """det (labels already filtered by trial_rules) -> bool Series, True for boxes the trial drops.
+    One model's detections only; each image is handled on its own."""
+    _, outer_labels, precedence = trial_rules(trial)
+    drop = pd.Series(False, index=det.index)
+    for _, g in det.groupby("image"):
+        if trial >= 5:
+            gone = arrow_beats_mask(g)
+            drop[g.index[gone]] = True
+            g = g[~gone]  # a logo removed for a red arrow no longer acts as an outer box
+            gone = epic_beats_ubereats_mask(g)
+            drop[g.index[gone]] = True
+            g = g[~gone]
+            gone = arrow_inside_logo_mask(g)
+            drop[g.index[gone]] = True
+            g = g[~gone]
+        drop[g.index] = inner_mask(g, outer_labels, precedence)
+    return drop
+
+
+def relabel_boxes(kept):
+    """Trial 7 relabelling (base only): returns a copy with the new labels and `original_label`."""
+    written = kept.copy()
+    written["original_label"] = written.label
+    new_label = written.label.map(RELABEL_TRIAL7)
+    hit = new_label.notna()
+    written.loc[hit, "label"] = new_label[hit]
+    written.loc[written.label == "overlayed text", "prompt_category"] = "overlays"
+    return written, hit
+
+
+def apply_trial(det, trial, model="base"):
+    """Full pipeline on one model's raw detections: label drops, inner/logo/arrow rules, and (trial 7,
+    base) relabelling. Returns (written, det_after_label_drops, drop_flags)."""
+    drop_labels = trial_rules(trial)[0]
+    det = det[~det.label.isin(drop_labels)].reset_index(drop=True)
+    drop = inner_flags(det, trial)
+    kept = det[~drop]
+    written = kept
+    if trial >= 7 and model in RELABEL_MODELS:
+        written, _ = relabel_boxes(kept)
+    return written, det, drop
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=Path, default=HERE / "results" / TRIALS[2])
@@ -156,34 +213,13 @@ def main():
     args = ap.parse_args()
     if args.out is None:
         args.out = HERE / "results" / TRIALS[args.trial]
-    outer_labels = None
-    precedence = ()
-    if args.trial >= 4:
-        outer_labels = set(OUTER_LABELS_TRIAL4)
-    if args.trial >= 5:
-        outer_labels |= PRECEDENCE_TRIAL5
-        precedence = PRECEDENCE_TRIAL5
-
-    drop_labels = set(DROP_LABELS) | (DROP_LABELS_TRIAL5 if args.trial >= 5 else set()) | (
-        DROP_LABELS_TRIAL6 if args.trial >= 6 else set()) | (DROP_LABELS_TRIAL7 if args.trial >= 7 else set())
+    drop_labels = trial_rules(args.trial)[0]
 
     kept_by, all_boxes = {}, []
     for m in args.models:
         det = pd.read_csv(args.src / m / "detections.csv")
         det = det[~det.label.isin(drop_labels)].reset_index(drop=True)
-        drop = pd.Series(False, index=det.index)
-        for _, g in det.groupby("image"):
-            if args.trial >= 5:
-                gone = arrow_beats_mask(g)
-                drop[g.index[gone]] = True
-                g = g[~gone]  # a logo removed for a red arrow no longer acts as an outer box
-                gone = epic_beats_ubereats_mask(g)
-                drop[g.index[gone]] = True
-                g = g[~gone]
-                gone = arrow_inside_logo_mask(g)
-                drop[g.index[gone]] = True
-                g = g[~gone]
-            drop[g.index] = inner_mask(g, outer_labels, precedence)
+        drop = inner_flags(det, args.trial)
         det["inner"] = drop
         all_boxes.append(det[["image", "label", "inner"]])
         kept = det[~drop].drop(columns="inner")
@@ -192,12 +228,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         written = kept  # keyword_scores below keep the original labels; only detections.csv is relabelled
         if args.trial >= 7 and m in RELABEL_MODELS:
-            written = kept.copy()
-            written["original_label"] = written.label
-            new_label = written.label.map(RELABEL_TRIAL7)
-            hit = new_label.notna()
-            written.loc[hit, "label"] = new_label[hit]
-            written.loc[written.label == "overlayed text", "prompt_category"] = "overlays"
+            written, hit = relabel_boxes(kept)
             print(f"{m}: relabelled {int(hit.sum())} boxes: {written[hit].original_label.value_counts().to_dict()}")
         written.to_csv(out / "detections.csv", index=False)
 
