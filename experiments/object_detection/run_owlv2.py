@@ -3,11 +3,11 @@
 Same outputs and column layout as run_baseline.py, so evaluate.py and draw_boxes.py
 work on it unchanged (model name "owlv2"):
 
-* results/owlv2/detections.csv      one row per (box, keyword) above --threshold
-* results/owlv2/keyword_scores.csv  threshold-free max score per keyword per image
+* results/<trial>/owlv2/detections.csv      one row per (box, keyword) above --threshold
+* results/<trial>/owlv2/keyword_scores.csv  threshold-free max score per keyword per image
 
 Differences from Grounding DINO worth knowing:
-* OWLv2 scores each query independently, so all 153 keywords go in one forward pass
+* OWLv2 scores each query independently, so all keywords go in one forward pass
   (no per-category prompts). Queries are the plain keyword strings.
 * Its sigmoid scores are lower and calibrated differently, hence the 0.10 default
   threshold. mAP does not depend on the threshold; F1 does.
@@ -16,9 +16,12 @@ Differences from Grounding DINO worth knowing:
 * It emits many overlapping boxes per object, so detections get per-keyword NMS
   (IoU 0.3). keyword_scores.csv is taken before NMS and is unaffected.
 
+Trials: --trial 1 uses every keyword (153), --trial 2 (default) the pruned list (117, see
+prompts.REMOVED_TRIAL2); output goes to results/trial_1_all_labels or results/trial_2_pruned_labels.
+
 Usage (compviz venv):
     python experiments/object_detection/run_owlv2.py --limit 3
-    python experiments/object_detection/run_owlv2.py
+    python experiments/object_detection/run_owlv2.py --trial 2
 """
 import argparse
 import sys
@@ -34,31 +37,30 @@ from transformers import AutoProcessor, Owlv2ForObjectDetection
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prompts import KEYWORDS  # noqa: E402
-from run_baseline import DET_COLS, IMAGE_DIR, write_csv  # noqa: E402
+from prompts import TRIALS, keywords_for  # noqa: E402
+from run_baseline import DET_COLS, IMAGE_DIR, device_name, pick_device, sync, write_csv  # noqa: E402
 from tracking import setup_mlflow  # noqa: E402
 
 MODEL_NAME = "owlv2"
 MODEL_ID = "google/owlv2-base-patch16-ensemble"
-KW_LIST = [(cat, kw) for cat, kws in KEYWORDS.items() for kw in kws]
 
 
 @torch.inference_mode()
 def run(args, device, image_paths):
+    kw_list = [(cat, kw) for cat, kws in keywords_for(MODEL_NAME, args.trial).items() for kw in kws]
     processor = AutoProcessor.from_pretrained(MODEL_ID)
     model = Owlv2ForObjectDetection.from_pretrained(MODEL_ID).to(device).eval()
     if args.fp16:
         model = model.half()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
-    queries = [kw for _, kw in KW_LIST]
+    queries = [kw for _, kw in kw_list]
 
     det_rows, score_rows, elapsed = [], [], 0.0
     for path in tqdm(image_paths, desc=MODEL_NAME):
         img = Image.open(path).convert("RGB")
         w, h = img.size
-        if device.type == "cuda":
-            torch.cuda.synchronize()
+        sync(device)
         t0 = time.perf_counter()
         inputs = processor(text=[queries], images=img, return_tensors="pt").to(device)
         if args.fp16:
@@ -74,10 +76,10 @@ def run(args, device, image_paths):
         xyxy[:, [1, 3]] = xyxy[:, [1, 3]].clamp(0, h)
 
         img_scores = probs.max(dim=0).values.cpu().tolist()
-        for (cat, kw), sc in zip(KW_LIST, img_scores):
+        for (cat, kw), sc in zip(kw_list, img_scores):
             score_rows.append([path.name, MODEL_NAME, cat, kw, f"{sc:.5f}"])
 
-        for j, (cat, kw) in enumerate(KW_LIST):
+        for j, (cat, kw) in enumerate(kw_list):
             cand = (probs[:, j] >= args.threshold).nonzero().flatten()
             if cand.numel() == 0:
                 continue
@@ -91,8 +93,7 @@ def run(args, device, image_paths):
                     f"{x1:.1f}", f"{y1:.1f}", f"{x2:.1f}", f"{y2:.1f}",
                     f"{x1 / w:.5f}", f"{y1 / h:.5f}", f"{x2 / w:.5f}", f"{y2 / h:.5f}", w, h,
                 ])
-        if device.type == "cuda":
-            torch.cuda.synchronize()
+        sync(device)
         elapsed += time.perf_counter() - t0
 
     peak_gb = torch.cuda.max_memory_allocated() / 1e9 if device.type == "cuda" else 0.0
@@ -105,14 +106,20 @@ def main():
     ap.add_argument("--fp16", action="store_true", help="half precision (less GPU memory)")
     ap.add_argument("--threshold", type=float, default=0.10)
     ap.add_argument("--nms-iou", type=float, default=0.3)
-    ap.add_argument("--out", type=Path, default=HERE / "results")
-    ap.add_argument("--experiment", default="grounding_dino_baseline")
+    ap.add_argument("--trial", type=int, default=2, choices=list(TRIALS),
+                    help="1 = all keywords, 2 = pruned keywords (default)")
+    ap.add_argument("--out", type=Path, default=None, help="default: results/<trial folder>")
+    ap.add_argument("--experiment", default=None, help="default: the trial folder name")
     args = ap.parse_args()
+    if args.out is None:
+        args.out = HERE / "results" / TRIALS[args.trial]
+    if args.experiment is None:
+        args.experiment = TRIALS[args.trial]
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = pick_device()
     image_paths = sorted(IMAGE_DIR.glob("*.jpg"))[: args.limit]
     setup_mlflow(args.out, args.experiment)
-    gpu = torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"
+    gpu = device_name(device)
     print(f"device={gpu}  images={len(image_paths)}  model={MODEL_ID}  fp16={args.fp16}")
 
     det_rows, score_rows, elapsed, peak_gb = run(args, device, image_paths)
@@ -126,6 +133,7 @@ def main():
     with mlflow.start_run(run_name=MODEL_NAME) as run_:
         mlflow.log_params({
             "model": MODEL_NAME, "model_id": MODEL_ID, "box_threshold": args.threshold,
+            "trial": args.trial, "n_keywords": sum(len(k) for k in keywords_for(MODEL_NAME, args.trial).values()),
             "nms_iou": args.nms_iou, "n_images": len(image_paths),
             "dtype": "fp16" if args.fp16 else "fp32", "device": gpu,
         })

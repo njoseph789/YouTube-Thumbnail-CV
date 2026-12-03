@@ -1,14 +1,14 @@
 """Draw the detected boxes from detections.csv onto the 100-image labeled subset.
 
-Writes, under results/annotated/ (gitignored with the rest of results/):
+Writes, under results/<trial folder>/annotated/:
     <model>/<image>.jpg     one annotated image per model
-    compare/<image>.jpg     tiny (left) and base (right) side by side
+    compare/<image>.jpg     the two models side by side (left | right as given in --models)
 
 Boxes are colored by prompt category; each label shows "keyword score".
 
 Usage (compviz venv), after run_baseline.py:
-    python experiments/object_detection/draw_boxes.py
-    python experiments/object_detection/draw_boxes.py --min-score 0.4 --models base
+    python experiments/object_detection/draw_boxes.py --trial 2
+    python experiments/object_detection/draw_boxes.py --trial 1 --min-score 0.4 --models base
 """
 import argparse
 import colorsys
@@ -18,8 +18,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import sys
+
 HERE = Path(__file__).resolve().parent
 IMAGE_DIR = HERE.parents[1] / "images" / "labeled_subset"
+sys.path.insert(0, str(HERE))
+from prompts import TRIALS  # noqa: E402
+
 RESULTS = HERE / "results"
 
 
@@ -31,9 +36,9 @@ def category_colors(categories):
     }
 
 
-def load_detections(model, min_score):
+def load_detections(model, min_score, results=RESULTS):
     by_image = defaultdict(list)
-    with open(RESULTS / model / "detections.csv", encoding="utf-8") as f:
+    with open(results / model / "detections.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if float(r["score"]) >= min_score:
                 by_image[r["image"]].append(r)
@@ -71,13 +76,23 @@ def annotate(img, dets, colors):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", default=["tiny", "base"])
+    ap.add_argument("--trial", type=int, default=2, choices=list(TRIALS),
+                    help="which trial's detections to draw (default 2)")
+    ap.add_argument("--results", type=Path, default=None, help="default: results/<trial folder>")
+    ap.add_argument("--models", nargs="+", default=None,
+                    help="default: base owlv2 for trial 2, tiny base for trial 1")
     ap.add_argument("--min-score", type=float, default=0.0,
                     help="hide detections below this score (tiny is very cluttered)")
-    ap.add_argument("--out", type=Path, default=RESULTS / "annotated")
+    ap.add_argument("--out", type=Path, default=None, help="default: <results>/annotated")
     args = ap.parse_args()
+    if args.results is None:
+        args.results = RESULTS / TRIALS[args.trial]
+    if args.models is None:
+        args.models = ["base", "owlv2"] if args.trial == 2 else ["tiny", "base"]
+    if args.out is None:
+        args.out = args.results / "annotated"
 
-    dets = {m: load_detections(m, args.min_score) for m in args.models}
+    dets = {m: load_detections(m, args.min_score, args.results) for m in args.models}
     cats = {d["prompt_category"] for m in dets.values() for ds in m.values() for d in ds}
     colors = category_colors(cats)
     images = sorted(IMAGE_DIR.glob("*.jpg"))

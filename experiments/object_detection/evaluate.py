@@ -12,8 +12,13 @@ Selection rule (decisions.md): highest mAP wins; if a bootstrap over images says
 difference is within noise (95% interval includes 0), the smaller/faster model
 (earlier in MODEL_ORDER) wins. Intervals are computed for every model pair.
 
-Usage (compviz venv), after run_baseline.py:
-    python experiments/object_detection/evaluate.py
+In trial 2 the models search for different keyword lists (prompts.REMOVED_TRIAL2). Keywords a
+model did not search for get no AP (nan) and are left out of its precision/recall/F1, so each
+model is scored on its own keywords; mAP_common is the mAP over the keywords every model
+searched for, which is the fair head-to-head number.
+
+Usage (compviz venv), after run_baseline.py / run_owlv2.py:
+    python experiments/object_detection/evaluate.py --trial 2
 """
 import argparse
 import csv
@@ -26,7 +31,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prompts import KEYWORDS  # noqa: E402
+from prompts import KEYWORDS, TRIALS  # noqa: E402
 from tracking import setup_mlflow  # noqa: E402
 
 KW_CAT = {kw: cat for cat, kws in KEYWORDS.items() for kw in kws}
@@ -76,12 +81,14 @@ def load_detected(path, images):
     return d
 
 
-def per_keyword_ap(y, s, rows=None):
-    """AP per keyword (nan where it has no positive or no negative image)."""
+def per_keyword_ap(y, s, rows=None, mask=None):
+    """AP per keyword (nan where it has no positive or no negative image, or mask is False)."""
     if rows is not None:
         y, s = y[rows], s[rows]
     out = np.full(y.shape[1], np.nan)
     for j in range(y.shape[1]):
+        if mask is not None and not mask[j]:
+            continue
         n = y[:, j].sum()
         if 0 < n < len(y):
             out[j] = average_precision(y[:, j], s[:, j])
@@ -104,12 +111,18 @@ def prf(y, d):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", type=Path, default=HERE / "results")
+    ap.add_argument("--trial", type=int, default=2, choices=list(TRIALS),
+                    help="1 = all keywords, 2 = pruned keywords (default)")
+    ap.add_argument("--results", type=Path, default=None, help="default: results/<trial folder>")
     ap.add_argument("--truth", type=Path, default=HERE / "ground_truth.csv")
-    ap.add_argument("--experiment", default="grounding_dino_baseline")
+    ap.add_argument("--experiment", default=None, help="default: the trial folder name")
     ap.add_argument("--bootstrap", type=int, default=1000)
     ap.add_argument("--no-mlflow", action="store_true")
     args = ap.parse_args()
+    if args.results is None:
+        args.results = HERE / "results" / TRIALS[args.trial]
+    if args.experiment is None:
+        args.experiment = TRIALS[args.trial]
 
     models = [m for m in MODEL_ORDER if (args.results / m / "keyword_scores.csv").exists()]
     if not models:
@@ -127,13 +140,23 @@ def main():
     scores = {m: load_scores(args.results / m / "keyword_scores.csv", images) for m in models}
     det = {m: load_detected(args.results / m / "detections.csv", images) for m in models}
 
+    # Which keywords did each model actually search for?
+    present = {}
+    for m in models:
+        with open(args.results / m / "keyword_scores.csv", encoding="utf-8") as f:
+            searched = {r["keyword"] for r in csv.DictReader(f)}
+        present[m] = np.array([k in searched for k in ALL_KW])
+    common = np.logical_and.reduce([present[m] for m in models])
+    print("keywords searched: " + ", ".join(f"{m} {int(present[m].sum())}" for m in models)
+          + f", common to all {int(common.sum())}")
+
     npos = y.sum(0)
     report, metrics = {}, {}
     for m in models:
-        ap_kw = per_keyword_ap(y, scores[m])
+        ap_kw = per_keyword_ap(y, scores[m], mask=present[m])
         valid = ~np.isnan(ap_kw)
         ge3 = valid & (npos >= 3)
-        (pr, rc, f1), macro_f1 = prf(y, det[m])
+        (pr, rc, f1), macro_f1 = prf(y[:, present[m]], det[m][:, present[m]])
         cat_map = {}
         for cat, kws in KEYWORDS.items():
             cols = [ALL_KW.index(k) for k in kws if valid[ALL_KW.index(k)]]
@@ -141,6 +164,8 @@ def main():
                 cat_map[cat] = float(np.mean(ap_kw[cols]))
         metrics[m] = {
             "mAP": float(np.nanmean(ap_kw)) if valid.any() else float("nan"),
+            "mAP_common": float(np.nanmean(ap_kw[common])) if (valid & common).any() else float("nan"),
+            "keywords_searched": int(present[m].sum()),
             "mAP_ge3_positives": float(np.mean(ap_kw[ge3])) if ge3.any() else float("nan"),
             "keywords_scored": int(valid.sum()),
             "micro_precision": pr, "micro_recall": rc, "micro_f1": f1, "macro_f1": macro_f1,
@@ -165,7 +190,7 @@ def main():
         diffs = {p: [] for p in itertools.combinations(models, 2)}
         for _ in range(args.bootstrap):
             rows = rng.integers(0, len(images), len(images))
-            aps = {m: per_keyword_ap(y, scores[m], rows) for m in models}
+            aps = {m: per_keyword_ap(y, scores[m], rows, present[m]) for m in models}
             for (m1, m2) in diffs:
                 ok = ~np.isnan(aps[m1]) & ~np.isnan(aps[m2])
                 if ok.any():
@@ -173,7 +198,7 @@ def main():
         for p, d in diffs.items():
             lo, hi = np.percentile(d, [2.5, 97.5])
             pair_ci[p] = (float(lo), float(hi))  # mAP(second) - mAP(first)
-        winner = max(models, key=lambda m: metrics[m]["mAP"])
+        winner = max(models, key=lambda m: metrics[m]["mAP_common"] if not np.isnan(metrics[m]["mAP_common"]) else metrics[m]["mAP"])
         for m in models:  # earlier-in-order model within noise of the winner takes it
             if m == winner:
                 break
@@ -185,8 +210,8 @@ def main():
 
     # Print.
     print(f"\n{'metric':<24}" + "".join(f"{m:>10}" for m in models))
-    for k in ["mAP", "mAP_ge3_positives", "keywords_scored", "micro_precision", "micro_recall", "micro_f1", "macro_f1"]:
-        print(f"{k:<24}" + "".join(f"{metrics[m][k]:>10.3f}" if k != "keywords_scored" else f"{metrics[m][k]:>10d}" for m in models))
+    for k in ["mAP", "mAP_common", "mAP_ge3_positives", "keywords_searched", "keywords_scored", "micro_precision", "micro_recall", "micro_f1", "macro_f1"]:
+        print(f"{k:<24}" + "".join(f"{metrics[m][k]:>10.3f}" if k not in ("keywords_scored", "keywords_searched") else f"{metrics[m][k]:>10d}" for m in models))
     print("\nper-category mAP")
     for cat in KEYWORDS:
         vals = [metrics[m].get(f"mAP_{cat}") for m in models]

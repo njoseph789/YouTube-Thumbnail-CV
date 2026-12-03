@@ -12,9 +12,13 @@ forward pass and records:
 
 Each model is one MLflow run in a single experiment so results compare directly.
 
+Trials: --trial 1 searches for every keyword in prompts.KEYWORDS (results/trial_1_all_labels);
+--trial 2 (default) drops the labels the EDA found redundant or unreliable, per model
+(prompts.REMOVED_TRIAL2; results/trial_2_pruned_labels).
+
 Usage (compviz venv):
-    python experiments/object_detection/run_baseline.py --limit 3 --models tiny
-    python experiments/object_detection/run_baseline.py
+    python experiments/object_detection/run_baseline.py --limit 3 --models base
+    python experiments/object_detection/run_baseline.py --trial 2 --models base
 """
 import argparse
 import csv
@@ -30,7 +34,7 @@ from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prompts import BOX_THRESHOLD, KEYWORDS, PROMPTS, TEXT_THRESHOLD  # noqa: E402
+from prompts import BOX_THRESHOLD, TEXT_THRESHOLD, TRIALS, keywords_for, prompts_for  # noqa: E402
 from tracking import setup_mlflow  # noqa: E402
 
 IMAGE_DIR = HERE.parents[1] / "images" / "labeled_subset"
@@ -43,6 +47,30 @@ DET_COLS = [
     "x1", "y1", "x2", "y2",
     "x1_norm", "y1_norm", "x2_norm", "y2_norm", "img_w", "img_h",
 ]
+
+
+def pick_device():
+    """cuda if available, else Intel xpu, else cpu."""
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if hasattr(torch, "xpu") and torch.xpu.is_available():
+        return torch.device("xpu")
+    return torch.device("cpu")
+
+
+def sync(device):
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    elif device.type == "xpu":
+        torch.xpu.synchronize()
+
+
+def device_name(device):
+    if device.type == "cuda":
+        return torch.cuda.get_device_name(0)
+    if device.type == "xpu":
+        return torch.xpu.get_device_name(0)
+    return "cpu"
 
 
 def phrase_spans(input_ids, dot_id, n_expected):
@@ -65,6 +93,8 @@ def run_model(name, args, device, image_paths):
     if args.fp16:
         model = model.half()
     dot_id = processor.tokenizer.convert_tokens_to_ids(".")
+    keywords = keywords_for(name, args.trial)
+    prompts = prompts_for(name, args.trial)
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
 
@@ -73,11 +103,10 @@ def run_model(name, args, device, image_paths):
     for path in tqdm(image_paths, desc=name):
         img = Image.open(path).convert("RGB")
         w, h = img.size
-        if device.type == "cuda":
-            torch.cuda.synchronize()
+        sync(device)
         t0 = time.perf_counter()
-        for cat, prompt in PROMPTS.items():
-            kws = KEYWORDS[cat]
+        for cat, prompt in prompts.items():
+            kws = keywords[cat]
             inputs = processor(images=img, text=prompt, return_tensors="pt").to(device)
             if args.fp16:
                 inputs["pixel_values"] = inputs["pixel_values"].half()
@@ -104,8 +133,7 @@ def run_model(name, args, device, image_paths):
                             f"{xn1 * w:.1f}", f"{yn1 * h:.1f}", f"{xn2 * w:.1f}", f"{yn2 * h:.1f}",
                             f"{xn1:.5f}", f"{yn1:.5f}", f"{xn2:.5f}", f"{yn2:.5f}", w, h,
                         ])
-        if device.type == "cuda":
-            torch.cuda.synchronize()
+        sync(device)
         elapsed += time.perf_counter() - t0
 
     peak_gb = torch.cuda.max_memory_allocated() / 1e9 if device.type == "cuda" else 0.0
@@ -129,14 +157,20 @@ def main():
     ap.add_argument("--fp16", action="store_true", help="half precision (less GPU memory)")
     ap.add_argument("--box-threshold", type=float, default=BOX_THRESHOLD)
     ap.add_argument("--text-threshold", type=float, default=TEXT_THRESHOLD)
-    ap.add_argument("--out", type=Path, default=HERE / "results")
-    ap.add_argument("--experiment", default="grounding_dino_baseline")
+    ap.add_argument("--trial", type=int, default=2, choices=list(TRIALS),
+                    help="1 = all keywords, 2 = pruned keywords (default)")
+    ap.add_argument("--out", type=Path, default=None, help="default: results/<trial folder>")
+    ap.add_argument("--experiment", default=None, help="default: the trial folder name")
     args = ap.parse_args()
+    if args.out is None:
+        args.out = HERE / "results" / TRIALS[args.trial]
+    if args.experiment is None:
+        args.experiment = TRIALS[args.trial]
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = pick_device()
     image_paths = sorted(IMAGE_DIR.glob("*.jpg"))[: args.limit]
     setup_mlflow(args.out, args.experiment)
-    gpu = torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"
+    gpu = device_name(device)
     print(f"device={gpu}  images={len(image_paths)}  models={args.models}  fp16={args.fp16}")
 
     for name in args.models:
@@ -154,7 +188,9 @@ def main():
                 "box_threshold": args.box_threshold,
                 "text_threshold": args.text_threshold,
                 "n_images": len(image_paths),
-                "prompt_categories": ",".join(PROMPTS),
+                "trial": args.trial,
+                "n_keywords": sum(len(k) for k in keywords_for(name, args.trial).values()),
+                "prompt_categories": ",".join(prompts_for(name, args.trial)),
                 "dtype": "fp16" if args.fp16 else "fp32",
                 "device": gpu,
             })
