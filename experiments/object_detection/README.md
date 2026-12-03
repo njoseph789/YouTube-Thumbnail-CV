@@ -11,6 +11,8 @@ Open-vocabulary detectors (Grounding DINO tiny/base, OWLv2) run over the 100-ima
 | **2** | `results/trial_2_pruned_labels/` | Labels the EDA found redundant or unreliable are no longer searched for (`prompts.REMOVED_TRIAL2`): base 147 keywords, OWLv2 117. | base, owlv2 |
 | **3** | `results/trial_3_no_inner_boxes/` | Trial 2 detections with every box dropped that sits inside a larger box of the same model (`drop_inner_boxes.py`; at least 0.9 of its area inside, IoU below 0.8). No model rerun. | base, owlv2 |
 | **4** | `results/trial_4_inner_of_hand_head/` | Like trial 3, but only boxes inside a `hand` or `head` box are dropped. | base, owlv2 |
+| **5** | `results/trial_5_epic_games_logo/` | Trial 4 plus: boxes inside an `epic games logo` are dropped (the logo takes precedence), and more labels are dropped (see `drop_inner_boxes.py`, `DROP_LABELS_TRIAL5`). | base, owlv2 |
+| **6** | `results/trial_6_more_labels_dropped/` | Trial 5 plus 11 more labels dropped (`DROP_LABELS_TRIAL6` in `drop_inner_boxes.py`). | base, owlv2 |
 
 Trial 1 is the baseline and is never overwritten. Everything that differs between the trials is in
 `prompts.py` (`TRIALS`, `REMOVED_TRIAL2`, `keywords_for`, `prompts_for`); the scripts take `--trial 1|2`
@@ -131,3 +133,18 @@ the same way (660 -> 562 rows, in `results/trial_4_inner_of_hand_head/ground_tru
 OWLv2 minus base mAP: +0.07 to +0.20 (significant). OWLv2 recall 0.92, base 0.59.
 
 Trial 4 box counts start after the label drops (trial 2: base 2003 -> 1558, OWLv2 3930 -> 3804).
+
+## Trial 5 (epic games logo takes precedence)
+
+`python experiments/object_detection/drop_inner_boxes.py --trial 5`, then `draw_boxes.py --trial 5`.
+Outer boxes are `hand`, `head` and `epic games logo`; a different label that is at least 0.9 inside an
+`epic games logo` is dropped whatever the IoU. Also dropped as labels: exclamation mark, youtube logo,
+google logo, border outline, red circle, doordash logo, iron man suit, playstation logo, armor suit,
+nintendo switch, toy figures, sticker. Ground truth filtered the same way (660 -> 550 rows).
+
+## Trial 6 (more labels dropped)
+
+`python experiments/object_detection/drop_inner_boxes.py --trial 6`, then `draw_boxes.py --trial 6`. Trial 5 rules plus
+these dropped labels: video game screenshot, petri dish, paint splatter, 3D printed part, question mark,
+briefcase of cash, speech bubble, postmates logo, team logo, thumbs up icon, thumbs down icon.
+Ground truth filtered the same way (660 -> 536 rows).

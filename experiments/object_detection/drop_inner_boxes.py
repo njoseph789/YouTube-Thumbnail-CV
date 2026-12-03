@@ -5,6 +5,10 @@ the outer box and their IoU is < 0.8 (the same definition as Q18 in eda_base_owl
 is done within one model (cross-model containment is not applied). Any box contained in any other
 box is dropped, so only top-level boxes remain.
 
+Trial 5 (--trial 5) is trial 4 plus `epic games logo` as an outer box that takes precedence: any other
+label that is >= 0.9 inside it is dropped, even when it is nearly the same size (IoU >= 0.8).
+(In trial 4 `epic games logo` is not an outer box.)
+
 Trial 4 (--trial 4) uses the same rule but only boxes labelled `hand` or `head` count as outer boxes;
 a box inside anything else is kept.
 
@@ -24,6 +28,7 @@ remain.
 Usage (compviz venv):
     python experiments/object_detection/drop_inner_boxes.py --trial 3
     python experiments/object_detection/drop_inner_boxes.py --trial 4
+    python experiments/object_detection/drop_inner_boxes.py --trial 5
     python experiments/object_detection/evaluate.py --trial 3
     python experiments/object_detection/draw_boxes.py --trial 3
 """
@@ -41,11 +46,18 @@ from prompts import TRIALS  # noqa: E402
 
 DROP_LABELS = {"cartoon character", "anime character", "dragon ball character", "pixel art", "dollar sign"}
 OUTER_LABELS_TRIAL4 = {"hand", "head"}
+DROP_LABELS_TRIAL5 = {"exclamation mark", "youtube logo", "google logo", "border outline", "red circle",
+                      "doordash logo", "iron man suit", "playstation logo", "armor suit",
+                      "nintendo switch", "toy figures", "sticker"}  # on top of DROP_LABELS
+DROP_LABELS_TRIAL6 = {"video game screenshot", "petri dish", "paint splatter", "3D printed part",
+                      "question mark", "briefcase of cash", "speech bubble", "postmates logo",
+                      "team logo", "thumbs up icon", "thumbs down icon"}  # on top of trial 5
+PRECEDENCE_TRIAL5 = {"epic games logo"}  # outer boxes that also win over near-identical boxes
 CONTAIN_THR = 0.9
 IOU_THR = 0.8
 
 
-def inner_mask(df, outer_labels=None):
+def inner_mask(df, outer_labels=None, precedence=()):
     """True for boxes of one image that are contained in another box of the same image.
 
     outer_labels: if given, only boxes with one of these labels count as outer boxes."""
@@ -60,29 +72,45 @@ def inner_mask(df, outer_labels=None):
     contained = (frac_inside >= CONTAIN_THR) & (iou < IOU_THR) & (area[:, None] < area[None, :])
     if outer_labels is not None:
         contained &= df.label.isin(outer_labels).to_numpy()[None, :]
+    if precedence:
+        # a precedence box wins over any other label that is >= 0.9 inside it, whatever the IoU
+        lab = df.label.to_numpy()
+        win = df.label.isin(precedence).to_numpy()[None, :] & (lab[:, None] != lab[None, :])
+        contained |= (frac_inside >= CONTAIN_THR) & win
     return contained.any(axis=1)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=Path, default=HERE / "results" / TRIALS[2])
-    ap.add_argument("--trial", type=int, default=3, choices=[3, 4],
-                    help="3 = drop boxes inside any box, 4 = only boxes inside a hand or head box")
+    ap.add_argument("--trial", type=int, default=3, choices=[3, 4, 5, 6],
+                    help="3 = drop boxes inside any box, 4 = only inside a hand or head box, "
+                         "5 = trial 4 plus boxes inside an epic games logo and more dropped labels, "
+                         "6 = trial 5 plus more dropped labels")
     ap.add_argument("--out", type=Path, default=None, help="default: results/<trial folder>")
     ap.add_argument("--truth", type=Path, default=HERE / "ground_truth.csv")
     ap.add_argument("--models", nargs="+", default=["base", "owlv2"])
     args = ap.parse_args()
     if args.out is None:
         args.out = HERE / "results" / TRIALS[args.trial]
-    outer_labels = OUTER_LABELS_TRIAL4 if args.trial == 4 else None
+    outer_labels = None
+    precedence = ()
+    if args.trial >= 4:
+        outer_labels = set(OUTER_LABELS_TRIAL4)
+    if args.trial >= 5:
+        outer_labels |= PRECEDENCE_TRIAL5
+        precedence = PRECEDENCE_TRIAL5
+
+    drop_labels = set(DROP_LABELS) | (DROP_LABELS_TRIAL5 if args.trial >= 5 else set()) | (
+        DROP_LABELS_TRIAL6 if args.trial >= 6 else set())
 
     kept_by, all_boxes = {}, []
     for m in args.models:
         det = pd.read_csv(args.src / m / "detections.csv")
-        det = det[~det.label.isin(DROP_LABELS)].reset_index(drop=True)
+        det = det[~det.label.isin(drop_labels)].reset_index(drop=True)
         drop = pd.Series(False, index=det.index)
         for _, g in det.groupby("image"):
-            drop[g.index] = inner_mask(g, outer_labels)
+            drop[g.index] = inner_mask(g, outer_labels, precedence)
         det["inner"] = drop
         all_boxes.append(det[["image", "label", "inner"]])
         kept = det[~drop].drop(columns="inner")
@@ -92,7 +120,7 @@ def main():
         kept.to_csv(out / "detections.csv", index=False)
 
         sc = pd.read_csv(args.src / m / "keyword_scores.csv")
-        sc = sc[~sc.keyword.isin(DROP_LABELS)].reset_index(drop=True)
+        sc = sc[~sc.keyword.isin(drop_labels)].reset_index(drop=True)
         had = det.groupby(["image", "label"]).size()
         left = kept.groupby(["image", "label"]).score.max()
         key = pd.MultiIndex.from_arrays([sc.image, sc.keyword])
@@ -110,7 +138,7 @@ def main():
     grp = boxes.groupby(["image", "label"]).inner.agg(["size", "all"])
     only_inner = set(grp.index[grp["all"]])
     gt = pd.read_csv(args.truth)
-    is_cartoon = gt.label.isin(DROP_LABELS)
+    is_cartoon = gt.label.isin(drop_labels)
     key = list(zip(gt.image, gt.label))
     gone = np.array([k in only_inner for k in key])
     gt_new = gt[~gone & ~is_cartoon]

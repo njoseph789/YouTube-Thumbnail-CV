@@ -69,3 +69,23 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call.
 - Consequences: Still run evaluate.py as part of a rerun, but only mention it if asked. Images are in results/<trial>/annotated/.
 - Files affected: none
+
+## D-083: Trial 5 = trial 4 + `epic games logo` precedence + more dropped labels
+- Date: 2026-12-03
+- Status: Accepted
+- Context: User wants a fifth trial where labels inside an `epic games logo` are dropped and the logo takes precedence, plus more label drops.
+- Options considered: build on trial 4 (hand/head outer rule); build on trial 3 (any outer box). Chose trial 4 as the base (my assumption, the user did not say).
+- Decision: `drop_inner_boxes.py --trial 5`. Outer boxes are `hand`, `head` and `epic games logo`. A box of a different label that is >=0.9 inside an `epic games logo` box is dropped whatever the IoU (the logo wins even over near-identical boxes). Labels dropped in trial 5 on top of D-077/D-079/D-081: exclamation mark, youtube logo, google logo, border outline, red circle, doordash logo, iron man suit, playstation logo, armor suit, nintendo switch, toy figures, sticker. Ground truth filtered with the detections proxy (D-076), 660 -> 550 rows. Trials 1-4 unchanged.
+- Rationale: User's call.
+- Consequences: Base 1254 -> 864 boxes, OWLv2 3653 -> 3179 (after label drops, before the inner filter). Several of these labels were already removed for OWLv2 in trial 2, so they only change base. Per D-082 metrics are not reported; images are in results/trial_5_epic_games_logo/annotated/.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, prompts.py (TRIALS), results/trial_5_epic_games_logo/
+
+## D-084: Trial 6 = trial 5 + 11 more dropped labels
+- Date: 2026-12-03
+- Status: Accepted
+- Context: From the trial 5 images (e.g. the ice cube thumbnail, where base stacks speech bubble / video game screenshot / petri dish on one box) the user wants more labels dropped.
+- Options considered: build on trial 5; build on trial 4. Chose trial 5 (my assumption: the user did not say).
+- Decision: `drop_inner_boxes.py --trial 6` keeps all trial 5 rules (hand/head/epic games logo outer boxes, label drops) and also drops video game screenshot, petri dish, paint splatter, 3D printed part, question mark, briefcase of cash (user wrote "breifcase of cash"; the keyword is `briefcase of cash`), speech bubble, postmates logo, team logo, thumbs up icon, thumbs down icon. Ground truth filtered the same way (660 -> 536 rows).
+- Rationale: User's call.
+- Consequences: Base 1134 -> 785 boxes, OWLv2 3373 -> 2933 (after label drops, then the inner filter). video game screenshot, question mark, postmates logo and team logo were already removed for OWLv2 in trial 2, so they change base only; the others affect both. Metrics not reported (D-082); images in results/trial_6_more_labels_dropped/annotated/.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, prompts.py (TRIALS), results/trial_6_more_labels_dropped/
