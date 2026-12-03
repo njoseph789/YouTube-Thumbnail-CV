@@ -114,7 +114,8 @@ def main():
     ap.add_argument("--trial", type=int, default=2, choices=list(TRIALS),
                     help="1 = all keywords, 2 = pruned keywords (default)")
     ap.add_argument("--results", type=Path, default=None, help="default: results/<trial folder>")
-    ap.add_argument("--truth", type=Path, default=HERE / "ground_truth.csv")
+    ap.add_argument("--truth", type=Path, default=None,
+                    help="default: ground_truth.csv, or results/<trial>/ground_truth.csv if it exists")
     ap.add_argument("--experiment", default=None, help="default: the trial folder name")
     ap.add_argument("--bootstrap", type=int, default=1000)
     ap.add_argument("--no-mlflow", action="store_true")
@@ -123,6 +124,10 @@ def main():
         args.results = HERE / "results" / TRIALS[args.trial]
     if args.experiment is None:
         args.experiment = TRIALS[args.trial]
+    if args.truth is None:
+        trial_truth = args.results / "ground_truth.csv"
+        args.truth = trial_truth if trial_truth.exists() else HERE / "ground_truth.csv"
+    print(f"ground truth: {args.truth}")
 
     models = [m for m in MODEL_ORDER if (args.results / m / "keyword_scores.csv").exists()]
     if not models:

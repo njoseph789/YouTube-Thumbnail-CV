@@ -1,7 +1,5 @@
 image,model,prompt_category,label,score,x1,y1,x2,y2,x1_norm,y1_norm,x2_norm,y2_norm,img_w,img_h
 allenpan__LGD6ustR8Zs.jpg,owlv2,people,person,0.21893,158.4,65.9,977.3,720.0,0.12371,0.09155,0.76355,1.0,1280,720
-allenpan__LGD6ustR8Zs.jpg,owlv2,cartoon_characters,cartoon character,0.15472,158.4,65.9,977.3,720.0,0.12371,0.09155,0.76355,1.0,1280,720
-allenpan__LGD6ustR8Zs.jpg,owlv2,cartoon_characters,anime character,0.11591,158.4,65.9,977.3,720.0,0.12371,0.09155,0.76355,1.0,1280,720
 allenpan__LGD6ustR8Zs.jpg,owlv2,tools_electronics,wires,0.10972,0.0,0.6,381.0,426.0,0.0,0.00084,0.29768,0.59171,1280,720
 allenpan__LGD6ustR8Zs.jpg,owlv2,tools_electronics,jars,0.17835,974.3,128.8,1048.6,207.5,0.76116,0.17894,0.81924,0.28819,1280,720
 allenpan__LGD6ustR8Zs.jpg,owlv2,tools_electronics,shelf,0.19637,769.8,169.1,1271.9,297.9,0.60139,0.23481,0.9937,0.41374,1280,720
@@ -34,10 +32,13 @@ AM HOOPS__Gy5tXKUoigY.jpg,owlv2,sports,basketball,0.29328,425.7,694.1,515.8,720.
 AM HOOPS__Gy5tXKUoigY.jpg,owlv2,sports,scoreboard,0.11347,0.0,0.0,1232.9,715.9,0.0,0.0,0.96321,0.99425,1280,720
 AM HOOPS__tTY_bdAFA1w.jpg,owlv2,sports,scoreboard,0.17517,0.8,3.4,1270.2,720.0,0.0006,0.00473,0.99235,1.0,1280,720
 AM HOOPS__tTY_bdAFA1w.jpg,owlv2,vehicles_structures,building,0.29553,0.8,3.4,1270.2,720.0,0.0006,0.00473,0.99235,1.0,1280,720
-Casually Explained__tJrr3FAtf1U.jpg,owlv2,cartoon_characters,cartoon character,0.23273,1.6,66.4,368.3,718.1,0.00127,0.09217,0.28771,0.99738,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,owlv2,people,head,0.23825,85.2,68.2,344.3,383.4,0.06656,0.09466,0.26899,0.53255,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,owlv2,accessories,microphone,0.16136,313.2,265.8,359.5,325.7,0.24472,0.36915,0.2809,0.45234,1280,720
 Casually Explained__tJrr3FAtf1U.jpg,owlv2,tools_electronics,robot,0.10528,383.8,1.7,831.5,715.8,0.29982,0.00241,0.6496,0.99416,1280,720
 Casually Explained__tJrr3FAtf1U.jpg,owlv2,games_characters,umbrella,0.75305,983.1,246.7,1278.9,712.6,0.76806,0.34261,0.99911,0.98967,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,owlv2,games_characters,stool,0.43161,0.0,499.8,252.3,719.4,0.0,0.69418,0.19714,0.99917,1280,720
 Casually Explained__tJrr3FAtf1U.jpg,owlv2,games_characters,stool,0.34236,808.6,443.0,1012.0,607.8,0.63175,0.61532,0.7906,0.84421,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,owlv2,overlays,speech bubble,0.16186,85.2,68.2,344.3,383.4,0.06656,0.09466,0.26899,0.53255,1280,720
 Casually Explained__tJrr3FAtf1U.jpg,owlv2,overlays,speech bubble,0.10662,874.6,22.4,972.5,129.2,0.68328,0.03116,0.75974,0.17951,1280,720
 colinfurze__ia22wxdDzo0.jpg,owlv2,people,person,0.35832,172.7,10.2,1274.9,720.0,0.13494,0.01413,0.99601,1.0,1280,720
 colinfurze__ia22wxdDzo0.jpg,owlv2,people,hand,0.14524,1182.7,0.0,1277.8,91.1,0.92396,0.0,0.9983,0.12647,1280,720
@@ -120,7 +121,6 @@ DIYPerks__N3k9lWz48rw.jpg,owlv2,vehicles_structures,tree,0.18851,0.0,0.0,1199.0,
 DIYPerks__N3k9lWz48rw.jpg,owlv2,vehicles_structures,building,0.10818,0.0,0.0,1199.0,718.8,0.0,0.0,0.93669,0.99835,1280,720
 DIYPerks__N3k9lWz48rw.jpg,owlv2,logos,nintendo switch,0.48777,651.3,26.0,1280.0,614.1,0.50884,0.03613,1.0,0.85293,1280,720
 Domics__LAS4CSLAiyY.jpg,owlv2,people,head,0.11362,460.0,2.0,1056.0,711.6,0.35937,0.00273,0.825,0.98836,1280,720
-Domics__LAS4CSLAiyY.jpg,owlv2,cartoon_characters,cartoon character,0.10772,0.0,0.0,689.6,720.0,0.0,0.0,0.53877,1.0,1280,720
 Drew Gooden__hsMujJYPagQ.jpg,owlv2,people,person,0.23939,296.5,177.1,901.5,719.3,0.2316,0.24591,0.70433,0.99898,1280,720
 Drew Gooden__hsMujJYPagQ.jpg,owlv2,people,head,0.13059,288.5,42.4,312.9,61.5,0.22536,0.0589,0.24442,0.08543,1280,720
 Drew Gooden__hsMujJYPagQ.jpg,owlv2,accessories,helmet,0.10324,288.5,42.4,312.9,61.5,0.22536,0.0589,0.24442,0.08543,1280,720
@@ -139,7 +139,6 @@ Drew Gooden__XlznhdGuvWg.jpg,owlv2,people,person,0.35207,934.6,0.0,1279.1,720.0,
 Drew Gooden__XlznhdGuvWg.jpg,owlv2,people,person,0.32596,0.0,0.0,456.2,350.5,0.0,0.0,0.35641,0.48676,1280,720
 Drew Gooden__XlznhdGuvWg.jpg,owlv2,people,person,0.29778,1.8,376.2,541.0,720.0,0.00139,0.5225,0.42266,1.0,1280,720
 Drew Gooden__XlznhdGuvWg.jpg,owlv2,people,head,0.14678,449.3,0.6,601.0,142.9,0.35099,0.00081,0.46955,0.19843,1280,720
-Drew Gooden__XlznhdGuvWg.jpg,owlv2,cartoon_characters,cartoon character,0.12314,449.3,0.6,601.0,142.9,0.35099,0.00081,0.46955,0.19843,1280,720
 Drew Gooden__XlznhdGuvWg.jpg,owlv2,food,candy,0.10813,683.5,39.8,856.4,153.9,0.53396,0.05522,0.66908,0.21382,1280,720
 Drew Gooden__XlznhdGuvWg.jpg,owlv2,games_characters,crown,0.19256,683.5,39.8,856.4,153.9,0.53396,0.05522,0.66908,0.21382,1280,720
 Drew Gooden__XlznhdGuvWg.jpg,owlv2,overlays,circle,0.11149,449.3,0.6,601.0,142.9,0.35099,0.00081,0.46955,0.19843,1280,720
@@ -175,8 +174,6 @@ Good Work__V0_-eiDrfA0.jpg,owlv2,people,person,0.21053,1.6,111.6,418.2,717.5,0.0
 Good Work__V0_-eiDrfA0.jpg,owlv2,people,person,0.20076,893.8,102.1,1274.6,712.6,0.69827,0.14184,0.99575,0.98971,1280,720
 Good Work__V0_-eiDrfA0.jpg,owlv2,vehicles_structures,building,0.19073,428.9,69.3,1271.6,591.1,0.33506,0.09627,0.99347,0.82104,1280,720
 hacksmith__3TDn9a0e6qA.jpg,owlv2,people,person,0.24819,565.9,95.8,1280.0,720.0,0.44214,0.13305,1.0,1.0,1280,720
-hacksmith__3TDn9a0e6qA.jpg,owlv2,cartoon_characters,cartoon character,0.27204,565.9,95.8,1280.0,720.0,0.44214,0.13305,1.0,1.0,1280,720
-hacksmith__3TDn9a0e6qA.jpg,owlv2,cartoon_characters,anime character,0.10988,565.9,95.8,1280.0,720.0,0.44214,0.13305,1.0,1.0,1280,720
 hacksmith__3TDn9a0e6qA.jpg,owlv2,weapons_effects,explosion,0.1171,0.0,0.0,1193.2,719.9,0.0,0.0,0.93216,0.99984,1280,720
 hacksmith__3TDn9a0e6qA.jpg,owlv2,weapons_effects,confetti,0.11432,0.0,0.0,1193.2,719.9,0.0,0.0,0.93216,0.99984,1280,720
 hacksmith__3TDn9a0e6qA.jpg,owlv2,games_characters,toy figures,0.13722,565.9,95.8,1280.0,720.0,0.44214,0.13305,1.0,1.0,1280,720
@@ -208,8 +205,6 @@ hacksmith__LLNGqLObB_g.jpg,owlv2,weapons_effects,smoke,0.118,0.0,0.2,1264.5,716.
 Ididathing__D63FTbswmjw.jpg,owlv2,tools_electronics,workbench,0.17743,1.7,0.0,1267.8,718.2,0.00133,3e-05,0.99044,0.9975,1280,720
 Ididathing__D63FTbswmjw.jpg,owlv2,tools_electronics,pegboard,0.16019,1.7,0.0,1267.8,718.2,0.00133,3e-05,0.99044,0.9975,1280,720
 Ididathing__Jf4GBKmU8Ww.jpg,owlv2,people,person,0.3739,168.5,37.8,1158.8,717.7,0.13161,0.05248,0.90533,0.99674,1280,720
-Ididathing__Jf4GBKmU8Ww.jpg,owlv2,cartoon_characters,cartoon character,0.10112,168.5,37.8,1158.8,717.7,0.13161,0.05248,0.90533,0.99674,1280,720
-Ididathing__Jf4GBKmU8Ww.jpg,owlv2,cartoon_characters,anime character,0.11164,168.5,37.8,1158.8,717.7,0.13161,0.05248,0.90533,0.99674,1280,720
 Ididathing__Jf4GBKmU8Ww.jpg,owlv2,tools_electronics,magnet,0.18164,123.7,222.0,316.3,441.9,0.09664,0.30839,0.24712,0.61381,1280,720
 Ididathing__Jf4GBKmU8Ww.jpg,owlv2,tools_electronics,3D printed part,0.15468,123.7,222.0,316.3,441.9,0.09664,0.30839,0.24712,0.61381,1280,720
 Ididathing__Jf4GBKmU8Ww.jpg,owlv2,weapons_effects,lightning,0.17998,439.6,13.8,1274.2,386.3,0.34348,0.01917,0.99544,0.53653,1280,720
@@ -228,13 +223,9 @@ Incognito Mode__MST-0jsOTN0.jpg,owlv2,weapons_effects,explosion,0.13843,0.0,5.1,
 Incognito Mode__MST-0jsOTN0.jpg,owlv2,weapons_effects,steam,0.10966,0.0,5.1,1223.9,719.1,0.0,0.00713,0.95618,0.99875,1280,720
 Incognito Mode__MST-0jsOTN0.jpg,owlv2,weapons_effects,paint splatter,0.10249,0.0,5.1,1223.9,719.1,0.0,0.00713,0.95618,0.99875,1280,720
 Ironcane__0KR7M_OFk5A.jpg,owlv2,people,person,0.37357,736.8,0.0,1280.0,718.7,0.5756,0.0,1.0,0.99818,1280,720
-Ironcane__0KR7M_OFk5A.jpg,owlv2,cartoon_characters,cartoon character,0.11283,736.8,0.0,1280.0,718.7,0.5756,0.0,1.0,0.99818,1280,720
-Ironcane__0KR7M_OFk5A.jpg,owlv2,cartoon_characters,anime character,0.13248,736.8,0.0,1280.0,718.7,0.5756,0.0,1.0,0.99818,1280,720
 Ironcane__0KR7M_OFk5A.jpg,owlv2,weapons_effects,lightning,0.13631,12.2,0.0,956.3,718.4,0.00953,0.0,0.74708,0.9978,1280,720
 Ironcane__0KR7M_OFk5A.jpg,owlv2,weapons_effects,smoke,0.10904,12.2,0.0,956.3,718.4,0.00953,0.0,0.74708,0.9978,1280,720
 Ironcane__GggvYT-jqck.jpg,owlv2,people,person,0.21979,502.5,0.0,1274.1,719.1,0.39256,0.0,0.99537,0.99869,1280,720
-Ironcane__GggvYT-jqck.jpg,owlv2,cartoon_characters,cartoon character,0.34019,29.4,0.0,890.9,719.1,0.02294,0.0,0.69604,0.99873,1280,720
-Ironcane__GggvYT-jqck.jpg,owlv2,cartoon_characters,anime character,0.35097,502.5,0.0,1274.1,719.1,0.39256,0.0,0.99537,0.99869,1280,720
 Ironcane__GggvYT-jqck.jpg,owlv2,weapons_effects,lightning,0.10861,29.4,0.0,890.9,719.1,0.02294,0.0,0.69604,0.99873,1280,720
 Ironcane__GggvYT-jqck.jpg,owlv2,weapons_effects,flames,0.10366,0.6,140.7,107.0,263.0,0.00048,0.19541,0.08356,0.36531,1280,720
 Ironcane__GggvYT-jqck.jpg,owlv2,games_characters,toy figures,0.10861,29.4,0.0,890.9,719.1,0.02294,0.0,0.69604,0.99873,1280,720
@@ -251,10 +242,6 @@ jamesbruton__NLA5KKWO6Qw.jpg,owlv2,accessories,helmet,0.27156,221.7,72.1,326.1,1
 jamesbruton__NLA5KKWO6Qw.jpg,owlv2,accessories,face mask,0.11846,221.7,72.1,326.1,139.9,0.46195,0.2002,0.67941,0.3885,480,360
 jamesbruton__NLA5KKWO6Qw.jpg,owlv2,accessories,hard hat,0.20044,221.7,72.1,326.1,139.9,0.46195,0.2002,0.67941,0.3885,480,360
 jamesbruton__NLA5KKWO6Qw.jpg,owlv2,accessories,welding mask,0.13725,221.7,72.1,326.1,139.9,0.46195,0.2002,0.67941,0.3885,480,360
-jamesbruton__NLA5KKWO6Qw.jpg,owlv2,cartoon_characters,cartoon character,0.34607,68.4,87.2,283.3,313.7,0.1426,0.24223,0.5903,0.87147,480,360
-jamesbruton__NLA5KKWO6Qw.jpg,owlv2,cartoon_characters,cartoon character,0.21029,258.8,81.9,450.5,313.6,0.53924,0.22742,0.93864,0.87103,480,360
-jamesbruton__NLA5KKWO6Qw.jpg,owlv2,cartoon_characters,anime character,0.19717,258.8,81.9,450.5,313.6,0.53924,0.22742,0.93864,0.87103,480,360
-jamesbruton__NLA5KKWO6Qw.jpg,owlv2,cartoon_characters,anime character,0.14201,68.4,87.2,283.3,313.7,0.1426,0.24223,0.5903,0.87147,480,360
 jamesbruton__NLA5KKWO6Qw.jpg,owlv2,tools_electronics,robot,0.53137,68.4,87.2,283.3,313.7,0.1426,0.24223,0.5903,0.87147,480,360
 jamesbruton__NLA5KKWO6Qw.jpg,owlv2,tools_electronics,3D printed part,0.10705,221.7,72.1,326.1,139.9,0.46195,0.2002,0.67941,0.3885,480,360
 jamesbruton__NLA5KKWO6Qw.jpg,owlv2,weapons_effects,mandalorian helmet,0.37272,221.7,72.1,326.1,139.9,0.46195,0.2002,0.67941,0.3885,480,360
@@ -355,7 +342,6 @@ MichaelReeves__DvrkHAWj1Sk.jpg,owlv2,weapons_effects,paint splatter,0.12133,395.
 MichaelReeves__DvrkHAWj1Sk.jpg,owlv2,overlays,arrow,0.34006,203.8,66.5,313.1,243.3,0.15918,0.09241,0.24458,0.33786,1280,720
 MichaelReeves__DvrkHAWj1Sk.jpg,owlv2,overlays,exclamation mark,0.18347,203.8,66.5,313.1,243.3,0.15918,0.09241,0.24458,0.33786,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,owlv2,people,person,0.36793,166.1,38.5,1271.3,714.9,0.12979,0.0535,0.99324,0.99288,1280,720
-MichaelReeves__fzJrH_DR6SY.jpg,owlv2,cartoon_characters,cartoon character,0.10259,166.1,38.5,1271.3,714.9,0.12979,0.0535,0.99324,0.99288,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,owlv2,tools_electronics,pegboard,0.17723,3.8,3.3,1267.2,718.5,0.00296,0.00462,0.99,0.99793,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,owlv2,weapons_effects,paint splatter,0.10358,3.8,3.3,1267.2,718.5,0.00296,0.00462,0.99,0.99793,1280,720
 Nanogenix__5pac4eddOXU.jpg,owlv2,vehicles_structures,mountain,0.14462,1187.2,1.5,1279.9,117.7,0.92747,0.00202,0.99991,0.16353,1280,720
@@ -363,10 +349,6 @@ Nanogenix__5pac4eddOXU.jpg,owlv2,vehicles_structures,ruins,0.37565,0.7,5.7,1266.
 Nanogenix__5pac4eddOXU.jpg,owlv2,weapons_effects,lightning,0.16824,1221.1,116.2,1280.0,127.1,0.95395,0.16143,1.0,0.17647,1280,720
 Nanogenix__AyDkJYl9TiQ.jpg,owlv2,people,person,0.3056,502.2,0.0,1278.1,720.0,0.39238,7e-05,0.99852,1.0,1280,720
 Nanogenix__AyDkJYl9TiQ.jpg,owlv2,people,person,0.17945,54.2,3.3,591.1,662.5,0.04237,0.00455,0.46178,0.92016,1280,720
-Nanogenix__AyDkJYl9TiQ.jpg,owlv2,cartoon_characters,cartoon character,0.3523,54.2,3.3,591.1,662.5,0.04237,0.00455,0.46178,0.92016,1280,720
-Nanogenix__AyDkJYl9TiQ.jpg,owlv2,cartoon_characters,cartoon character,0.11922,502.2,0.0,1278.1,720.0,0.39238,7e-05,0.99852,1.0,1280,720
-Nanogenix__AyDkJYl9TiQ.jpg,owlv2,cartoon_characters,anime character,0.33776,54.2,3.3,591.1,662.5,0.04237,0.00455,0.46178,0.92016,1280,720
-Nanogenix__AyDkJYl9TiQ.jpg,owlv2,cartoon_characters,anime character,0.16924,502.2,0.0,1278.1,720.0,0.39238,7e-05,0.99852,1.0,1280,720
 Nanogenix__AyDkJYl9TiQ.jpg,owlv2,weapons_effects,flames,0.14681,2.5,28.3,172.8,666.3,0.00197,0.03926,0.13501,0.92543,1280,720
 Nanogenix__AyDkJYl9TiQ.jpg,owlv2,weapons_effects,explosion,0.14723,2.5,28.3,172.8,666.3,0.00197,0.03926,0.13501,0.92543,1280,720
 Nanogenix__AyDkJYl9TiQ.jpg,owlv2,games_characters,squirtle,0.22347,54.2,3.3,591.1,662.5,0.04237,0.00455,0.46178,0.92016,1280,720
@@ -374,12 +356,6 @@ Nanogenix__AyDkJYl9TiQ.jpg,owlv2,games_characters,gyarados,0.11408,54.2,3.3,591.
 Nanogenix__AyDkJYl9TiQ.jpg,owlv2,games_characters,gyarados,0.10863,2.5,28.3,172.8,666.3,0.00197,0.03926,0.13501,0.92543,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,people,person,0.27439,580.9,0.0,1280.0,720.0,0.45383,0.0,1.0,1.0,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,people,person,0.12583,0.4,6.0,237.7,582.6,0.00034,0.00832,0.18567,0.80915,1280,720
-Nanogenix__PYE0FNRu0Hc.jpg,owlv2,cartoon_characters,cartoon character,0.44882,0.4,6.0,237.7,582.6,0.00034,0.00832,0.18567,0.80915,1280,720
-Nanogenix__PYE0FNRu0Hc.jpg,owlv2,cartoon_characters,cartoon character,0.43693,354.3,177.8,512.7,522.3,0.27676,0.24698,0.40057,0.72541,1280,720
-Nanogenix__PYE0FNRu0Hc.jpg,owlv2,cartoon_characters,cartoon character,0.17401,580.9,0.0,1280.0,720.0,0.45383,0.0,1.0,1.0,1280,720
-Nanogenix__PYE0FNRu0Hc.jpg,owlv2,cartoon_characters,anime character,0.36672,0.4,6.0,237.7,582.6,0.00034,0.00832,0.18567,0.80915,1280,720
-Nanogenix__PYE0FNRu0Hc.jpg,owlv2,cartoon_characters,anime character,0.3134,354.3,177.8,512.7,522.3,0.27676,0.24698,0.40057,0.72541,1280,720
-Nanogenix__PYE0FNRu0Hc.jpg,owlv2,cartoon_characters,anime character,0.22098,580.9,0.0,1280.0,720.0,0.45383,0.0,1.0,1.0,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,sports,basketball court,0.13276,233.6,294.4,614.3,574.4,0.18248,0.40889,0.47991,0.79773,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,tools_electronics,robot,0.22612,354.3,177.8,512.7,522.3,0.27676,0.24698,0.40057,0.72541,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,tools_electronics,robot,0.11569,0.4,6.0,237.7,582.6,0.00034,0.00832,0.18567,0.80915,1280,720
@@ -392,9 +368,6 @@ Nanogenix__PYE0FNRu0Hc.jpg,owlv2,games_characters,squirtle,0.13126,354.3,177.8,5
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,games_characters,squirtle,0.11842,0.4,6.0,237.7,582.6,0.00034,0.00832,0.18567,0.80915,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,games_characters,toy figures,0.17636,354.3,177.8,512.7,522.3,0.27676,0.24698,0.40057,0.72541,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,owlv2,games_characters,toy figures,0.15162,0.4,6.0,237.7,582.6,0.00034,0.00832,0.18567,0.80915,1280,720
-Nanogenix__YWmpnyGWKnY.jpg,owlv2,cartoon_characters,cartoon character,0.15109,349.6,170.0,502.0,277.0,0.27314,0.23615,0.39218,0.38467,1280,720
-Nanogenix__YWmpnyGWKnY.jpg,owlv2,cartoon_characters,cartoon character,0.10256,265.6,238.9,690.3,672.9,0.2075,0.3318,0.5393,0.93464,1280,720
-Nanogenix__YWmpnyGWKnY.jpg,owlv2,cartoon_characters,anime character,0.12044,349.6,170.0,502.0,277.0,0.27314,0.23615,0.39218,0.38467,1280,720
 Nanogenix__YWmpnyGWKnY.jpg,owlv2,tools_electronics,wires,0.15321,0.0,404.4,79.9,653.4,0.0,0.5617,0.06243,0.90753,1280,720
 Nanogenix__YWmpnyGWKnY.jpg,owlv2,tools_electronics,speaker,0.162,0.1,132.1,24.7,413.7,4e-05,0.1835,0.01929,0.57455,1280,720
 Nanogenix__YWmpnyGWKnY.jpg,owlv2,tools_electronics,game case,0.18498,68.7,121.2,256.0,691.0,0.0537,0.16839,0.20003,0.9597,1280,720
@@ -425,16 +398,10 @@ PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,owlv2,vehicles_structures,building,
 PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,owlv2,weapons_effects,steam,0.157,62.8,0.0,1280.0,720.0,0.04908,0.0,1.0,1.0,1280,720
 PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,owlv2,overlays,circle,0.29019,1.0,400.4,313.2,716.5,0.00077,0.55611,0.24468,0.99521,1280,720
 PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,owlv2,overlays,red circle,0.25768,1.0,400.4,313.2,716.5,0.00077,0.55611,0.24468,0.99521,1280,720
-Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,cartoon_characters,cartoon character,0.48426,182.8,0.0,1062.1,719.8,0.14282,0.0,0.82977,0.9997,1280,720
-Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,cartoon_characters,cartoon character,0.31795,793.3,6.5,1232.3,720.0,0.61974,0.00903,0.96271,1.0,1280,720
-Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,cartoon_characters,anime character,0.30623,182.8,0.0,1062.1,719.8,0.14282,0.0,0.82977,0.9997,1280,720
-Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,cartoon_characters,anime character,0.1584,793.3,6.5,1232.3,720.0,0.61974,0.00903,0.96271,1.0,1280,720
 Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,games_characters,squirtle,0.16426,182.8,0.0,1062.1,719.8,0.14282,0.0,0.82977,0.9997,1280,720
 Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,games_characters,squirtle,0.114,793.3,6.5,1232.3,720.0,0.61974,0.00903,0.96271,1.0,1280,720
 Scamboli Reviews__fsiszYk_-j4.jpg,owlv2,games_characters,gyarados,0.29077,793.3,6.5,1232.3,720.0,0.61974,0.00903,0.96271,1.0,1280,720
 Scamboli Reviews__IqKR1rfiwp4.jpg,owlv2,people,hair,0.13008,15.9,0.0,1103.1,719.8,0.01241,3e-05,0.86178,0.99973,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,owlv2,cartoon_characters,cartoon character,0.1928,15.9,0.0,1103.1,719.8,0.01241,3e-05,0.86178,0.99973,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,owlv2,cartoon_characters,anime character,0.34973,15.9,0.0,1103.1,719.8,0.01241,3e-05,0.86178,0.99973,1280,720
 Scamboli Reviews__IqKR1rfiwp4.jpg,owlv2,overlays,red circle,0.10414,8.3,0.0,1277.1,720.0,0.00651,0.0,0.99777,1.0,1280,720
 Scamboli Reviews__NS0ryWdNJwA.jpg,owlv2,games_characters,squirtle,0.12195,757.4,19.5,1280.0,718.0,0.59169,0.02712,1.0,0.9972,1280,720
 Scamboli Reviews__NS0ryWdNJwA.jpg,owlv2,games_characters,gyarados,0.19948,757.4,19.5,1280.0,718.0,0.59169,0.02712,1.0,0.9972,1280,720
@@ -584,18 +551,13 @@ TheBackyardScientist__VTIWcK14tQE.jpg,owlv2,tools_electronics,pegboard,0.12679,1
 TheBackyardScientist__VTIWcK14tQE.jpg,owlv2,vehicles_structures,bridge,0.25132,0.0,57.9,1219.5,718.7,0.0,0.08036,0.95276,0.99818,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,owlv2,vehicles_structures,fence,0.18003,0.0,57.9,1219.5,718.7,0.0,0.08036,0.95276,0.99818,1280,720
 Thinking Basketball__OSmKEaZD_vQ.jpg,owlv2,people,person,0.28589,536.2,154.1,1232.7,719.4,0.41888,0.21401,0.96304,0.99915,1280,720
-Thinking Basketball__OSmKEaZD_vQ.jpg,owlv2,cartoon_characters,cartoon character,0.15581,925.6,52.4,1274.7,720.0,0.72312,0.07282,0.99587,1.0,1280,720
+Thinking Basketball__OSmKEaZD_vQ.jpg,owlv2,people,head,0.15386,1034.9,55.7,1193.8,291.3,0.80855,0.07739,0.93262,0.40454,1280,720
+Thinking Basketball__OSmKEaZD_vQ.jpg,owlv2,sports,basketball jersey,0.64257,978.8,281.6,1279.9,719.1,0.76468,0.39107,0.99993,0.99873,1280,720
 Thinking Basketball__OSmKEaZD_vQ.jpg,owlv2,sports,scoreboard,0.42995,0.0,15.2,902.8,720.0,0.0,0.0211,0.70533,1.0,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,owlv2,people,person,0.27885,789.5,0.6,1274.1,525.3,0.61677,0.00085,0.99537,0.72961,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,owlv2,people,person,0.27815,356.2,0.0,885.8,524.1,0.27827,0.0,0.692,0.72795,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,owlv2,people,person,0.25328,0.0,1.9,476.3,527.5,0.0,0.00263,0.37213,0.73266,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,owlv2,people,head,0.1585,356.2,0.0,885.8,524.1,0.27827,0.0,0.692,0.72795,1280,720
-Trash Taste__5TH9ASRfxpc.jpg,owlv2,cartoon_characters,cartoon character,0.25136,1229.8,47.7,1279.5,309.0,0.96081,0.06621,0.99964,0.42919,1280,720
-Trash Taste__5TH9ASRfxpc.jpg,owlv2,cartoon_characters,cartoon character,0.19312,356.2,0.0,885.8,524.1,0.27827,0.0,0.692,0.72795,1280,720
-Trash Taste__5TH9ASRfxpc.jpg,owlv2,cartoon_characters,anime character,0.37266,356.2,0.0,885.8,524.1,0.27827,0.0,0.692,0.72795,1280,720
-Trash Taste__5TH9ASRfxpc.jpg,owlv2,cartoon_characters,anime character,0.20209,1229.8,47.7,1279.5,309.0,0.96081,0.06621,0.99964,0.42919,1280,720
-Trash Taste__5TH9ASRfxpc.jpg,owlv2,cartoon_characters,anime character,0.18968,789.5,0.6,1274.1,525.3,0.61677,0.00085,0.99537,0.72961,1280,720
-Trash Taste__5TH9ASRfxpc.jpg,owlv2,cartoon_characters,anime character,0.1673,0.0,1.9,476.3,527.5,0.0,0.00263,0.37213,0.73266,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,owlv2,sports,scoreboard,0.14135,0.0,526.1,1252.6,715.4,0.0,0.73074,0.97861,0.99356,1280,720
 Veritasium__Pm9CQn07OjU.jpg,owlv2,people,person,0.18709,346.2,0.0,1235.9,720.0,0.27044,0.0,0.96552,1.0,1280,720
 Veritasium__Pm9CQn07OjU.jpg,owlv2,sports,scoreboard,0.28122,2.6,113.7,674.7,717.6,0.00202,0.15794,0.5271,0.9967,1280,720
@@ -622,8 +584,6 @@ whatslaps__Eg1uCxzRghM.jpg,owlv2,sports,scoreboard,0.19762,109.9,450.5,1175.6,68
 whatslaps__hxfw6Fu50nc.jpg,owlv2,people,person,0.29363,928.2,1.8,1277.0,714.6,0.72514,0.00254,0.99762,0.99244,1280,720
 whatslaps__hxfw6Fu50nc.jpg,owlv2,people,person,0.25878,2.1,0.0,706.0,720.0,0.00165,0.0,0.55159,1.0,1280,720
 whatslaps__hxfw6Fu50nc.jpg,owlv2,people,person,0.20791,433.6,0.0,1007.4,714.5,0.33874,0.0,0.78699,0.99238,1280,720
-whatslaps__hxfw6Fu50nc.jpg,owlv2,cartoon_characters,cartoon character,0.10556,928.2,1.8,1277.0,714.6,0.72514,0.00254,0.99762,0.99244,1280,720
-whatslaps__hxfw6Fu50nc.jpg,owlv2,cartoon_characters,cartoon character,0.10236,433.6,0.0,1007.4,714.5,0.33874,0.0,0.78699,0.99238,1280,720
 whatslaps__p5brMRgRe9w.jpg,owlv2,people,person,0.27765,758.0,1.0,1280.0,541.4,0.59219,0.00132,1.0,0.75193,1280,720
 whatslaps__p5brMRgRe9w.jpg,owlv2,people,person,0.12498,1121.4,700.2,1182.9,720.0,0.87612,0.97256,0.92416,1.0,1280,720
 whatslaps__p5brMRgRe9w.jpg,owlv2,people,person,0.10263,428.4,700.9,456.3,719.4,0.33469,0.97347,0.35646,0.9991,1280,720
@@ -636,30 +596,19 @@ whatslaps__p5brMRgRe9w.jpg,owlv2,weapons_effects,dollar bills,0.17385,686.6,684.
 whatslaps__p5brMRgRe9w.jpg,owlv2,weapons_effects,dollar bills,0.13655,923.4,664.6,1125.7,718.8,0.72144,0.92301,0.87946,0.99835,1280,720
 whatslaps__p5brMRgRe9w.jpg,owlv2,weapons_effects,dollar bills,0.12712,1164.9,671.5,1275.2,704.7,0.91005,0.93269,0.99628,0.97876,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,people,person,0.25193,6.8,0.0,652.5,717.8,0.00534,0.0,0.5098,0.99692,1280,720
-WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,cartoon_characters,cartoon character,0.19359,507.4,2.9,1280.0,718.9,0.39639,0.00407,1.0,0.99842,1280,720
-WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,cartoon_characters,cartoon character,0.14138,6.8,0.0,652.5,717.8,0.00534,0.0,0.5098,0.99692,1280,720
-WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,cartoon_characters,anime character,0.12974,6.8,0.0,652.5,717.8,0.00534,0.0,0.5098,0.99692,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,tools_electronics,robot,0.13333,507.4,2.9,1280.0,718.9,0.39639,0.00407,1.0,0.99842,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,weapons_effects,fire,0.13282,507.4,2.9,1280.0,718.9,0.39639,0.00407,1.0,0.99842,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,weapons_effects,flames,0.11838,507.4,2.9,1280.0,718.9,0.39639,0.00407,1.0,0.99842,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,weapons_effects,explosion,0.21225,507.4,2.9,1280.0,718.9,0.39639,0.00407,1.0,0.99842,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,owlv2,games_characters,gyarados,0.1608,507.4,2.9,1280.0,718.9,0.39639,0.00407,1.0,0.99842,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,owlv2,people,person,0.36145,0.0,0.0,1212.1,720.0,0.0,0.0,0.94692,1.0,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,owlv2,cartoon_characters,cartoon character,0.15371,0.0,0.0,1212.1,720.0,0.0,0.0,0.94692,1.0,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,owlv2,cartoon_characters,anime character,0.15014,0.0,0.0,1212.1,720.0,0.0,0.0,0.94692,1.0,1280,720
 WolfeyVGC__HVZIEtHCb3k.jpg,owlv2,vehicles_structures,ruins,0.12168,20.2,1.1,599.5,451.2,0.03158,0.00239,0.93667,0.94005,640,480
 WolfeyVGC__HVZIEtHCb3k.jpg,owlv2,weapons_effects,explosion,0.12699,20.2,1.1,599.5,451.2,0.03158,0.00239,0.93667,0.94005,640,480
 WolfeyVGC__qopbbXxz7oo.jpg,owlv2,people,person,0.30793,454.3,0.0,1280.0,718.0,0.35489,0.0,1.0,0.99727,1280,720
-WolfeyVGC__qopbbXxz7oo.jpg,owlv2,cartoon_characters,cartoon character,0.28311,0.0,0.0,629.6,719.7,0.0,0.0,0.49185,0.99958,1280,720
-WolfeyVGC__qopbbXxz7oo.jpg,owlv2,cartoon_characters,cartoon character,0.13287,454.3,0.0,1280.0,718.0,0.35489,0.0,1.0,0.99727,1280,720
 WolfeyVGC__qopbbXxz7oo.jpg,owlv2,tools_electronics,robot,0.15052,0.0,0.0,629.6,719.7,0.0,0.0,0.49185,0.99958,1280,720
 WolfeyVGC__qopbbXxz7oo.jpg,owlv2,games_characters,squirtle,0.66526,0.0,0.0,629.6,719.7,0.0,0.0,0.49185,0.99958,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,owlv2,people,person,0.2382,4.1,0.0,790.3,720.0,0.00322,0.0,0.61744,1.0,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,owlv2,people,head,0.11951,605.5,5.8,1275.2,718.4,0.47307,0.00805,0.99628,0.99771,1280,720
-WolfeyVGC__QP_WCnTglQc.jpg,owlv2,cartoon_characters,cartoon character,0.27974,356.0,4.8,864.3,709.8,0.27813,0.00663,0.6752,0.98582,1280,720
-WolfeyVGC__QP_WCnTglQc.jpg,owlv2,cartoon_characters,cartoon character,0.27787,605.5,5.8,1275.2,718.4,0.47307,0.00805,0.99628,0.99771,1280,720
-WolfeyVGC__QP_WCnTglQc.jpg,owlv2,cartoon_characters,anime character,0.12943,356.0,4.8,864.3,709.8,0.27813,0.00663,0.6752,0.98582,1280,720
-WolfeyVGC__QP_WCnTglQc.jpg,owlv2,cartoon_characters,anime character,0.12533,605.5,5.8,1275.2,718.4,0.47307,0.00805,0.99628,0.99771,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,owlv2,tools_electronics,robot,0.15747,605.5,5.8,1275.2,718.4,0.47307,0.00805,0.99628,0.99771,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,owlv2,games_characters,squirtle,0.38043,605.5,5.8,1275.2,718.4,0.47307,0.00805,0.99628,0.99771,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,owlv2,games_characters,squirtle,0.14786,356.0,4.8,864.3,709.8,0.27813,0.00663,0.6752,0.98582,1280,720

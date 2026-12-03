@@ -10,6 +10,7 @@ Open-vocabulary detectors (Grounding DINO tiny/base, OWLv2) run over the 100-ima
 | **1** | `results/trial_1_all_labels/` | Every keyword in `prompts.KEYWORDS` (153) for every model. | tiny, base, owlv2 |
 | **2** | `results/trial_2_pruned_labels/` | Labels the EDA found redundant or unreliable are no longer searched for (`prompts.REMOVED_TRIAL2`): base 147 keywords, OWLv2 117. | base, owlv2 |
 | **3** | `results/trial_3_no_inner_boxes/` | Trial 2 detections with every box dropped that sits inside a larger box of the same model (`drop_inner_boxes.py`; at least 0.9 of its area inside, IoU below 0.8). No model rerun. | base, owlv2 |
+| **4** | `results/trial_4_inner_of_hand_head/` | Like trial 3, but only boxes inside a `hand` or `head` box are dropped. | base, owlv2 |
 
 Trial 1 is the baseline and is never overwritten. Everything that differs between the trials is in
 `prompts.py` (`TRIALS`, `REMOVED_TRIAL2`, `keywords_for`, `prompts_for`); the scripts take `--trial 1|2`
@@ -94,13 +95,39 @@ Image-level mAP against `ground_truth.csv` (100 images; run on an Intel Arc B580
 
 `python experiments/object_detection/drop_inner_boxes.py`, then `evaluate.py --trial 3` and `draw_boxes.py --trial 3`.
 
-| Trial 3 vs trial 2 | Base | OWLv2 |
-|---|---|---|
-| Boxes | 2003 -> 528 | 3930 -> 665 |
-| mAP, own keywords | 0.552 -> 0.411 | 0.739 -> 0.364 |
-| `mAP_common` | 0.600 -> 0.459 | 0.743 -> 0.362 |
-| Micro F1 | 0.413 -> 0.191 | 0.421 -> 0.298 |
+- `cartoon character`, `anime character`, `dragon ball character`, `pixel art` and `dollar sign` are dropped as
+  labels (detections, scores and ground truth), so their boxes are not outer boxes either.
+- Every box inside a larger box of the same model is dropped (at least 0.9 inside, IoU below 0.8).
+- The ground truth has no boxes, so it is filtered with the detections as a proxy: a label is removed
+  from an image when it has boxes there (either model) and all of them are inner boxes. The filtered
+  copy is `results/trial_3_no_inner_boxes/ground_truth.csv` (660 -> 344 rows); `ground_truth.csv` is untouched.
+  Labels dropped most: hair 56, head 53, hand 43, beard 21, glasses 17.
 
-mAP falls because a keyword that only appears inside a larger box (glasses, beard, finger, hand) is
-no longer detected in that image. OWLv2 loses more, since it labels many parts. Image-level scoring
-does not reward keeping only the outer box.
+| Trial 2 vs 3 | Base | OWLv2 |
+|---|---|---|
+| Boxes (trial 3 also without the dropped labels above) | 2003 -> 424 | 3930 -> 614 |
+| mAP, own keywords | 0.552 -> 0.498 | 0.739 -> 0.594 |
+| `mAP_common` | 0.600 -> 0.561 | 0.743 -> 0.596 |
+| Micro F1 | 0.413 -> 0.338 | 0.421 -> 0.415 |
+
+Scoring trial 3 against the unfiltered ground truth gave much lower mAP, because labels that only appear
+inside a bigger box were still counted. Trial 3 scores use a different ground truth from trials 1 and 2,
+so they are not directly comparable. The OWLv2 minus base mAP difference is within noise
+(95% interval -0.10 to +0.14).
+
+## Trial 4 (only inner boxes of `hand` and `head` dropped)
+
+`python experiments/object_detection/drop_inner_boxes.py --trial 4`, then `evaluate.py --trial 4` and
+`draw_boxes.py --trial 4`. Same containment rule, cartoon/anime character dropped, ground truth filtered
+the same way (660 -> 562 rows, in `results/trial_4_inner_of_hand_head/ground_truth.csv`).
+
+| Trial 4 | Base | OWLv2 |
+|---|---|---|
+| Boxes | 1558 -> 1244 | 3804 -> 3322 |
+| mAP, own keywords | 0.540 | 0.724 |
+| `mAP_common` | 0.582 | 0.729 |
+| Micro F1 | 0.412 | 0.398 |
+
+OWLv2 minus base mAP: +0.07 to +0.20 (significant). OWLv2 recall 0.92, base 0.59.
+
+Trial 4 box counts start after the label drops (trial 2: base 2003 -> 1558, OWLv2 3930 -> 3804).

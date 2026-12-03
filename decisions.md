@@ -1,0 +1,61 @@
+# Decisions
+
+Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree and is not in this one; numbering continues from D-076.
+
+## D-076: Evaluate trial 3 against a ground truth filtered with detections as the proxy
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Trial 3 drops inner boxes (D-072 to D-075), so scoring it against labels it deliberately ignores is unfair. The ground truth is image-level with no boxes, so which labels are "inside" another cannot be read from it.
+- Options considered: (1) use detections as the proxy, drop a ground-truth label from an image when all its boxes are inner; (2) drop a fixed list of part labels (finger, hand, glasses, beard, hair, head) everywhere.
+- Decision: Option 1, using boxes from both models. A label with no boxes at all stays in the ground truth.
+- Rationale: Per image and automatic; keeps part labels where they are the outer object.
+- Consequences: Depends on model output, so the filtered truth is only for trial 3 and is not comparable with trials 1 and 2. Filtered copy in results/trial_3_no_inner_boxes/ground_truth.csv (660 -> 346 rows); ground_truth.csv untouched. evaluate.py --trial 3 picks it up automatically.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, evaluate.py, results/trial_3_no_inner_boxes/
+
+## D-077: Drop `cartoon character` as a label in trial 3
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Base boxes `cartoon character` on real people (false positives, e.g. the Almost Friday thumbnail).
+- Options considered: keep it (D-060); drop it from trial 3 only.
+- Decision: Drop `cartoon character` from trial 3 detections, keyword scores and ground truth, before the inner-box filter, so its boxes are not outer boxes. `anime character` stays. Trials 1 and 2 are unchanged.
+- Rationale: User's call.
+- Consequences: Changes the keyword list for trial 3 only (D-060 kept it for trial 2). Removed 4 ground-truth rows, 197 base and 79 OWLv2 boxes.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, results/trial_3_no_inner_boxes/
+
+## D-078: Trial 3 results with filtered ground truth
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Rerun of trial 3 after D-076 and D-077.
+- Decision: Record results. Base 2003 -> 458 boxes, OWLv2 3930 -> 638. mAP base 0.479, OWLv2 0.615; mAP_common 0.535 vs 0.617; micro F1 0.298 vs 0.426. OWLv2 minus base mAP is within noise (95% interval -0.03 to +0.20). With the unfiltered ground truth it was base 0.411, OWLv2 0.364.
+- Consequences: The filtered ground truth removes most of the mAP drop. OWLv2 keeps the lead on recall (0.75 vs 0.37) but the mAP gap is no longer significant, so the combination case rests on recall and on labels each model does better.
+- Files affected: experiments/object_detection/README.md
+
+## D-079: Also drop `anime character` in trial 3 (and trial 4)
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Follow-on to D-077 (`cartoon character` dropped).
+- Options considered: keep `anime character`; drop it as well.
+- Decision: Drop `anime character` the same way, before the inner-box filter. Applies to trials 3 and 4. Trials 1 and 2 are unchanged. Supersedes the "anime character stays" part of D-077.
+- Rationale: User's call.
+- Consequences: Trial 3 rerun: base 2003 -> 408 boxes, OWLv2 3930 -> 614; 12 ground-truth rows removed (anime + cartoon). Trial 3 mAP base 0.495, OWLv2 0.594 (mAP_common 0.558 vs 0.596, within noise: -0.09 to +0.15). Micro F1 0.343 vs 0.415.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, results/trial_3_no_inner_boxes/
+
+## D-080: Trial 4 = drop only boxes inside a `hand` or `head` box
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Dropping every inner box (trial 3) is aggressive. User wants to try dropping only inner labels found within `hand` and `head`; everything else is fine.
+- Options considered: all inner boxes (trial 3); only inside hand/head (trial 4).
+- Decision: `drop_inner_boxes.py --trial 4`: same containment rule (>=0.9 inside, IoU < 0.8, within each model), but only `hand`/`head` boxes count as outer boxes. `cartoon character` and `anime character` are dropped as in trial 3 (my assumption: user said everything else is fine, so I applied the label drops to this trial too). Ground truth filtered with the same detections proxy (D-076), written to the trial folder.
+- Rationale: Keeps part labels like `glasses`/`beard` that sit inside `person`, while removing finger/nail-type duplicates inside hand and face parts inside head.
+- Consequences: base 1619 -> 1305 boxes, OWLv2 3804 -> 3322. Ground truth 660 -> 570 rows. mAP base 0.533, OWLv2 0.724; mAP_common 0.582 vs 0.729; OWLv2 minus base +0.07 to +0.20 (significant). Micro F1 0.404 vs 0.398; recall 0.59 vs 0.92. Scores use a different ground truth than trials 1-3, so not directly comparable.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, prompts.py (TRIALS), results/trial_4_inner_of_hand_head/
+
+## D-081: Also drop `dragon ball character`, `pixel art`, `dollar sign` in trials 3 and 4
+- Date: 2026-12-03
+- Status: Accepted
+- Context: These three were already removed for OWLv2 in trial 2 (D-062/D-061 area); base still searched them.
+- Options considered: drop for base only in trials 3/4; drop for both (no effect on OWLv2, already absent).
+- Decision: Add them to the dropped-label set in `drop_inner_boxes.py`, applied to detections, keyword scores and ground truth in trials 3 and 4 (my assumption that both trials should get it). Trials 1 and 2 unchanged.
+- Rationale: User's call.
+- Consequences: Base 142 keywords in trials 3/4. Trial 3: base 1558 -> 424 boxes, mAP base 0.498 / OWLv2 0.594, within noise (-0.10 to +0.14); micro F1 0.338 vs 0.415. Trial 4: base 1558 -> 1244 boxes, OWLv2 3804 -> 3322; mAP base 0.540 / OWLv2 0.724 (mAP_common 0.582 vs 0.729), OWLv2 ahead by +0.07 to +0.20 (significant); micro F1 0.412 vs 0.398. Ground truth 660 -> 344 (trial 3) and 562 (trial 4).
+- Files affected: experiments/object_detection/drop_inner_boxes.py, README.md, results/trial_3_no_inner_boxes/, results/trial_4_inner_of_hand_head/
