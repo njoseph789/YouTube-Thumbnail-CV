@@ -83,6 +83,45 @@ def make_prompt(keywords):
 
 PROMPTS = {name: make_prompt(kws) for name, kws in KEYWORDS.items()}
 
+# ---------------------------------------------------------------------------
+# Trials
+# ---------------------------------------------------------------------------
+# Trial 1 = every keyword above, for every model (results/trial_1_all_labels).
+# Trial 2 = the same keywords minus the labels the EDA (eda_base_owlv2.ipynb and
+# eda_overlap_examples.ipynb) found redundant or unreliable (results/trial_2_pruned_labels).
+# KEYWORDS / PROMPTS above stay the trial 1 lists; use keywords_for / prompts_for to
+# get the list a given model searches for in a given trial.
+TRIALS = {1: "trial_1_all_labels", 2: "trial_2_pruned_labels"}
+
+_REMOVED_BOTH = ["basketball player", "emoji", "action figure", "astronaut"]
+REMOVED_TRIAL2 = {
+    "tiny": [],  # not rerun in trial 2
+    "base": _REMOVED_BOTH + ["gyarados", "man"],
+    "owlv2": _REMOVED_BOTH + [
+        "channel logo", "youtube logo", "google logo", "postmates logo", "sticker",
+        "ubereats logo",
+        "man", "woman", "boy", "child",
+        "epic games logo", "team logo", "doordash logo", "pixel art", "dollar sign", "demon",
+        "drawn monster", "goku", "dragon ball character", "pokemon",
+        "ear protection", "headphones", "phone", "smartphone", "camera", "lens",
+        "jersey", "question mark",
+        "video game screenshot", "money", "armor suit", "iron man suit",
+    ],
+}
+
+
+def keywords_for(model, trial=2):
+    """Category -> keyword list that `model` searches for in `trial` (empty categories dropped)."""
+    if trial == 1:
+        return {c: list(k) for c, k in KEYWORDS.items()}
+    removed = set(REMOVED_TRIAL2[model])
+    kept = {c: [k for k in kws if k not in removed] for c, kws in KEYWORDS.items()}
+    return {c: k for c, k in kept.items() if k}
+
+
+def prompts_for(model, trial=2):
+    return {c: make_prompt(k) for c, k in keywords_for(model, trial).items()}
+
 if __name__ == "__main__":
     for name, prompt in PROMPTS.items():
         print(f"[{name}] ({len(KEYWORDS[name])} keywords)\n{prompt}\n")
