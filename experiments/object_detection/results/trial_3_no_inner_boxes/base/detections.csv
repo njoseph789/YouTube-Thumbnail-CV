@@ -1,36 +1,38 @@
 image,model,prompt_category,label,score,x1,y1,x2,y2,x1_norm,y1_norm,x2_norm,y2_norm,img_w,img_h
 allenpan__LGD6ustR8Zs.jpg,base,people,person,0.39672,145.2,62.5,992.4,716.5,0.1134,0.08677,0.77531,0.99512,1280,720
 allenpan__LGD6ustR8Zs.jpg,base,people,child,0.35136,142.8,61.5,987.9,714.6,0.11158,0.08542,0.77178,0.99249,1280,720
-allenpan__LGD6ustR8Zs.jpg,base,cartoon_characters,cartoon character,0.58421,148.1,60.5,990.3,716.8,0.11571,0.08405,0.77367,0.99556,1280,720
-allenpan__LGD6ustR8Zs.jpg,base,cartoon_characters,anime character,0.3969,148.1,60.5,990.3,716.8,0.11571,0.08405,0.77367,0.99556,1280,720
-allenpan__LGD6ustR8Zs.jpg,base,cartoon_characters,anime character,0.32547,149.0,63.5,992.2,717.0,0.1164,0.08819,0.77514,0.99584,1280,720
 allenpan__LGD6ustR8Zs.jpg,base,overlays,border outline,0.43406,4.5,4.6,401.7,436.4,0.00351,0.00646,0.3138,0.60609,1280,720
 Almost Friday TV___hkvBPBN6oA.jpg,base,people,crowd of people,0.42463,8.8,3.3,1264.1,713.1,0.0069,0.00464,0.98759,0.99043,1280,720
 Almost Friday TV__P6EtEMbuF-k.jpg,base,people,crowd of people,0.42255,6.6,1.9,1270.4,713.3,0.00517,0.0026,0.99248,0.99076,1280,720
 Almost Friday TV__WYmGYjGkmvA.jpg,base,people,crowd of people,0.40159,4.2,2.8,1272.2,715.2,0.00328,0.00395,0.99394,0.99336,1280,720
-AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,games_characters,pixel art,0.39254,4.7,5.3,1272.8,714.3,0.00367,0.00734,0.9944,0.99205,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,sports,team logo,0.37409,10.5,485.6,236.8,707.2,0.00822,0.67439,0.18503,0.98227,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,food,petri dish,0.30593,252.4,315.9,610.7,678.3,0.19717,0.43876,0.47711,0.94204,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,tools_electronics,camera,0.4515,890.7,7.9,1270.1,712.0,0.69588,0.01099,0.99224,0.98886,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,weapons_effects,gun,0.39949,889.3,8.5,1270.0,710.2,0.6948,0.01182,0.9922,0.98635,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,weapons_effects,iron man suit,0.31815,891.0,6.6,1274.6,707.6,0.69613,0.00918,0.9958,0.98275,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,games_characters,video game screenshot,0.30712,249.8,315.0,611.6,678.3,0.19519,0.43749,0.47784,0.94204,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,logos,epic games logo,0.44206,13.2,92.6,843.9,309.5,0.01032,0.12863,0.6593,0.42983,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,logos,google logo,0.33184,11.8,483.1,236.5,705.6,0.00919,0.67102,0.18477,0.97999,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,logos,playstation logo,0.25415,11.8,483.1,236.5,705.6,0.00919,0.67102,0.18477,0.97999,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,logos,playstation logo,0.47208,11.5,483.6,236.9,706.2,0.00899,0.67173,0.18507,0.98086,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,overlays,red circle,0.56258,11.0,483.9,237.5,706.7,0.00857,0.67215,0.18553,0.98147,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,overlays,speech bubble,0.39668,253.2,314.5,609.5,680.0,0.19785,0.43679,0.47617,0.94444,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,overlays,circle,0.36302,251.3,315.0,612.3,681.0,0.1963,0.43753,0.47834,0.94584,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,overlays,circle,0.43188,12.5,483.0,236.6,705.7,0.00978,0.67085,0.18482,0.98009,1280,720
+AlphaPhoenixChannel__g7ONBuVtz-w.jpg,base,overlays,sticker,0.27564,12.5,483.0,236.6,705.7,0.00978,0.67085,0.18482,0.98009,1280,720
 AM HOOPS__AIrpiyb2g2M.jpg,base,people,person,0.42374,39.6,60.3,594.8,418.7,0.06182,0.12567,0.9294,0.87239,640,480
-AM HOOPS__AIrpiyb2g2M.jpg,base,cartoon_characters,anime character,0.52166,44.7,59.6,596.4,419.9,0.06991,0.12409,0.93185,0.87473,640,480
-AM HOOPS__AIrpiyb2g2M.jpg,base,cartoon_characters,cartoon character,0.60633,44.1,58.6,596.2,417.7,0.06894,0.12204,0.93154,0.87026,640,480
-AM HOOPS__AIrpiyb2g2M.jpg,base,cartoon_characters,anime character,0.25556,44.1,58.6,596.2,417.7,0.06894,0.12204,0.93154,0.87026,640,480
 AM HOOPS__AIrpiyb2g2M.jpg,base,sports,basketball,0.65459,565.2,100.0,631.1,165.0,0.8832,0.2084,0.98611,0.34376,640,480
 AM HOOPS__AIrpiyb2g2M.jpg,base,sports,basketball,0.63455,4.0,103.5,68.5,168.9,0.00623,0.2157,0.10711,0.35193,640,480
 AM HOOPS__AIrpiyb2g2M.jpg,base,overlays,red circle,0.45534,563.7,98.8,631.9,166.3,0.88082,0.20579,0.98741,0.34639,640,480
 AM HOOPS__AIrpiyb2g2M.jpg,base,overlays,red circle,0.45265,4.1,101.8,71.6,169.9,0.00633,0.21204,0.11184,0.35389,640,480
 AM HOOPS__gvP3m8HS66M.jpg,base,people,person,0.36181,152.0,13.3,1003.2,712.6,0.11875,0.01854,0.78378,0.98976,1280,720
 AM HOOPS__gvP3m8HS66M.jpg,base,people,boy,0.25963,152.0,13.3,1003.2,712.6,0.11875,0.01854,0.78378,0.98976,1280,720
-AM HOOPS__gvP3m8HS66M.jpg,base,cartoon_characters,cartoon character,0.48037,154.4,15.1,1014.7,714.4,0.12062,0.02093,0.79274,0.99218,1280,720
-AM HOOPS__gvP3m8HS66M.jpg,base,cartoon_characters,anime character,0.53551,154.4,15.1,1014.7,714.4,0.12062,0.02093,0.79274,0.99218,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,people,head,0.5127,1073.5,88.8,1237.8,318.9,0.83867,0.12336,0.96706,0.44292,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,people,person,0.30396,432.7,90.2,698.4,716.0,0.33802,0.12525,0.54562,0.99446,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,people,woman,0.25246,432.7,90.2,698.4,716.0,0.33802,0.12525,0.54562,0.99446,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,people,boy,0.31011,432.7,90.2,698.4,716.0,0.33802,0.12525,0.54562,0.99446,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,people,person,0.31564,623.0,36.1,1106.6,716.6,0.4867,0.05016,0.8645,0.99531,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,people,boy,0.32345,623.0,36.1,1106.6,716.6,0.4867,0.05016,0.8645,0.99531,1280,720
-AM HOOPS__Gy5tXKUoigY.jpg,base,cartoon_characters,cartoon character,0.36423,439.5,86.1,701.9,715.5,0.34337,0.11965,0.54836,0.99381,1280,720
-AM HOOPS__Gy5tXKUoigY.jpg,base,cartoon_characters,anime character,0.36953,439.5,86.1,701.9,715.5,0.34337,0.11965,0.54836,0.99381,1280,720
-AM HOOPS__Gy5tXKUoigY.jpg,base,cartoon_characters,cartoon character,0.47402,618.2,30.0,1109.0,718.5,0.483,0.04163,0.86641,0.99796,1280,720
-AM HOOPS__Gy5tXKUoigY.jpg,base,cartoon_characters,anime character,0.38538,618.2,30.0,1109.0,718.5,0.483,0.04163,0.86641,0.99796,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,sports,basketball jersey,0.32839,1016.9,314.2,1277.2,716.5,0.79448,0.43646,0.99783,0.99513,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,sports,jersey,0.2821,1016.9,314.2,1277.2,716.5,0.79448,0.43646,0.99783,0.99513,1280,720
 AM HOOPS__Gy5tXKUoigY.jpg,base,overlays,red arrow,0.48812,308.5,497.4,736.3,695.5,0.24098,0.69088,0.57524,0.96596,1280,720
@@ -40,74 +42,58 @@ AM HOOPS__tTY_bdAFA1w.jpg,base,people,woman,0.30694,750.1,175.6,1255.4,717.8,0.5
 AM HOOPS__tTY_bdAFA1w.jpg,base,people,boy,0.32369,750.1,175.6,1255.4,717.8,0.58603,0.24383,0.98081,0.99691,1280,720
 AM HOOPS__tTY_bdAFA1w.jpg,base,people,boy,0.40109,436.9,115.7,897.3,714.1,0.3413,0.1607,0.70102,0.99175,1280,720
 AM HOOPS__tTY_bdAFA1w.jpg,base,people,child,0.3324,749.7,178.6,1252.3,713.6,0.58573,0.24802,0.97833,0.99107,1280,720
-AM HOOPS__tTY_bdAFA1w.jpg,base,cartoon_characters,cartoon character,0.39348,746.6,175.9,1256.0,716.9,0.5833,0.24427,0.98126,0.99563,1280,720
-AM HOOPS__tTY_bdAFA1w.jpg,base,cartoon_characters,anime character,0.43625,746.6,175.9,1256.0,716.9,0.5833,0.24427,0.98126,0.99563,1280,720
-AM HOOPS__tTY_bdAFA1w.jpg,base,cartoon_characters,cartoon character,0.37304,2.9,337.9,362.9,714.6,0.00223,0.46933,0.28348,0.99251,1280,720
-AM HOOPS__tTY_bdAFA1w.jpg,base,cartoon_characters,anime character,0.27192,2.9,337.9,362.9,714.6,0.00223,0.46933,0.28348,0.99251,1280,720
-AM HOOPS__tTY_bdAFA1w.jpg,base,cartoon_characters,cartoon character,0.35911,436.4,114.3,895.7,716.0,0.34091,0.15873,0.69977,0.99448,1280,720
-AM HOOPS__tTY_bdAFA1w.jpg,base,cartoon_characters,anime character,0.39806,436.4,114.3,895.7,716.0,0.34091,0.15873,0.69977,0.99448,1280,720
 AM HOOPS__tTY_bdAFA1w.jpg,base,logos,epic games logo,0.31728,7.2,13.2,1268.7,275.8,0.00565,0.01834,0.99114,0.38304,1280,720
-Casually Explained__tJrr3FAtf1U.jpg,base,games_characters,pixel art,0.44932,5.0,5.3,1269.0,717.8,0.00389,0.0073,0.99143,0.99695,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,base,games_characters,umbrella,0.59358,979.9,245.4,1276.0,710.9,0.76555,0.34085,0.99688,0.98738,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,base,games_characters,toy figures,0.43799,3.0,61.7,358.8,719.9,0.00231,0.08572,0.2803,0.9998,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,base,games_characters,toy figures,0.32523,371.5,21.4,842.6,716.5,0.29024,0.0297,0.65831,0.99509,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,base,logos,epic games logo,0.38264,852.6,5.6,1275.1,254.8,0.66609,0.00774,0.99614,0.35396,1280,720
+Casually Explained__tJrr3FAtf1U.jpg,base,overlays,border outline,0.30641,853.1,4.6,1275.8,258.7,0.66651,0.00636,0.99669,0.35929,1280,720
 colinfurze__ia22wxdDzo0.jpg,base,people,person,0.46596,156.8,9.0,1267.9,712.8,0.12252,0.01249,0.99053,0.98999,1280,720
 colinfurze__ia22wxdDzo0.jpg,base,people,hand,0.46596,1179.4,0.6,1274.2,93.2,0.92138,0.00078,0.99548,0.12944,1280,720
-colinfurze__ia22wxdDzo0.jpg,base,cartoon_characters,cartoon character,0.4446,158.6,13.6,1273.0,713.2,0.12391,0.01895,0.9945,0.99051,1280,720
-colinfurze__ia22wxdDzo0.jpg,base,cartoon_characters,anime character,0.47532,158.6,13.6,1273.0,713.2,0.12391,0.01895,0.9945,0.99051,1280,720
 colinfurze__ia22wxdDzo0.jpg,base,overlays,speech bubble,0.37173,71.9,0.0,413.0,249.3,0.05614,0.0,0.32262,0.3462,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,people,person,0.43998,460.8,6.1,863.2,591.4,0.35998,0.00846,0.67436,0.82144,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,people,boy,0.30131,461.4,7.3,861.9,587.2,0.36046,0.01015,0.67336,0.81558,1280,720
-colinfurze__mg3bFxdAZsY.jpg,base,cartoon_characters,cartoon character,0.49927,461.8,3.3,863.0,590.8,0.36078,0.00463,0.67419,0.82056,1280,720
-colinfurze__mg3bFxdAZsY.jpg,base,cartoon_characters,anime character,0.51473,461.8,3.3,863.0,590.8,0.36078,0.00463,0.67419,0.82056,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,tools_electronics,kettle,0.47152,501.8,453.0,777.8,704.0,0.39205,0.62922,0.60769,0.97777,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,tools_electronics,milk bottle,0.41916,1053.3,419.0,1177.2,673.9,0.82292,0.58192,0.91968,0.93603,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,logos,epic games logo,0.33361,728.2,8.5,1273.2,343.1,0.56891,0.01176,0.9947,0.47651,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,overlays,exclamation mark,0.32379,432.5,2.0,487.1,72.8,0.3379,0.00282,0.38058,0.10112,1280,720
 colinfurze__mg3bFxdAZsY.jpg,base,overlays,exclamation mark,0.32006,885.8,0.6,951.0,77.3,0.69202,0.00083,0.74294,0.10739,1280,720
-colinfurze__s8cccHKB_x8.jpg,base,cartoon_characters,cartoon character,0.33596,216.4,110.5,313.7,254.8,0.4509,0.30696,0.65349,0.70774,480,360
+colinfurze__s8cccHKB_x8.jpg,base,people,person,0.44052,236.2,126.1,289.2,233.8,0.49207,0.35028,0.60247,0.64952,480,360
 colinfurze__s8cccHKB_x8.jpg,base,vehicles_structures,tree,0.32604,8.7,255.8,142.3,357.6,0.01811,0.71062,0.29637,0.99343,480,360
 colinfurze__s8cccHKB_x8.jpg,base,vehicles_structures,tree,0.33806,1.2,81.1,81.3,153.8,0.00244,0.22522,0.16947,0.42734,480,360
 colinfurze__s8cccHKB_x8.jpg,base,vehicles_structures,tree,0.30837,65.0,69.7,108.7,129.0,0.13547,0.19363,0.22655,0.35832,480,360
 colinfurze__s8cccHKB_x8.jpg,base,vehicles_structures,tree,0.34691,316.3,8.8,477.6,83.5,0.65901,0.02441,0.99499,0.23188,480,360
-colinfurze__tP4rA1XPnek.jpg,base,cartoon_characters,cartoon character,0.30073,301.8,2.6,398.9,166.3,0.68582,0.00724,0.90666,0.46191,440,360
+colinfurze__s8cccHKB_x8.jpg,base,weapons_effects,iron man suit,0.35222,236.0,127.2,289.2,234.2,0.49163,0.35339,0.60257,0.65043,480,360
+colinfurze__tP4rA1XPnek.jpg,base,people,person,0.40708,313.9,0.2,370.9,158.9,0.71336,0.00067,0.843,0.44152,440,360
 colinfurze__tP4rA1XPnek.jpg,base,vehicles_structures,car,0.50648,0.3,73.3,440.0,360.0,0.00068,0.20354,1.0,1.0,440,360
 colinfurze__XcPhHvOVk8Y.jpg,base,people,person,0.28678,0.0,3.0,1117.1,715.0,0.0,0.00412,0.87272,0.99302,1280,720
 colinfurze__XcPhHvOVk8Y.jpg,base,people,crowd of people,0.34707,0.0,3.0,1117.1,715.0,0.0,0.00412,0.87272,0.99302,1280,720
 Degenerocity__7nFlT-H_XVc.jpg,base,people,crowd of people,0.3961,4.9,69.7,635.2,421.8,0.00762,0.14524,0.99246,0.87874,640,480
-Degenerocity__kj70SmIzAyk.jpg,base,cartoon_characters,cartoon character,0.38952,80.7,6.7,1201.2,706.2,0.06303,0.00934,0.93845,0.98084,1280,720
-Degenerocity__kj70SmIzAyk.jpg,base,games_characters,pixel art,0.39247,75.1,6.3,1202.4,705.6,0.05868,0.00874,0.93941,0.97996,1280,720
+Degenerocity__kj70SmIzAyk.jpg,base,weapons_effects,green slime,0.38161,783.9,266.8,1191.5,674.7,0.6124,0.37049,0.93086,0.93706,1280,720
+Degenerocity__kj70SmIzAyk.jpg,base,weapons_effects,briefcase of cash,0.34973,86.2,284.7,411.5,619.9,0.06731,0.39544,0.32146,0.86098,1280,720
+Degenerocity__kj70SmIzAyk.jpg,base,overlays,question mark,0.27507,499.7,410.6,563.0,623.1,0.39038,0.57029,0.43985,0.86537,1280,720
+Degenerocity__kj70SmIzAyk.jpg,base,overlays,exclamation mark,0.33273,499.7,410.6,563.0,623.1,0.39038,0.57029,0.43985,0.86537,1280,720
+Degenerocity__kj70SmIzAyk.jpg,base,overlays,exclamation mark,0.32697,431.5,349.9,488.4,588.0,0.33707,0.48591,0.38159,0.81664,1280,720
 Degenerocity__mBGb2e57_sU.jpg,base,people,woman,0.30262,648.7,79.9,1274.3,715.8,0.50681,0.11094,0.99556,0.99422,1280,720
 Degenerocity__mBGb2e57_sU.jpg,base,people,boy,0.26541,648.7,79.9,1274.3,715.8,0.50681,0.11094,0.99556,0.99422,1280,720
 Degenerocity__mBGb2e57_sU.jpg,base,people,child,0.34439,641.7,80.6,1271.4,716.0,0.50132,0.11197,0.99331,0.99441,1280,720
 Degenerocity__mBGb2e57_sU.jpg,base,people,boy,0.38865,127.2,2.1,646.5,715.7,0.09939,0.00296,0.50508,0.99409,1280,720
 Degenerocity__mBGb2e57_sU.jpg,base,people,child,0.42774,122.3,1.3,648.9,715.3,0.09551,0.00175,0.50692,0.9935,1280,720
-Degenerocity__mBGb2e57_sU.jpg,base,cartoon_characters,cartoon character,0.48258,645.4,80.7,1275.1,717.1,0.50424,0.11211,0.9962,0.99596,1280,720
-Degenerocity__mBGb2e57_sU.jpg,base,cartoon_characters,anime character,0.40478,645.4,80.7,1275.1,717.1,0.50424,0.11211,0.9962,0.99596,1280,720
-Degenerocity__mBGb2e57_sU.jpg,base,cartoon_characters,cartoon character,0.28793,138.2,3.3,646.6,716.4,0.10793,0.00462,0.50512,0.99495,1280,720
-Degenerocity__mBGb2e57_sU.jpg,base,cartoon_characters,anime character,0.32129,138.2,3.3,646.6,716.4,0.10793,0.00462,0.50512,0.99495,1280,720
 Degenerocity__mBGb2e57_sU.jpg,base,overlays,exclamation mark,0.30261,78.6,291.9,148.1,382.8,0.06143,0.40543,0.11573,0.5316,1280,720
 DIYPerks__N3k9lWz48rw.jpg,base,people,child,0.34179,867.4,156.1,1275.3,713.8,0.67764,0.21675,0.99635,0.99139,1280,720
 DIYPerks__N3k9lWz48rw.jpg,base,people,person,0.35335,869.5,160.8,1273.8,710.6,0.67928,0.22328,0.99515,0.98699,1280,720
 DIYPerks__N3k9lWz48rw.jpg,base,people,woman,0.2815,869.5,160.8,1273.8,710.6,0.67928,0.22328,0.99515,0.98699,1280,720
 DIYPerks__N3k9lWz48rw.jpg,base,people,boy,0.26181,869.5,160.8,1273.8,710.6,0.67928,0.22328,0.99515,0.98699,1280,720
-DIYPerks__N3k9lWz48rw.jpg,base,cartoon_characters,cartoon character,0.63183,860.4,156.6,1278.9,717.6,0.67219,0.2175,0.99915,0.99673,1280,720
-DIYPerks__N3k9lWz48rw.jpg,base,cartoon_characters,anime character,0.5103,860.4,156.6,1278.9,717.6,0.67219,0.2175,0.99915,0.99673,1280,720
 DIYPerks__N3k9lWz48rw.jpg,base,logos,epic games logo,0.43098,56.4,37.2,674.5,460.6,0.04409,0.05163,0.52696,0.63975,1280,720
 DIYPerks__N3k9lWz48rw.jpg,base,overlays,border outline,0.36871,558.6,27.1,1277.3,609.6,0.43643,0.03758,0.99786,0.84663,1280,720
 Domics__LAS4CSLAiyY.jpg,base,people,person,0.33317,16.5,1.1,1252.2,712.1,0.01291,0.00155,0.97825,0.98905,1280,720
 Domics__LAS4CSLAiyY.jpg,base,people,woman,0.35671,16.5,1.1,1252.2,712.1,0.01291,0.00155,0.97825,0.98905,1280,720
-Domics__LAS4CSLAiyY.jpg,base,cartoon_characters,cartoon character,0.59884,19.8,1.7,1246.7,712.1,0.01548,0.00234,0.97401,0.98902,1280,720
-Domics__LAS4CSLAiyY.jpg,base,cartoon_characters,anime character,0.27151,19.8,1.7,1246.7,712.1,0.01548,0.00234,0.97401,0.98902,1280,720
-Domics__LAS4CSLAiyY.jpg,base,cartoon_characters,anime character,0.34136,18.7,3.9,1246.9,715.6,0.01464,0.00538,0.97414,0.99395,1280,720
 Domics__LAS4CSLAiyY.jpg,base,sports,team logo,0.35676,13.6,0.0,1258.0,714.0,0.01062,0.0,0.98282,0.99164,1280,720
 Domics__LAS4CSLAiyY.jpg,base,tools_electronics,3D printed part,0.36366,8.8,0.0,1265.2,715.9,0.00688,0.0,0.98846,0.99426,1280,720
-Domics__LAS4CSLAiyY.jpg,base,games_characters,pixel art,0.43755,13.4,1.0,1259.7,713.9,0.0105,0.0014,0.98413,0.99155,1280,720
 Domics__LAS4CSLAiyY.jpg,base,overlays,border outline,0.32914,0.1,0.3,1263.8,714.7,0.00011,0.00046,0.98737,0.9927,1280,720
 Drew Gooden__hsMujJYPagQ.jpg,base,people,boy,0.40863,302.0,165.9,889.5,716.8,0.23593,0.23041,0.6949,0.99557,1280,720
-Drew Gooden__hsMujJYPagQ.jpg,base,cartoon_characters,cartoon character,0.56679,300.4,170.7,893.2,714.2,0.23466,0.23706,0.69782,0.99189,1280,720
-Drew Gooden__hsMujJYPagQ.jpg,base,cartoon_characters,anime character,0.31932,300.4,170.7,893.2,714.2,0.23466,0.23706,0.69782,0.99189,1280,720
-Drew Gooden__hsMujJYPagQ.jpg,base,cartoon_characters,cartoon character,0.30291,239.7,36.6,396.3,197.8,0.18728,0.05081,0.30964,0.27469,1280,720
-Drew Gooden__hsMujJYPagQ.jpg,base,cartoon_characters,anime character,0.3524,239.7,36.6,396.3,197.8,0.18728,0.05081,0.30964,0.27469,1280,720
-Drew Gooden__hsMujJYPagQ.jpg,base,cartoon_characters,anime character,0.30954,301.5,168.9,890.6,717.0,0.23551,0.23463,0.69581,0.99583,1280,720
 Drew Gooden__hsMujJYPagQ.jpg,base,logos,epic games logo,0.34693,879.7,406.0,1109.0,693.9,0.68725,0.56389,0.86641,0.96376,1280,720
+Drew Gooden__hsMujJYPagQ.jpg,base,overlays,circle,0.3433,338.4,88.8,400.2,150.3,0.26437,0.12339,0.31268,0.20872,1280,720
 Drew Gooden__pnJYNke99OA.jpg,base,people,crowd of people,0.38328,7.0,2.9,1271.5,708.4,0.00546,0.00399,0.99339,0.98382,1280,720
 Drew Gooden__x8ZHRur8LYQ.jpg,base,people,person,0.25391,5.0,7.1,1276.8,708.8,0.00392,0.00986,0.99747,0.98446,1280,720
 Drew Gooden__x8ZHRur8LYQ.jpg,base,people,crowd of people,0.43427,5.0,7.1,1276.8,708.8,0.00392,0.00986,0.99747,0.98446,1280,720
@@ -115,48 +101,40 @@ Drew Gooden__XlznhdGuvWg.jpg,base,people,crowd of people,0.50476,2.7,5.3,1275.0,
 ElectroBOOM__-q7JDqZUxhM.jpg,base,people,person,0.28559,435.7,1.7,923.4,712.5,0.34038,0.00239,0.72144,0.98962,1280,720
 ElectroBOOM__-q7JDqZUxhM.jpg,base,people,boy,0.43394,435.7,1.7,923.4,712.5,0.34038,0.00239,0.72144,0.98962,1280,720
 ElectroBOOM__-q7JDqZUxhM.jpg,base,people,child,0.37938,438.8,4.1,919.3,716.3,0.3428,0.00564,0.7182,0.99481,1280,720
-ElectroBOOM__-q7JDqZUxhM.jpg,base,cartoon_characters,cartoon character,0.59358,440.9,2.0,917.5,714.0,0.34447,0.00279,0.71677,0.99164,1280,720
-ElectroBOOM__-q7JDqZUxhM.jpg,base,cartoon_characters,anime character,0.36128,440.9,2.0,917.5,714.0,0.34447,0.00279,0.71677,0.99164,1280,720
 ElectroBOOM__-q7JDqZUxhM.jpg,base,logos,ubereats logo,0.39982,271.4,500.4,1046.4,708.3,0.21203,0.69499,0.81751,0.98382,1280,720
 ElectroBOOM__-q7JDqZUxhM.jpg,base,overlays,border outline,0.32739,7.0,18.0,452.4,716.0,0.00545,0.02506,0.35345,0.99438,1280,720
 ElectroBOOM__-q7JDqZUxhM.jpg,base,overlays,border outline,0.34856,885.5,42.5,1269.1,718.7,0.69177,0.05899,0.99151,0.99818,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,people,hand,0.53459,797.5,1.4,954.5,75.6,0.62308,0.00193,0.74569,0.10501,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,people,head,0.59748,860.2,177.8,1089.4,440.5,0.672,0.24701,0.85108,0.61174,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,people,person,0.42169,8.2,4.8,490.7,715.2,0.00643,0.0067,0.3834,0.99327,1280,720
-ElectroBOOM__CR0pdDdUOm0.jpg,base,cartoon_characters,cartoon character,0.3431,490.6,167.4,1193.7,717.0,0.3833,0.23253,0.93261,0.99583,1280,720
-ElectroBOOM__CR0pdDdUOm0.jpg,base,cartoon_characters,anime character,0.32479,490.6,167.4,1193.7,717.0,0.3833,0.23253,0.93261,0.99583,1280,720
-ElectroBOOM__CR0pdDdUOm0.jpg,base,cartoon_characters,cartoon character,0.32682,1.5,2.3,478.9,716.1,0.00118,0.0032,0.37413,0.99461,1280,720
-ElectroBOOM__CR0pdDdUOm0.jpg,base,cartoon_characters,anime character,0.29621,1.5,2.3,478.9,716.1,0.00118,0.0032,0.37413,0.99461,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,vehicles_structures,car,0.37186,490.5,437.0,1191.7,717.0,0.38318,0.60701,0.931,0.99577,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,logos,playstation logo,0.41716,479.8,438.3,1193.7,714.6,0.37484,0.60878,0.93261,0.99253,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,border outline,0.48905,484.3,434.3,1197.2,717.0,0.37834,0.60323,0.93533,0.99585,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,red arrow,0.48951,441.3,178.3,654.4,419.1,0.34478,0.24762,0.51126,0.58203,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,red circle,0.4723,1070.6,3.3,1272.2,118.9,0.83644,0.00461,0.99393,0.16511,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,arrow,0.41851,727.4,307.5,854.7,404.5,0.56827,0.42703,0.66777,0.56178,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,arrow,0.39133,776.8,32.9,930.6,171.6,0.60686,0.04565,0.727,0.23832,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,arrow,0.40249,698.8,205.1,844.5,256.4,0.5459,0.28483,0.65978,0.35613,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,arrow,0.28557,1097.3,262.6,1244.1,357.8,0.85727,0.36472,0.97196,0.4969,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,exclamation mark,0.31804,1097.3,262.6,1244.1,357.8,0.85727,0.36472,0.97196,0.4969,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,arrow,0.30571,1064.2,154.2,1256.9,222.6,0.83142,0.21415,0.98194,0.30912,1280,720
 ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,exclamation mark,0.26325,1064.2,154.2,1256.9,222.6,0.83142,0.21415,0.98194,0.30912,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,arrow,0.30534,1097.7,353.8,1182.0,492.3,0.85759,0.49146,0.9234,0.68369,1280,720
+ElectroBOOM__CR0pdDdUOm0.jpg,base,overlays,exclamation mark,0.30061,1097.7,353.8,1182.0,492.3,0.85759,0.49146,0.9234,0.68369,1280,720
 ElectroBOOM__KIWlVW9Hybc.jpg,base,people,person,0.46174,523.7,2.4,1276.3,714.1,0.40913,0.00335,0.99715,0.99178,1280,720
-ElectroBOOM__KIWlVW9Hybc.jpg,base,cartoon_characters,cartoon character,0.63218,518.1,2.3,1278.3,714.4,0.40476,0.00324,0.99868,0.99225,1280,720
-ElectroBOOM__KIWlVW9Hybc.jpg,base,cartoon_characters,anime character,0.40324,518.1,2.3,1278.3,714.4,0.40476,0.00324,0.99868,0.99225,1280,720
-ElectroBOOM__KIWlVW9Hybc.jpg,base,cartoon_characters,anime character,0.32954,512.5,2.8,1279.2,714.6,0.40041,0.00383,0.99936,0.99248,1280,720
 ElectroBOOM__KIWlVW9Hybc.jpg,base,logos,epic games logo,0.25426,157.2,592.4,411.8,719.1,0.12279,0.82278,0.32175,0.99871,1280,720
 ElectroBOOM__KIWlVW9Hybc.jpg,base,logos,ubereats logo,0.32825,157.2,592.4,411.8,719.1,0.12279,0.82278,0.32175,0.99871,1280,720
 ElectroBOOM__KIWlVW9Hybc.jpg,base,logos,doordash logo,0.31086,20.0,278.5,514.3,449.6,0.01561,0.38686,0.40177,0.62442,1280,720
 ElectroBOOM__KIWlVW9Hybc.jpg,base,logos,ubereats logo,0.25969,20.0,278.5,514.3,449.6,0.01561,0.38686,0.40177,0.62442,1280,720
 ElectroBOOM__KIWlVW9Hybc.jpg,base,overlays,red circle,0.43636,157.4,593.3,411.4,719.3,0.12296,0.82406,0.32138,0.99903,1280,720
-ElectroBOOM__KIWlVW9Hybc.jpg,base,overlays,dollar sign,0.25842,157.4,593.3,411.4,719.3,0.12296,0.82406,0.32138,0.99903,1280,720
 ElectroBOOM__Se1NPlfUCss.jpg,base,people,person,0.25009,69.4,2.7,766.0,717.8,0.05419,0.00369,0.5984,0.99693,1280,720
 ElectroBOOM__Se1NPlfUCss.jpg,base,people,boy,0.4165,69.4,2.7,766.0,717.8,0.05419,0.00369,0.5984,0.99693,1280,720
 ElectroBOOM__Se1NPlfUCss.jpg,base,people,boy,0.39621,860.6,97.8,1156.1,712.3,0.67235,0.13589,0.90316,0.98936,1280,720
 ElectroBOOM__Se1NPlfUCss.jpg,base,people,crowd of people,0.43029,7.8,40.8,222.9,305.1,0.00612,0.05665,0.17412,0.42369,1280,720
-ElectroBOOM__Se1NPlfUCss.jpg,base,cartoon_characters,cartoon character,0.47597,818.6,95.3,1157.3,717.2,0.6395,0.13232,0.90412,0.99612,1280,720
-ElectroBOOM__Se1NPlfUCss.jpg,base,cartoon_characters,anime character,0.46879,818.6,95.3,1157.3,717.2,0.6395,0.13232,0.90412,0.99612,1280,720
-ElectroBOOM__Se1NPlfUCss.jpg,base,cartoon_characters,cartoon character,0.45834,68.0,0.5,781.6,715.2,0.05312,0.00068,0.61063,0.9934,1280,720
-ElectroBOOM__Se1NPlfUCss.jpg,base,cartoon_characters,anime character,0.39943,68.0,0.5,781.6,715.2,0.05312,0.00068,0.61063,0.9934,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,people,person,0.32343,621.0,15.8,1276.5,712.8,0.48516,0.02199,0.99726,0.99007,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,people,woman,0.26098,621.0,15.8,1276.5,712.8,0.48516,0.02199,0.99726,0.99007,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,people,boy,0.29873,619.8,16.7,1275.3,711.8,0.48423,0.0232,0.99632,0.98867,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,people,child,0.34761,619.8,16.7,1275.3,711.8,0.48423,0.0232,0.99632,0.98867,1280,720
-Fireship__gVzHNGyA_a4.jpg,base,cartoon_characters,cartoon character,0.61302,616.9,14.3,1277.7,715.8,0.48193,0.0199,0.99817,0.99412,1280,720
-Fireship__gVzHNGyA_a4.jpg,base,cartoon_characters,anime character,0.43421,616.9,14.3,1277.7,715.8,0.48193,0.0199,0.99817,0.99412,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,logos,doordash logo,0.36767,46.6,552.3,190.5,681.8,0.0364,0.76713,0.14883,0.94696,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,logos,epic games logo,0.42242,260.4,90.2,698.1,595.1,0.20341,0.12521,0.5454,0.82658,1280,720
 Fireship__gVzHNGyA_a4.jpg,base,logos,epic games logo,0.30624,261.8,89.1,698.3,597.7,0.20457,0.12376,0.54555,0.83019,1280,720
@@ -166,26 +144,17 @@ Fireship__gVzHNGyA_a4.jpg,base,overlays,border outline,0.42544,263.1,89.3,701.3,
 Good Work__V0_-eiDrfA0.jpg,base,people,crowd of people,0.36672,5.7,14.0,1273.5,710.9,0.00447,0.01942,0.99495,0.98736,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,people,person,0.41489,2.9,2.3,451.0,535.2,0.00223,0.00316,0.35235,0.74328,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,people,person,0.38089,433.4,74.4,1279.6,716.0,0.3386,0.10336,0.99967,0.99442,1280,720
-hacksmith__3TDn9a0e6qA.jpg,base,cartoon_characters,cartoon character,0.33902,2.6,0.0,443.1,537.9,0.00205,0.0,0.34619,0.74705,1280,720
-hacksmith__3TDn9a0e6qA.jpg,base,cartoon_characters,anime character,0.32304,2.6,0.0,443.1,537.9,0.00205,0.0,0.34619,0.74705,1280,720
-hacksmith__3TDn9a0e6qA.jpg,base,cartoon_characters,cartoon character,0.36263,431.3,75.6,1266.3,716.7,0.33699,0.10502,0.98933,0.99535,1280,720
-hacksmith__3TDn9a0e6qA.jpg,base,cartoon_characters,anime character,0.33831,431.3,75.6,1266.3,716.7,0.33699,0.10502,0.98933,0.99535,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,weapons_effects,briefcase of cash,0.32144,41.2,191.9,534.7,563.6,0.03218,0.26659,0.41775,0.78272,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,logos,epic games logo,0.43205,330.0,5.5,1137.3,308.8,0.2578,0.00763,0.88855,0.42883,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,logos,epic games logo,0.32107,328.3,7.6,1142.3,306.3,0.25646,0.0106,0.89242,0.42536,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,logos,postmates logo,0.32678,1073.2,12.3,1158.5,129.4,0.8384,0.01708,0.90509,0.17975,1280,720
 hacksmith__3TDn9a0e6qA.jpg,base,overlays,red arrow,0.57401,331.9,18.0,1138.5,303.1,0.2593,0.025,0.88943,0.42096,1280,720
-hacksmith__3TDn9a0e6qA.jpg,base,overlays,dollar sign,0.3263,1072.4,12.2,1159.6,129.3,0.83778,0.01697,0.90592,0.17963,1280,720
 hacksmith__bwtAmueLBS0.jpg,base,games_characters,video game screenshot,0.39997,0.0,0.7,479.9,360.0,0.0,0.00182,0.99981,1.0,480,360
 hacksmith__ePqkCl4MsKQ.jpg,base,people,person,0.36659,16.4,4.8,841.5,716.3,0.0128,0.00662,0.65745,0.99485,1280,720
 hacksmith__ePqkCl4MsKQ.jpg,base,people,woman,0.28969,16.4,4.8,841.5,716.3,0.0128,0.00662,0.65745,0.99485,1280,720
-hacksmith__ePqkCl4MsKQ.jpg,base,cartoon_characters,cartoon character,0.51844,8.5,3.3,846.5,714.8,0.00666,0.00454,0.66133,0.99275,1280,720
-hacksmith__ePqkCl4MsKQ.jpg,base,cartoon_characters,anime character,0.50593,8.5,3.3,846.5,714.8,0.00666,0.00454,0.66133,0.99275,1280,720
 hacksmith__ePqkCl4MsKQ.jpg,base,logos,epic games logo,0.33726,660.9,2.3,1250.9,149.7,0.5163,0.00314,0.97725,0.20789,1280,720
 hacksmith__ePqkCl4MsKQ.jpg,base,overlays,border outline,0.40496,661.2,5.0,1252.7,152.5,0.51659,0.00695,0.97865,0.21178,1280,720
 hacksmith__eqwpwgGr76Q.jpg,base,people,person,0.32339,443.1,37.1,726.8,494.3,0.34617,0.05156,0.56785,0.68649,1280,720
-hacksmith__eqwpwgGr76Q.jpg,base,cartoon_characters,cartoon character,0.50137,439.4,38.3,737.6,496.8,0.34325,0.05318,0.57627,0.68996,1280,720
-hacksmith__eqwpwgGr76Q.jpg,base,cartoon_characters,anime character,0.51573,439.4,38.3,737.6,496.8,0.34325,0.05318,0.57627,0.68996,1280,720
 hacksmith__eqwpwgGr76Q.jpg,base,vehicles_structures,motorcycle,0.46384,265.0,163.4,791.0,669.7,0.20705,0.22701,0.61794,0.93009,1280,720
 hacksmith__eqwpwgGr76Q.jpg,base,vehicles_structures,car,0.39452,1143.7,253.2,1238.0,304.9,0.89353,0.35163,0.96721,0.4235,1280,720
 hacksmith__eqwpwgGr76Q.jpg,base,vehicles_structures,race track,0.40531,1.9,301.0,1276.3,714.1,0.00152,0.41809,0.9971,0.99175,1280,720
@@ -193,16 +162,10 @@ hacksmith__eqwpwgGr76Q.jpg,base,logos,epic games logo,0.31055,5.2,4.3,214.8,209.
 hacksmith__eqwpwgGr76Q.jpg,base,logos,playstation logo,0.27279,5.2,4.3,214.8,209.6,0.00406,0.00596,0.16779,0.29108,1280,720
 hacksmith__eqwpwgGr76Q.jpg,base,overlays,red circle,0.50274,5.2,0.8,212.6,209.3,0.00406,0.00111,0.16609,0.29066,1280,720
 hacksmith__LLNGqLObB_g.jpg,base,people,person,0.46826,93.6,4.2,806.0,716.8,0.07311,0.00588,0.62972,0.99559,1280,720
-hacksmith__LLNGqLObB_g.jpg,base,cartoon_characters,anime character,0.40057,92.7,6.5,808.0,717.1,0.07246,0.00906,0.63125,0.99603,1280,720
-hacksmith__LLNGqLObB_g.jpg,base,cartoon_characters,cartoon character,0.6607,91.3,4.4,807.9,715.2,0.07135,0.00617,0.63117,0.99337,1280,720
-hacksmith__LLNGqLObB_g.jpg,base,cartoon_characters,anime character,0.30327,91.3,4.4,807.9,715.2,0.07135,0.00617,0.63117,0.99337,1280,720
 hacksmith__LLNGqLObB_g.jpg,base,weapons_effects,iron man suit,0.31977,98.6,7.0,803.4,717.7,0.07701,0.00966,0.62769,0.99678,1280,720
 hacksmith__LLNGqLObB_g.jpg,base,games_characters,toy figures,0.33567,94.8,5.3,805.3,717.0,0.07406,0.00743,0.62917,0.99581,1280,720
 hacksmith__LLNGqLObB_g.jpg,base,logos,epic games logo,0.47109,601.0,58.1,1253.5,333.8,0.46956,0.08071,0.97933,0.46368,1280,720
-hacksmith__LLNGqLObB_g.jpg,base,overlays,dollar sign,0.31768,600.9,61.6,1258.9,335.1,0.46942,0.08552,0.98353,0.46547,1280,720
 Ididathing__D63FTbswmjw.jpg,base,people,finger,0.31711,680.3,109.3,737.4,142.0,0.53146,0.15187,0.57608,0.19716,1280,720
-Ididathing__D63FTbswmjw.jpg,base,cartoon_characters,cartoon character,0.43707,126.1,244.5,1262.8,689.8,0.09849,0.33962,0.98658,0.95803,1280,720
-Ididathing__D63FTbswmjw.jpg,base,cartoon_characters,anime character,0.45969,126.1,244.5,1262.8,689.8,0.09849,0.33962,0.98658,0.95803,1280,720
 Ididathing__D63FTbswmjw.jpg,base,tools_electronics,knife,0.60518,136.3,245.0,1264.7,688.4,0.1065,0.34034,0.98803,0.95606,1280,720
 Ididathing__D63FTbswmjw.jpg,base,tools_electronics,pencil,0.37945,0.0,135.2,656.3,526.4,2e-05,0.18784,0.51276,0.73106,1280,720
 Ididathing__D63FTbswmjw.jpg,base,tools_electronics,pencil,0.36598,87.0,47.2,690.2,116.0,0.068,0.06558,0.53919,0.16115,1280,720
@@ -218,17 +181,13 @@ Ididathing__Jf4GBKmU8Ww.jpg,base,logos,ubereats logo,0.31082,17.2,103.0,457.7,21
 Ididathing__Jf4GBKmU8Ww.jpg,base,overlays,red arrow,0.37762,985.3,232.9,1212.1,383.7,0.76978,0.32347,0.94694,0.53295,1280,720
 Ididathing__Jf4GBKmU8Ww.jpg,base,overlays,red circle,0.28887,985.3,232.9,1212.1,383.7,0.76978,0.32347,0.94694,0.53295,1280,720
 Incognito Mode__MST-0jsOTN0.jpg,base,games_characters,video game screenshot,0.30568,3.7,1.3,1274.4,715.4,0.00286,0.00176,0.99565,0.99361,1280,720
-Incognito Mode__MST-0jsOTN0.jpg,base,games_characters,pixel art,0.39404,3.7,1.3,1274.4,715.4,0.00286,0.00176,0.99565,0.99361,1280,720
 Ironcane__0KR7M_OFk5A.jpg,base,people,crowd of people,0.3665,9.9,1.4,1279.4,715.0,0.0077,0.00195,0.99952,0.99308,1280,720
 Ironcane__0KR7M_OFk5A.jpg,base,games_characters,video game screenshot,0.35952,4.1,0.0,1274.5,714.2,0.00319,0.0,0.99571,0.99198,1280,720
-Ironcane__0KR7M_OFk5A.jpg,base,games_characters,pixel art,0.336,2.7,2.4,1276.7,714.9,0.00213,0.00327,0.99744,0.99297,1280,720
 Ironcane__GggvYT-jqck.jpg,base,people,crowd of people,0.31799,25.3,1.1,1273.7,714.2,0.01973,0.00148,0.99507,0.99201,1280,720
 jamesbruton__kUsIIin0j6c.jpg,base,games_characters,toy figures,0.39131,81.7,16.7,1117.5,716.9,0.06381,0.02325,0.87306,0.99566,1280,720
 jamesbruton__NLA5KKWO6Qw.jpg,base,people,crowd of people,0.32906,67.0,71.5,448.5,314.0,0.13965,0.19869,0.93437,0.87215,480,360
 jamesbruton__NLA5KKWO6Qw.jpg,base,games_characters,toy figures,0.34674,69.6,66.8,450.4,315.7,0.14491,0.18562,0.93831,0.87705,480,360
 jamesbruton__O9cQTfxixF8.jpg,base,people,person,0.5332,776.5,196.3,1168.3,718.0,0.60662,0.27267,0.91273,0.99722,1280,720
-jamesbruton__O9cQTfxixF8.jpg,base,cartoon_characters,cartoon character,0.59454,773.6,204.3,1170.8,716.5,0.60439,0.28373,0.91465,0.99507,1280,720
-jamesbruton__O9cQTfxixF8.jpg,base,cartoon_characters,anime character,0.44201,773.6,204.3,1170.8,716.5,0.60439,0.28373,0.91465,0.99507,1280,720
 jamesbruton__O9cQTfxixF8.jpg,base,logos,epic games logo,0.35614,24.0,9.6,358.3,216.3,0.01873,0.01334,0.27994,0.30042,1280,720
 jamesbruton__O9cQTfxixF8.jpg,base,logos,ubereats logo,0.31572,24.0,9.6,358.3,216.3,0.01873,0.01334,0.27994,0.30042,1280,720
 jamesbruton__O9cQTfxixF8.jpg,base,logos,epic games logo,0.30472,26.9,11.6,353.2,212.7,0.02105,0.01617,0.27592,0.29536,1280,720
@@ -237,20 +196,20 @@ JxmyHighroller__7FFZMg3SrXM.jpg,base,people,crowd of people,0.35604,1.7,2.9,1278
 JxmyHighroller__LXqO4RDxGNc.jpg,base,people,crowd of people,0.36626,14.8,3.2,1158.8,709.8,0.01153,0.00447,0.9053,0.98585,1280,720
 JxmyHighroller__LXqO4RDxGNc.jpg,base,people,crowd of people,0.30714,9.0,4.9,1263.0,705.8,0.00702,0.00685,0.98671,0.98033,1280,720
 JxmyHighroller__SBRwgCSbNxs.jpg,base,people,woman,0.4957,921.1,32.2,1271.5,607.4,0.71961,0.04471,0.99334,0.84362,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,people,head,0.4642,435.2,128.3,519.6,192.6,0.34001,0.1782,0.40596,0.2675,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,people,hair,0.27704,435.2,128.3,519.6,192.6,0.34001,0.1782,0.40596,0.2675,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,people,head,0.56149,349.3,65.4,454.9,173.3,0.27291,0.09085,0.35542,0.24065,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,people,head,0.54237,809.9,73.5,885.5,172.6,0.6327,0.1021,0.69179,0.23966,1280,720
 JxmyHighroller__SBRwgCSbNxs.jpg,base,people,head,0.51761,5.1,209.6,107.9,321.6,0.00401,0.29111,0.08428,0.44667,1280,720
-JxmyHighroller__SBRwgCSbNxs.jpg,base,cartoon_characters,cartoon character,0.34705,918.7,34.4,1278.3,612.6,0.71774,0.04779,0.99868,0.85088,1280,720
-JxmyHighroller__SBRwgCSbNxs.jpg,base,cartoon_characters,anime character,0.39272,918.7,34.4,1278.3,612.6,0.71774,0.04779,0.99868,0.85088,1280,720
-JxmyHighroller__SBRwgCSbNxs.jpg,base,cartoon_characters,cartoon character,0.33424,289.0,17.3,944.0,715.8,0.22574,0.02402,0.73751,0.99419,1280,720
-JxmyHighroller__SBRwgCSbNxs.jpg,base,cartoon_characters,anime character,0.29022,289.0,17.3,944.0,715.8,0.22574,0.02402,0.73751,0.99419,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,people,head,0.58364,575.3,17.6,717.6,231.2,0.44944,0.02446,0.56065,0.32112,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,sports,basketball jersey,0.3029,539.9,145.5,774.0,488.8,0.42178,0.20208,0.60466,0.67891,1280,720
 JxmyHighroller__SBRwgCSbNxs.jpg,base,weapons_effects,iron man suit,0.38453,22.3,71.7,429.2,717.8,0.01746,0.09958,0.33531,0.99689,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,overlays,red arrow,0.31126,740.8,113.2,774.2,135.7,0.57872,0.15725,0.60482,0.18853,1280,720
+JxmyHighroller__SBRwgCSbNxs.jpg,base,overlays,border outline,0.36996,343.4,480.0,933.0,674.7,0.26825,0.66662,0.72893,0.93706,1280,720
 JxmyHighroller__y1rNDdnbAeE.jpg,base,people,person,0.36912,251.5,58.9,1041.2,715.5,0.1965,0.08178,0.81346,0.99369,1280,720
-JxmyHighroller__y1rNDdnbAeE.jpg,base,cartoon_characters,cartoon character,0.50659,253.2,58.8,1041.6,715.7,0.19784,0.0816,0.81374,0.99406,1280,720
-JxmyHighroller__y1rNDdnbAeE.jpg,base,cartoon_characters,anime character,0.53513,253.2,58.8,1041.6,715.7,0.19784,0.0816,0.81374,0.99406,1280,720
 JxmyHighroller__y1rNDdnbAeE.jpg,base,overlays,border outline,0.34431,225.0,0.7,984.1,149.1,0.1758,0.00104,0.76881,0.20704,1280,720
 Kyle Tsuchiya__v-0STlVRJV0.jpg,base,people,crowd of people,0.43896,115.1,128.0,1049.7,712.9,0.08992,0.17776,0.82009,0.99019,1280,720
 Kyle Tsuchiya__v-0STlVRJV0.jpg,base,overlays,border outline,0.35193,1109.6,1.0,1278.0,232.1,0.8669,0.00142,0.99844,0.32238,1280,720
-Make With Miles__LckgkBvypn8.jpg,base,cartoon_characters,cartoon character,0.46887,781.6,6.6,1242.0,457.2,0.61064,0.00923,0.97032,0.63501,1280,720
-Make With Miles__LckgkBvypn8.jpg,base,cartoon_characters,anime character,0.31581,781.6,6.6,1242.0,457.2,0.61064,0.00923,0.97032,0.63501,1280,720
 Make With Miles__LckgkBvypn8.jpg,base,tools_electronics,kettle,0.44685,785.7,6.1,1237.6,461.0,0.6138,0.00843,0.96686,0.64021,1280,720
 Make With Miles__LckgkBvypn8.jpg,base,logos,epic games logo,0.31664,147.9,555.5,1144.4,678.9,0.11553,0.77159,0.89405,0.94288,1280,720
 Make With Miles__LckgkBvypn8.jpg,base,logos,ubereats logo,0.36525,147.9,555.5,1144.4,678.9,0.11553,0.77159,0.89405,0.94288,1280,720
@@ -266,7 +225,7 @@ MarkRober__e09xig209cQ.jpg,base,vehicles_structures,tree,0.31427,520.8,1.8,730.9
 MarkRober__e09xig209cQ.jpg,base,vehicles_structures,race track,0.34604,3.5,640.7,1276.4,719.0,0.0027,0.88987,0.99717,0.99858,1280,720
 MarkRober__e09xig209cQ.jpg,base,overlays,arrow,0.29603,358.7,417.0,457.6,570.5,0.28023,0.57913,0.3575,0.79239,1280,720
 MarkRober__e09xig209cQ.jpg,base,overlays,red arrow,0.54365,358.7,417.0,457.6,570.5,0.28023,0.57913,0.3575,0.79239,1280,720
-MarkRober__e09xig209cQ.jpg,base,overlays,dollar sign,0.35749,52.3,305.0,389.9,420.5,0.04086,0.42367,0.30464,0.58402,1280,720
+MarkRober__e09xig209cQ.jpg,base,overlays,exclamation mark,0.40208,52.2,311.0,118.5,415.5,0.0408,0.43196,0.09256,0.57701,1280,720
 MarkRober__e09xig209cQ.jpg,base,overlays,red circle,0.3229,378.3,542.7,567.4,713.2,0.29557,0.75371,0.44327,0.99049,1280,720
 MarkRober__ybPgmjTRvMo.jpg,base,people,crowd of people,0.3432,25.6,6.5,1268.7,715.1,0.01996,0.00907,0.99118,0.99319,1280,720
 Matt Stonie__BwHp0L3p6W8.jpg,base,sports,team logo,0.35693,15.1,4.1,958.6,352.3,0.01181,0.00576,0.74888,0.48924,1280,720
@@ -277,25 +236,23 @@ Matt Stonie__BwHp0L3p6W8.jpg,base,logos,epic games logo,0.31371,18.6,6.7,954.3,3
 Matt Stonie__BwHp0L3p6W8.jpg,base,overlays,sticker,0.41542,21.7,8.7,953.1,353.6,0.01695,0.01211,0.74464,0.49105,1280,720
 Matt Stonie__BwHp0L3p6W8.jpg,base,overlays,border outline,0.32397,17.6,6.4,956.3,359.0,0.01375,0.00888,0.74708,0.49855,1280,720
 Matt Stonie__gBJzjSo9jq8.jpg,base,people,woman,0.4842,374.7,66.8,850.4,564.0,0.29271,0.09279,0.66436,0.78331,1280,720
-Matt Stonie__gBJzjSo9jq8.jpg,base,cartoon_characters,cartoon character,0.39428,369.1,70.7,852.1,562.7,0.28834,0.0982,0.66568,0.78156,1280,720
-Matt Stonie__gBJzjSo9jq8.jpg,base,cartoon_characters,anime character,0.55859,369.1,70.7,852.1,562.7,0.28834,0.0982,0.66568,0.78156,1280,720
-Matt Stonie__gBJzjSo9jq8.jpg,base,cartoon_characters,cartoon character,0.36258,177.1,460.0,412.9,638.0,0.13837,0.63883,0.32262,0.88605,1280,720
 Matt Stonie__gBJzjSo9jq8.jpg,base,food,plate of food,0.38768,496.1,552.1,718.3,621.1,0.3876,0.76686,0.56119,0.86265,1280,720
+Matt Stonie__gBJzjSo9jq8.jpg,base,logos,google logo,0.32294,243.3,496.3,344.7,594.9,0.1901,0.68928,0.26927,0.82626,1280,720
+Matt Stonie__gBJzjSo9jq8.jpg,base,logos,playstation logo,0.28357,243.3,496.3,344.7,594.9,0.1901,0.68928,0.26927,0.82626,1280,720
 Matt Stonie__gBJzjSo9jq8.jpg,base,overlays,border outline,0.33707,1108.5,162.6,1243.2,349.9,0.86604,0.2259,0.97124,0.48593,1280,720
-Matt Stonie__hYsdhishbX4.jpg,base,cartoon_characters,cartoon character,0.34762,157.9,2.7,1255.8,715.2,0.12334,0.00378,0.98112,0.99338,1280,720
-Matt Stonie__hYsdhishbX4.jpg,base,cartoon_characters,anime character,0.32859,157.9,2.7,1255.8,715.2,0.12334,0.00378,0.98112,0.99338,1280,720
 Matt Stonie__hYsdhishbX4.jpg,base,food,pizza,0.41925,167.9,1.5,1248.8,714.4,0.13115,0.00215,0.97566,0.99226,1280,720
 Matt Stonie__hYsdhishbX4.jpg,base,food,plate of food,0.30017,153.8,2.8,1248.3,712.6,0.12018,0.00396,0.97526,0.98967,1280,720
 Matt Stonie__hYsdhishbX4.jpg,base,logos,ubereats logo,0.32322,20.6,573.1,297.5,698.8,0.01606,0.79597,0.2324,0.97049,1280,720
 Matt Stonie__hYsdhishbX4.jpg,base,overlays,question mark,0.36185,18.8,570.4,301.8,699.6,0.01472,0.79221,0.23574,0.97167,1280,720
 MichaelReeves__DvrkHAWj1Sk.jpg,base,people,crowd of people,0.35171,2.6,40.2,1273.6,710.4,0.00203,0.05589,0.995,0.98668,1280,720
-MichaelReeves__fzJrH_DR6SY.jpg,base,cartoon_characters,cartoon character,0.31887,154.2,49.1,1270.3,713.7,0.12045,0.06817,0.99245,0.99123,1280,720
-MichaelReeves__fzJrH_DR6SY.jpg,base,cartoon_characters,anime character,0.25226,154.2,49.1,1270.3,713.7,0.12045,0.06817,0.99245,0.99123,1280,720
+MichaelReeves__fzJrH_DR6SY.jpg,base,people,person,0.41935,160.2,41.9,996.1,715.4,0.12513,0.05824,0.7782,0.99361,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,base,logos,epic games logo,0.39271,593.1,3.1,1275.3,104.7,0.46336,0.00425,0.99634,0.1454,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,base,logos,ubereats logo,0.30275,593.1,3.1,1275.3,104.7,0.46336,0.00425,0.99634,0.1454,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,base,logos,epic games logo,0.31778,588.2,3.5,1276.9,105.3,0.45955,0.00483,0.9976,0.14629,1280,720
 MichaelReeves__fzJrH_DR6SY.jpg,base,logos,postmates logo,0.30146,9.8,251.2,188.4,472.7,0.00768,0.34884,0.14721,0.65657,1280,720
-Nanogenix__5pac4eddOXU.jpg,base,games_characters,pixel art,0.39456,4.1,2.8,1274.9,717.1,0.00324,0.00388,0.996,0.99592,1280,720
+Nanogenix__5pac4eddOXU.jpg,base,people,woman,0.58658,305.3,6.1,746.6,715.9,0.23852,0.00848,0.5833,0.99435,1280,720
+Nanogenix__5pac4eddOXU.jpg,base,people,child,0.43974,302.4,4.0,749.1,715.3,0.23627,0.00561,0.58527,0.99344,1280,720
+Nanogenix__5pac4eddOXU.jpg,base,games_characters,toy figures,0.34166,298.7,3.6,747.5,715.3,0.23334,0.00501,0.58402,0.99353,1280,720
 Nanogenix__AyDkJYl9TiQ.jpg,base,people,crowd of people,0.35016,29.1,2.2,1263.5,710.1,0.02272,0.00302,0.98707,0.98619,1280,720
 Nanogenix__PYE0FNRu0Hc.jpg,base,people,crowd of people,0.31495,0.0,0.8,1269.4,715.7,0.0,0.00114,0.99171,0.99399,1280,720
 Nanogenix__YWmpnyGWKnY.jpg,base,people,crowd of people,0.30507,255.0,30.5,1274.3,679.0,0.19925,0.04238,0.99556,0.94303,1280,720
@@ -303,7 +260,6 @@ Nanogenix__YWmpnyGWKnY.jpg,base,tools_electronics,glass display cabinet,0.47864,
 Nanogenix__YWmpnyGWKnY.jpg,base,tools_electronics,shelf,0.34764,65.8,117.3,248.7,690.3,0.05138,0.16296,0.19427,0.95871,1280,720
 Nanogenix__YWmpnyGWKnY.jpg,base,games_characters,toy figures,0.38319,250.8,3.2,1280.0,669.8,0.19595,0.00441,1.0,0.93022,1280,720
 Nanogenix__YWmpnyGWKnY.jpg,base,overlays,border outline,0.36989,67.2,118.6,250.7,694.7,0.05252,0.16472,0.19583,0.96488,1280,720
-NileRed__skS8SKJrZYc.jpg,base,cartoon_characters,cartoon character,0.47145,298.1,76.4,1029.9,710.7,0.2329,0.10615,0.80461,0.98704,1280,720
 NileRed__skS8SKJrZYc.jpg,base,sports,team logo,0.35519,297.9,65.6,1032.0,713.7,0.2327,0.09108,0.80628,0.99125,1280,720
 NileRed__skS8SKJrZYc.jpg,base,food,plate of food,0.50867,300.8,106.1,1028.0,714.0,0.23498,0.14733,0.80316,0.9916,1280,720
 NileRed__skS8SKJrZYc.jpg,base,food,petri dish,0.36226,304.6,105.2,1027.8,712.6,0.23793,0.14618,0.80298,0.98966,1280,720
@@ -316,12 +272,6 @@ PracticalEngineeringChannel__QOnQORqkHcM.jpg,base,vehicles_structures,tree,0.309
 PracticalEngineeringChannel__QOnQORqkHcM.jpg,base,vehicles_structures,river,0.35791,0.0,132.0,691.9,714.9,0.0,0.18327,0.54058,0.99298,1280,720
 PracticalEngineeringChannel__QOnQORqkHcM.jpg,base,vehicles_structures,lake,0.36369,0.0,132.0,691.9,714.9,0.0,0.18327,0.54058,0.99298,1280,720
 PracticalEngineeringChannel__QOnQORqkHcM.jpg,base,overlays,border outline,0.30905,0.0,224.2,1277.8,352.8,0.0,0.31132,0.99826,0.49002,1280,720
-PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,cartoon_characters,cartoon character,0.36703,11.9,409.0,295.1,707.0,0.0093,0.56807,0.23055,0.98194,1280,720
-PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,cartoon_characters,anime character,0.31093,11.9,409.0,295.1,707.0,0.0093,0.56807,0.23055,0.98194,1280,720
-PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,cartoon_characters,cartoon character,0.29771,221.6,0.1,1008.1,557.6,0.1731,0.0001,0.78759,0.77442,1280,720
-PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,cartoon_characters,anime character,0.3772,221.6,0.1,1008.1,557.6,0.1731,0.0001,0.78759,0.77442,1280,720
-PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,cartoon_characters,cartoon character,0.37911,10.1,401.3,311.2,713.1,0.0079,0.5574,0.24316,0.99039,1280,720
-PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,cartoon_characters,anime character,0.2899,10.1,401.3,311.2,713.1,0.0079,0.5574,0.24316,0.99039,1280,720
 PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,sports,team logo,0.37599,6.7,399.5,317.1,716.6,0.00522,0.55489,0.24775,0.99528,1280,720
 PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,vehicles_structures,tree,0.40497,1.6,54.4,379.3,211.6,0.00129,0.07556,0.29635,0.29385,1280,720
 PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,vehicles_structures,jet engine,0.33785,225.4,0.5,1015.3,551.1,0.1761,0.00063,0.7932,0.76538,1280,720
@@ -335,63 +285,39 @@ PracticalEngineeringChannel__Y-uvoaTQH5U.jpg,base,overlays,circle,0.37855,7.4,39
 Scamboli Reviews__fsiszYk_-j4.jpg,base,games_characters,toy figures,0.39376,201.1,5.7,1229.3,715.4,0.15713,0.00795,0.96037,0.99357,1280,720
 Scamboli Reviews__IqKR1rfiwp4.jpg,base,people,person,0.28921,15.5,3.7,1092.1,715.2,0.01214,0.00507,0.85323,0.99337,1280,720
 Scamboli Reviews__IqKR1rfiwp4.jpg,base,people,woman,0.45938,15.5,3.7,1092.1,715.2,0.01214,0.00507,0.85323,0.99337,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,base,cartoon_characters,cartoon character,0.65479,16.4,3.8,1093.0,715.9,0.01285,0.00535,0.85387,0.99428,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,base,cartoon_characters,anime character,0.42,16.4,3.8,1093.0,715.9,0.01285,0.00535,0.85387,0.99428,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,base,cartoon_characters,cartoon character,0.2737,17.4,3.4,1097.2,715.5,0.01361,0.00468,0.85721,0.99372,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,base,cartoon_characters,anime character,0.37793,17.4,3.4,1097.2,715.5,0.01361,0.00468,0.85721,0.99372,1280,720
-Scamboli Reviews__IqKR1rfiwp4.jpg,base,games_characters,dragon ball character,0.36556,11.6,2.2,1090.3,716.0,0.00903,0.00311,0.85178,0.99447,1280,720
 Scamboli Reviews__IqKR1rfiwp4.jpg,base,logos,epic games logo,0.34001,5.8,4.9,1270.6,717.1,0.0045,0.00682,0.99266,0.99591,1280,720
 Scamboli Reviews__IqKR1rfiwp4.jpg,base,overlays,circle,0.43464,5.5,2.3,1271.0,716.2,0.00431,0.00323,0.99296,0.99472,1280,720
 Scamboli Reviews__NS0ryWdNJwA.jpg,base,people,crowd of people,0.3612,6.1,2.5,1269.7,712.3,0.0048,0.00354,0.99198,0.98931,1280,720
-Scamboli Reviews__NS0ryWdNJwA.jpg,base,cartoon_characters,cartoon character,0.3343,4.9,3.1,1271.7,712.4,0.00385,0.00435,0.99354,0.9895,1280,720
 Scamboli Reviews__NS0ryWdNJwA.jpg,base,games_characters,video game screenshot,0.25443,4.9,3.3,1272.7,714.9,0.00379,0.00455,0.99432,0.9929,1280,720
-Scamboli Reviews__NS0ryWdNJwA.jpg,base,games_characters,pixel art,0.39369,4.9,3.3,1272.7,714.9,0.00379,0.00455,0.99432,0.9929,1280,720
 Scamboli Reviews__NS0ryWdNJwA.jpg,base,overlays,border outline,0.33388,5.6,3.0,1270.5,714.3,0.00435,0.0041,0.9926,0.99211,1280,720
 Scamboli Reviews__Sk8VtJ9ELQQ.jpg,base,games_characters,video game screenshot,0.31726,5.1,3.1,1275.3,720.0,0.00396,0.00435,0.99631,1.0,1280,720
 Sidetalk__58yzBM46idg.jpg,base,people,person,0.28217,0.4,32.0,1280.0,716.7,0.0003,0.04447,1.0,0.99536,1280,720
 Sidetalk__58yzBM46idg.jpg,base,people,crowd of people,0.31651,0.4,32.0,1280.0,716.7,0.0003,0.04447,1.0,0.99536,1280,720
-Sidetalk__aTxrVxmeD3w.jpg,base,cartoon_characters,cartoon character,0.43118,41.9,2.5,1262.7,716.4,0.03277,0.00348,0.98649,0.99503,1280,720
-Sidetalk__aTxrVxmeD3w.jpg,base,cartoon_characters,anime character,0.40937,41.9,2.5,1262.7,716.4,0.03277,0.00348,0.98649,0.99503,1280,720
+Sidetalk__aTxrVxmeD3w.jpg,base,people,boy,0.37599,380.8,5.2,1249.6,717.1,0.2975,0.00726,0.97623,0.99598,1280,720
+Sidetalk__aTxrVxmeD3w.jpg,base,logos,epic games logo,0.31963,49.3,454.0,407.5,669.6,0.03853,0.63062,0.31837,0.93003,1280,720
 Sidetalk__FR4qwuks6Fc.jpg,base,people,boy,0.36941,7.7,536.7,162.0,715.6,0.00602,0.74546,0.12658,0.99391,1280,720
 Sidetalk__FR4qwuks6Fc.jpg,base,people,child,0.55778,7.7,536.7,162.0,715.6,0.00602,0.74546,0.12658,0.99391,1280,720
 Sidetalk__FR4qwuks6Fc.jpg,base,people,hand,0.39692,35.9,699.2,108.3,719.0,0.02806,0.97111,0.08462,0.99855,1280,720
 Sidetalk__FR4qwuks6Fc.jpg,base,people,hand,0.30295,1177.1,660.8,1219.7,693.4,0.91958,0.91772,0.95293,0.96305,1280,720
 Sidetalk__FR4qwuks6Fc.jpg,base,people,woman,0.39432,224.8,39.9,1149.8,713.1,0.1756,0.05547,0.89828,0.99035,1280,720
-Sidetalk__FR4qwuks6Fc.jpg,base,cartoon_characters,cartoon character,0.43827,176.7,41.7,1170.2,716.4,0.13802,0.05795,0.91423,0.995,1280,720
-Sidetalk__FR4qwuks6Fc.jpg,base,cartoon_characters,anime character,0.43935,176.7,41.7,1170.2,716.4,0.13802,0.05795,0.91423,0.995,1280,720
 Sidetalk__FR4qwuks6Fc.jpg,base,overlays,exclamation mark,0.31079,52.0,458.9,123.2,542.6,0.04065,0.6373,0.09629,0.75363,1280,720
 Sidetalk__km_fcynZXoo.jpg,base,people,person,0.37056,345.2,44.4,1276.2,713.9,0.26973,0.06167,0.997,0.99147,1280,720
-Sidetalk__km_fcynZXoo.jpg,base,cartoon_characters,cartoon character,0.44095,344.7,46.3,1272.9,715.6,0.26933,0.06433,0.99447,0.99389,1280,720
-Sidetalk__km_fcynZXoo.jpg,base,cartoon_characters,anime character,0.47825,344.7,46.3,1272.9,715.6,0.26933,0.06433,0.99447,0.99389,1280,720
 simonegiertz__0MzPVe30Q1A.jpg,base,people,person,0.26664,782.9,53.8,1276.8,718.6,0.61162,0.07471,0.9975,0.99803,1280,720
 simonegiertz__0MzPVe30Q1A.jpg,base,people,woman,0.4799,782.9,53.8,1276.8,718.6,0.61162,0.07471,0.9975,0.99803,1280,720
-simonegiertz__0MzPVe30Q1A.jpg,base,cartoon_characters,cartoon character,0.57733,773.6,57.1,1278.9,715.1,0.60438,0.07929,0.99912,0.99323,1280,720
-simonegiertz__0MzPVe30Q1A.jpg,base,cartoon_characters,anime character,0.58193,773.6,57.1,1278.9,715.1,0.60438,0.07929,0.99912,0.99323,1280,720
-simonegiertz__0MzPVe30Q1A.jpg,base,cartoon_characters,cartoon character,0.35634,774.1,56.8,1279.8,718.2,0.6048,0.07885,0.99987,0.99754,1280,720
 simonegiertz__0MzPVe30Q1A.jpg,base,logos,epic games logo,0.36285,5.3,9.0,700.3,707.3,0.00414,0.01245,0.54708,0.9824,1280,720
 simonegiertz__0MzPVe30Q1A.jpg,base,logos,ubereats logo,0.32474,608.7,344.9,1275.9,714.7,0.47551,0.47905,0.99683,0.99258,1280,720
 simonegiertz__BXQf-yyRzM4.jpg,base,people,woman,0.52173,305.6,10.8,900.3,644.1,0.23872,0.01502,0.70336,0.89452,1280,720
 simonegiertz__BXQf-yyRzM4.jpg,base,people,child,0.44905,308.5,9.5,896.4,636.5,0.24105,0.01317,0.7003,0.88399,1280,720
-simonegiertz__BXQf-yyRzM4.jpg,base,cartoon_characters,cartoon character,0.52954,300.2,3.5,906.6,638.2,0.23455,0.00484,0.70828,0.88643,1280,720
-simonegiertz__BXQf-yyRzM4.jpg,base,cartoon_characters,anime character,0.50644,300.2,3.5,906.6,638.2,0.23455,0.00484,0.70828,0.88643,1280,720
 simonegiertz__BXQf-yyRzM4.jpg,base,weapons_effects,gun,0.29559,405.1,258.1,1228.2,549.1,0.31651,0.35842,0.95949,0.76269,1280,720
 simonegiertz__BXQf-yyRzM4.jpg,base,weapons_effects,rifle,0.31048,405.1,258.1,1228.2,549.1,0.31651,0.35842,0.95949,0.76269,1280,720
 simonegiertz__gS1DbvHHVH0.jpg,base,people,person,0.25175,4.2,2.2,1022.0,715.0,0.00327,0.00304,0.79846,0.99302,1280,720
 simonegiertz__gS1DbvHHVH0.jpg,base,people,woman,0.30608,4.2,2.2,1022.0,715.0,0.00327,0.00304,0.79846,0.99302,1280,720
+simonegiertz__gS1DbvHHVH0.jpg,base,people,hair,0.35221,0.0,0.6,914.3,711.5,0.0,0.00079,0.71428,0.98813,1280,720
 simonegiertz__gS1DbvHHVH0.jpg,base,people,child,0.36049,0.0,2.7,1032.4,714.0,0.0,0.00377,0.80655,0.99173,1280,720
-simonegiertz__gS1DbvHHVH0.jpg,base,cartoon_characters,cartoon character,0.32991,3.5,3.4,1038.6,714.4,0.0027,0.00467,0.81143,0.9922,1280,720
-simonegiertz__gS1DbvHHVH0.jpg,base,cartoon_characters,anime character,0.33958,3.5,3.4,1038.6,714.4,0.0027,0.00467,0.81143,0.9922,1280,720
-simonegiertz__gS1DbvHHVH0.jpg,base,cartoon_characters,cartoon character,0.31629,5.1,4.1,1257.3,715.3,0.00398,0.00576,0.98229,0.99351,1280,720
-simonegiertz__gS1DbvHHVH0.jpg,base,cartoon_characters,anime character,0.32032,5.1,4.1,1257.3,715.3,0.00398,0.00576,0.98229,0.99351,1280,720
 simonegiertz__sNe2cQw_3jg.jpg,base,people,person,0.4314,161.0,3.6,972.3,577.7,0.12582,0.00501,0.75963,0.80233,1280,720
-simonegiertz__sNe2cQw_3jg.jpg,base,cartoon_characters,cartoon character,0.5195,160.2,1.7,972.7,576.6,0.12512,0.00242,0.75989,0.80082,1280,720
-simonegiertz__sNe2cQw_3jg.jpg,base,cartoon_characters,anime character,0.46021,160.2,1.7,972.7,576.6,0.12512,0.00242,0.75989,0.80082,1280,720
 simonegiertz__sNe2cQw_3jg.jpg,base,overlays,red circle,0.40415,436.2,481.4,708.2,697.9,0.34081,0.66857,0.55328,0.96925,1280,720
 SmarterEveryDay__kfLH5_RWZH4.jpg,base,vehicles_structures,mountain,0.46599,0.6,59.0,638.9,448.6,0.00095,0.12292,0.99833,0.93464,640,480
-SmarterEveryDay__kfLH5_RWZH4.jpg,base,games_characters,pixel art,0.39746,2.0,57.2,637.6,454.8,0.00315,0.11925,0.99625,0.94754,640,480
 SteveMould__GgPdRKqcRTE.jpg,base,people,hand,0.68678,3.7,1.4,424.4,286.0,0.00288,0.00188,0.33152,0.39725,1280,720
-SteveMould__GgPdRKqcRTE.jpg,base,cartoon_characters,anime character,0.41603,164.1,0.7,490.9,462.6,0.12817,0.00098,0.38349,0.64254,1280,720
-SteveMould__GgPdRKqcRTE.jpg,base,cartoon_characters,cartoon character,0.32065,393.0,374.1,901.2,642.0,0.307,0.51958,0.70407,0.8917,1280,720
 SteveMould__GgPdRKqcRTE.jpg,base,tools_electronics,power tool,0.32123,169.5,1.9,489.5,462.1,0.13245,0.0027,0.3824,0.64177,1280,720
 SteveMould__GgPdRKqcRTE.jpg,base,tools_electronics,video game console,0.25511,393.3,376.1,900.0,642.1,0.30723,0.52241,0.70316,0.89174,1280,720
 SteveMould__GgPdRKqcRTE.jpg,base,tools_electronics,game case,0.3171,393.3,376.1,900.0,642.1,0.30723,0.52241,0.70316,0.89174,1280,720
@@ -400,20 +326,18 @@ SteveMould__GgPdRKqcRTE.jpg,base,logos,nintendo switch,0.42751,391.5,373.3,903.3
 SteveMould__GgPdRKqcRTE.jpg,base,overlays,border outline,0.42621,393.4,373.5,901.9,643.4,0.30738,0.51872,0.70461,0.89362,1280,720
 SteveMould__GgPdRKqcRTE.jpg,base,overlays,thumbs up icon,0.32956,172.1,3.5,496.3,464.1,0.13446,0.00492,0.38775,0.64463,1280,720
 SteveMould__GgPdRKqcRTE.jpg,base,overlays,thumbs down icon,0.32481,172.1,3.5,496.3,464.1,0.13446,0.00492,0.38775,0.64463,1280,720
-SteveMould__rZ2lzOAeWiU.jpg,base,games_characters,pixel art,0.37063,8.3,26.7,1267.8,714.4,0.00645,0.03706,0.99043,0.99225,1280,720
-Summoning Salt__Y99Wj-NStok.jpg,base,cartoon_characters,cartoon character,0.55252,77.2,61.1,568.9,419.7,0.12068,0.12736,0.88888,0.87437,640,480
-Summoning Salt__Y99Wj-NStok.jpg,base,cartoon_characters,anime character,0.25495,77.2,61.1,568.9,419.7,0.12068,0.12736,0.88888,0.87437,640,480
-Summoning Salt__Y99Wj-NStok.jpg,base,cartoon_characters,anime character,0.35168,77.6,63.6,569.5,418.4,0.1213,0.13259,0.88978,0.87161,640,480
+SteveMould__rZ2lzOAeWiU.jpg,base,tools_electronics,chain,0.35916,485.4,44.8,685.8,718.7,0.37923,0.06218,0.53582,0.99826,1280,720
+SteveMould__rZ2lzOAeWiU.jpg,base,tools_electronics,power tool,0.39946,18.9,244.4,600.2,715.9,0.0148,0.33946,0.46891,0.99435,1280,720
+SteveMould__rZ2lzOAeWiU.jpg,base,games_characters,toy figures,0.38971,17.7,242.0,603.2,712.6,0.01382,0.33617,0.47124,0.98978,1280,720
+SteveMould__rZ2lzOAeWiU.jpg,base,logos,epic games logo,0.40299,883.4,46.1,1214.6,358.2,0.69018,0.06405,0.94888,0.49744,1280,720
+SteveMould__rZ2lzOAeWiU.jpg,base,overlays,border outline,0.37467,485.0,43.8,692.4,717.8,0.37888,0.06089,0.54094,0.99692,1280,720
+SteveMould__rZ2lzOAeWiU.jpg,base,overlays,thumbs up icon,0.35967,723.1,41.7,836.1,365.1,0.56489,0.05791,0.65317,0.50704,1280,720
+SteveMould__rZ2lzOAeWiU.jpg,base,overlays,thumbs down icon,0.33417,723.1,41.7,836.1,365.1,0.56489,0.05791,0.65317,0.50704,1280,720
 Summoning Salt__Y99Wj-NStok.jpg,base,sports,team logo,0.32442,77.9,63.1,570.3,420.3,0.12174,0.13136,0.89103,0.87562,640,480
 Summoning Salt__Y99Wj-NStok.jpg,base,tools_electronics,3D printed part,0.36388,77.1,66.0,570.9,420.2,0.12041,0.1374,0.89202,0.87543,640,480
 Summoning Salt__Y99Wj-NStok.jpg,base,games_characters,video game screenshot,0.34059,76.2,63.2,570.2,419.5,0.11913,0.13173,0.89093,0.87393,640,480
-Summoning Salt__Y99Wj-NStok.jpg,base,games_characters,pixel art,0.41673,75.0,63.4,571.1,420.0,0.11719,0.13204,0.8924,0.87505,640,480
 Summoning Salt__Y99Wj-NStok.jpg,base,overlays,border outline,0.3806,74.1,65.5,572.6,421.6,0.11575,0.13637,0.89466,0.87838,640,480
 TheActionLab__mn7IedCgva0.jpg,base,people,hand,0.5657,558.2,1.8,954.7,276.5,0.4361,0.00254,0.74588,0.38403,1280,720
-TheActionLab__mn7IedCgva0.jpg,base,cartoon_characters,cartoon character,0.32665,558.6,2.0,957.3,277.1,0.43642,0.00282,0.74789,0.38493,1280,720
-TheActionLab__mn7IedCgva0.jpg,base,cartoon_characters,anime character,0.41107,558.6,2.0,957.3,277.1,0.43642,0.00282,0.74789,0.38493,1280,720
-TheActionLab__mn7IedCgva0.jpg,base,cartoon_characters,cartoon character,0.38677,576.3,343.7,734.5,486.0,0.45022,0.47731,0.5738,0.67496,1280,720
-TheActionLab__mn7IedCgva0.jpg,base,cartoon_characters,anime character,0.32702,576.3,343.7,734.5,486.0,0.45022,0.47731,0.5738,0.67496,1280,720
 TheActionLab__mn7IedCgva0.jpg,base,logos,nintendo switch,0.3754,345.5,547.1,949.6,695.1,0.26991,0.75984,0.74185,0.96542,1280,720
 TheActionLab__mn7IedCgva0.jpg,base,logos,epic games logo,0.37378,8.0,40.7,1266.9,168.1,0.00624,0.05648,0.98973,0.23348,1280,720
 TheActionLab__mn7IedCgva0.jpg,base,logos,ubereats logo,0.30146,8.0,40.7,1266.9,168.1,0.00624,0.05648,0.98973,0.23348,1280,720
@@ -425,21 +349,15 @@ TheActionLab__mn7IedCgva0.jpg,base,overlays,thumbs up icon,0.3289,568.7,1.4,947.
 TheActionLab__mn7IedCgva0.jpg,base,overlays,border outline,0.34017,350.8,548.0,947.5,692.8,0.27409,0.76109,0.74023,0.96225,1280,720
 TheActionLab__mn7IedCgva0.jpg,base,overlays,arrow,0.33224,325.3,237.0,511.4,366.7,0.25416,0.32912,0.39952,0.50937,1280,720
 TheActionLab__OSzx7G0v4Xk.jpg,base,people,person,0.30004,5.8,4.7,757.4,258.0,0.0045,0.00656,0.5917,0.35828,1280,720
-TheActionLab__OSzx7G0v4Xk.jpg,base,cartoon_characters,anime character,0.31525,6.8,3.7,758.9,259.7,0.00532,0.0052,0.5929,0.36072,1280,720
 TheActionLab__OSzx7G0v4Xk.jpg,base,tools_electronics,metal box,0.26744,256.3,21.6,969.3,713.1,0.20025,0.03002,0.75728,0.99035,1280,720
 TheActionLab__OSzx7G0v4Xk.jpg,base,tools_electronics,glass display cabinet,0.31952,256.3,21.6,969.3,713.1,0.20025,0.03002,0.75728,0.99035,1280,720
 TheActionLab__OSzx7G0v4Xk.jpg,base,overlays,border outline,0.42787,250.3,25.8,976.3,708.2,0.19554,0.03584,0.76273,0.98363,1280,720
 TheActionLab__tkU0tGjsZsQ.jpg,base,people,person,0.44628,113.2,7.3,864.9,714.0,0.08847,0.01009,0.67574,0.99162,1280,720
 TheActionLab__tkU0tGjsZsQ.jpg,base,people,woman,0.26754,113.2,7.3,864.9,714.0,0.08847,0.01009,0.67574,0.99162,1280,720
-TheActionLab__tkU0tGjsZsQ.jpg,base,cartoon_characters,cartoon character,0.40438,110.1,6.8,864.1,715.8,0.08605,0.00945,0.67506,0.99412,1280,720
-TheActionLab__tkU0tGjsZsQ.jpg,base,cartoon_characters,anime character,0.53384,110.1,6.8,864.1,715.8,0.08605,0.00945,0.67506,0.99412,1280,720
-TheActionLab__tkU0tGjsZsQ.jpg,base,cartoon_characters,cartoon character,0.36972,107.9,7.0,864.5,715.5,0.08431,0.00969,0.67537,0.99378,1280,720
 TheActionLab__tkU0tGjsZsQ.jpg,base,overlays,exclamation mark,0.30859,1149.8,45.6,1233.0,135.8,0.89826,0.06331,0.96327,0.18865,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,people,hand,0.61327,5.7,2.0,361.3,478.1,0.00448,0.00285,0.28223,0.66407,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,people,person,0.37516,650.6,7.6,1265.8,353.1,0.50832,0.01051,0.98894,0.49047,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,people,hand,0.25291,650.6,7.6,1265.8,353.1,0.50832,0.01051,0.98894,0.49047,1280,720
-TheActionLab__ZQHidWE7tAY.jpg,base,cartoon_characters,cartoon character,0.39135,654.7,0.8,1257.3,354.4,0.51145,0.00106,0.98224,0.49219,1280,720
-TheActionLab__ZQHidWE7tAY.jpg,base,cartoon_characters,anime character,0.46277,654.7,0.8,1257.3,354.4,0.51145,0.00106,0.98224,0.49219,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,food,bowl,0.40205,38.6,164.8,473.0,380.4,0.03019,0.22885,0.36951,0.52837,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,food,petri dish,0.40813,37.3,163.7,474.6,382.6,0.02914,0.22737,0.37077,0.53145,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,logos,epic games logo,0.29666,784.8,467.5,1172.7,586.5,0.61315,0.64932,0.91619,0.81462,1280,720
@@ -450,56 +368,40 @@ TheActionLab__ZQHidWE7tAY.jpg,base,overlays,arrow,0.39575,529.7,221.4,741.5,284.
 TheActionLab__ZQHidWE7tAY.jpg,base,overlays,red arrow,0.57032,529.7,221.4,741.5,284.1,0.41381,0.3075,0.57927,0.39462,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,overlays,question mark,0.30009,777.6,463.9,1175.9,590.6,0.60746,0.64424,0.91864,0.82023,1280,720
 TheActionLab__ZQHidWE7tAY.jpg,base,overlays,question mark,0.30971,75.8,472.4,527.1,585.5,0.05922,0.65611,0.41183,0.81324,1280,720
-TheActionLab__ZQHidWE7tAY.jpg,base,overlays,dollar sign,0.26106,75.8,472.4,527.1,585.5,0.05922,0.65611,0.41183,0.81324,1280,720
 TheBackyardScientist__-_AshChTEY0.jpg,base,people,person,0.40392,463.3,0.0,806.0,716.4,0.36194,0.0,0.6297,0.995,1280,720
-TheBackyardScientist__-_AshChTEY0.jpg,base,cartoon_characters,cartoon character,0.46301,436.5,3.1,807.8,715.4,0.34102,0.00435,0.63107,0.99362,1280,720
-TheBackyardScientist__-_AshChTEY0.jpg,base,cartoon_characters,anime character,0.53373,436.5,3.1,807.8,715.4,0.34102,0.00435,0.63107,0.99362,1280,720
 TheBackyardScientist__-_AshChTEY0.jpg,base,vehicles_structures,tree,0.30915,0.1,0.3,1279.7,396.9,9e-05,0.00039,0.99973,0.55127,1280,720
 TheBackyardScientist__-_AshChTEY0.jpg,base,overlays,border outline,0.36164,322.4,142.2,514.4,713.1,0.25188,0.19748,0.40188,0.99039,1280,720
 TheBackyardScientist__0EM946JAv7M.jpg,base,people,crowd of people,0.3292,0.0,3.7,1244.0,714.4,0.0,0.00514,0.9719,0.99221,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,base,people,person,0.35478,673.0,3.3,1274.6,714.9,0.52581,0.00457,0.99578,0.99289,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,base,people,woman,0.38429,673.0,3.3,1274.6,714.9,0.52581,0.00457,0.99578,0.99289,1280,720
-TheBackyardScientist__VTIWcK14tQE.jpg,base,cartoon_characters,cartoon character,0.50795,673.6,3.2,1278.6,714.4,0.52622,0.00449,0.99888,0.99216,1280,720
-TheBackyardScientist__VTIWcK14tQE.jpg,base,cartoon_characters,anime character,0.50146,673.6,3.2,1278.6,714.4,0.52622,0.00449,0.99888,0.99216,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,base,tools_electronics,metal box,0.37534,470.8,217.6,927.4,598.7,0.36783,0.30228,0.72455,0.83149,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,base,tools_electronics,chain,0.36457,223.0,54.2,484.2,331.7,0.17418,0.07532,0.37825,0.46068,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,base,logos,nintendo switch,0.35277,471.3,218.7,927.8,599.1,0.3682,0.30368,0.72486,0.83213,1280,720
 TheBackyardScientist__VTIWcK14tQE.jpg,base,overlays,border outline,0.34504,222.4,53.4,485.6,319.7,0.17376,0.07419,0.37936,0.44409,1280,720
 Thinking Basketball__OSmKEaZD_vQ.jpg,base,people,child,0.37793,564.5,155.8,1211.6,717.5,0.441,0.21642,0.94653,0.99648,1280,720
-Thinking Basketball__OSmKEaZD_vQ.jpg,base,cartoon_characters,cartoon character,0.59291,561.0,154.5,1214.1,715.4,0.43827,0.21462,0.94848,0.99357,1280,720
-Thinking Basketball__OSmKEaZD_vQ.jpg,base,cartoon_characters,anime character,0.39361,561.0,154.5,1214.1,715.4,0.43827,0.21462,0.94848,0.99357,1280,720
-Thinking Basketball__OSmKEaZD_vQ.jpg,base,cartoon_characters,cartoon character,0.46618,918.7,54.7,1280.0,713.0,0.71775,0.07598,1.0,0.99023,1280,720
-Thinking Basketball__OSmKEaZD_vQ.jpg,base,cartoon_characters,anime character,0.50022,918.7,54.7,1280.0,713.0,0.71775,0.07598,1.0,0.99023,1280,720
+Thinking Basketball__OSmKEaZD_vQ.jpg,base,people,head,0.53053,1033.4,51.0,1206.2,282.4,0.80731,0.07083,0.94232,0.3922,1280,720
+Thinking Basketball__OSmKEaZD_vQ.jpg,base,sports,basketball jersey,0.34292,976.2,271.3,1279.2,714.7,0.76265,0.37682,0.99934,0.99261,1280,720
 Thinking Basketball__OSmKEaZD_vQ.jpg,base,logos,epic games logo,0.31414,51.7,44.2,805.8,660.6,0.04039,0.06134,0.62951,0.91756,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,base,people,crowd of people,0.43573,4.9,3.9,1273.5,533.0,0.00384,0.00549,0.99496,0.74025,1280,720
 Trash Taste__5TH9ASRfxpc.jpg,base,overlays,border outline,0.33122,6.9,521.6,1274.5,715.8,0.00542,0.72444,0.99567,0.99416,1280,720
 Veritasium__Pm9CQn07OjU.jpg,base,people,person,0.45744,262.5,12.8,1265.8,716.5,0.20507,0.01781,0.98887,0.9952,1280,720
-Veritasium__Pm9CQn07OjU.jpg,base,cartoon_characters,cartoon character,0.45244,251.0,15.5,1280.0,719.0,0.19606,0.02146,1.0,0.99857,1280,720
-Veritasium__Pm9CQn07OjU.jpg,base,cartoon_characters,anime character,0.43365,251.0,15.5,1280.0,719.0,0.19606,0.02146,1.0,0.99857,1280,720
 Veritasium__Pm9CQn07OjU.jpg,base,tools_electronics,pegboard,0.31941,0.0,120.5,745.7,718.2,0.0,0.16739,0.58255,0.99747,1280,720
-Veritasium__Pm9CQn07OjU.jpg,base,overlays,dollar sign,0.3433,0.0,124.6,745.1,717.6,0.0,0.17309,0.58214,0.99662,1280,720
 Veritasium__Pm9CQn07OjU.jpg,base,overlays,sticker,0.25201,0.0,124.6,745.1,717.6,0.0,0.17309,0.58214,0.99662,1280,720
 Veritasium__Pm9CQn07OjU.jpg,base,overlays,border outline,0.28707,0.0,124.6,745.1,717.6,0.0,0.17309,0.58214,0.99662,1280,720
-Veritasium__sWu9CyDwuFs.jpg,base,cartoon_characters,anime character,0.46039,329.4,93.7,1184.9,699.3,0.25731,0.13017,0.9257,0.97119,1280,720
-Veritasium__sWu9CyDwuFs.jpg,base,cartoon_characters,cartoon character,0.54264,328.6,92.3,1185.8,697.3,0.25669,0.1282,0.92638,0.9685,1280,720
-Veritasium__sWu9CyDwuFs.jpg,base,games_characters,dragon ball character,0.45881,332.4,95.0,1182.1,697.3,0.25966,0.132,0.92349,0.96844,1280,720
 Veritasium__sWu9CyDwuFs.jpg,base,games_characters,toy figures,0.34869,331.4,96.9,1182.9,698.0,0.25891,0.13455,0.92417,0.96949,1280,720
 Veritasium__sWu9CyDwuFs.jpg,base,logos,epic games logo,0.41315,14.3,12.0,557.8,122.4,0.01116,0.01668,0.43581,0.17,1280,720
-Veritasium__sWu9CyDwuFs.jpg,base,overlays,dollar sign,0.30356,30.8,553.0,152.2,691.0,0.02407,0.76812,0.11889,0.95973,1280,720
+Veritasium__sWu9CyDwuFs.jpg,base,logos,doordash logo,0.3524,36.9,563.0,136.9,680.4,0.02885,0.78189,0.10696,0.94498,1280,720
+Veritasium__sWu9CyDwuFs.jpg,base,overlays,sticker,0.41461,37.0,562.6,137.9,679.6,0.02889,0.78142,0.10777,0.94392,1280,720
 Veritasium__sWu9CyDwuFs.jpg,base,overlays,thumbs up icon,0.31512,332.8,97.0,1176.9,699.9,0.26002,0.13466,0.91949,0.97204,1280,720
 Veritasium__sWu9CyDwuFs.jpg,base,overlays,thumbs down icon,0.28244,332.8,97.0,1176.9,699.9,0.26002,0.13466,0.91949,0.97204,1280,720
 Veritasium__zN6kCa6xi9k.jpg,base,people,boy,0.46678,682.9,25.9,1247.7,716.4,0.53354,0.03596,0.97477,0.99501,1280,720
 Veritasium__zN6kCa6xi9k.jpg,base,people,child,0.2618,682.9,25.9,1247.7,716.4,0.53354,0.03596,0.97477,0.99501,1280,720
 Veritasium__zN6kCa6xi9k.jpg,base,people,woman,0.30596,194.7,82.5,660.3,717.0,0.15215,0.11464,0.51584,0.99586,1280,720
 Veritasium__zN6kCa6xi9k.jpg,base,people,boy,0.38625,194.7,82.5,660.3,717.0,0.15215,0.11464,0.51584,0.99586,1280,720
-Veritasium__zN6kCa6xi9k.jpg,base,cartoon_characters,cartoon character,0.41214,192.9,82.8,676.5,718.6,0.15068,0.11501,0.52848,0.99808,1280,720
-Veritasium__zN6kCa6xi9k.jpg,base,cartoon_characters,anime character,0.44819,192.9,82.8,676.5,718.6,0.15068,0.11501,0.52848,0.99808,1280,720
-Veritasium__zN6kCa6xi9k.jpg,base,cartoon_characters,cartoon character,0.42787,672.9,27.7,1252.5,718.0,0.52568,0.03843,0.97854,0.99729,1280,720
-Veritasium__zN6kCa6xi9k.jpg,base,cartoon_characters,anime character,0.43067,672.9,27.7,1252.5,718.0,0.52568,0.03843,0.97854,0.99729,1280,720
+Veritasium__zN6kCa6xi9k.jpg,base,sports,basketball,0.55541,476.2,517.5,689.2,717.9,0.37206,0.71869,0.53842,0.99709,1280,720
 Veritasium__zN6kCa6xi9k.jpg,base,vehicles_structures,tree,0.33685,0.1,0.0,1279.9,362.9,6e-05,0.0,0.99989,0.50406,1280,720
+Veritasium__zN6kCa6xi9k.jpg,base,overlays,red circle,0.49735,472.9,512.7,690.6,716.6,0.36943,0.71214,0.53957,0.99523,1280,720
 whatslaps__Eg1uCxzRghM.jpg,base,people,person,0.41452,325.1,2.4,1190.9,714.2,0.25395,0.00327,0.93037,0.99198,1280,720
-whatslaps__Eg1uCxzRghM.jpg,base,cartoon_characters,cartoon character,0.57867,327.6,4.4,1191.4,716.7,0.25591,0.00616,0.9308,0.99543,1280,720
-whatslaps__Eg1uCxzRghM.jpg,base,cartoon_characters,anime character,0.32547,327.6,4.4,1191.4,716.7,0.25591,0.00616,0.9308,0.99543,1280,720
 whatslaps__Eg1uCxzRghM.jpg,base,overlays,sticker,0.37373,112.9,446.4,1176.1,679.3,0.08818,0.61999,0.91881,0.94349,1280,720
 whatslaps__Eg1uCxzRghM.jpg,base,overlays,border outline,0.42213,101.1,449.5,1185.5,678.2,0.079,0.62434,0.92619,0.94197,1280,720
 whatslaps__hxfw6Fu50nc.jpg,base,people,person,0.28022,2.7,0.5,1274.3,714.1,0.00213,0.00063,0.99552,0.99182,1280,720
@@ -508,22 +410,16 @@ whatslaps__p5brMRgRe9w.jpg,base,people,head,0.3244,1222.5,0.0,1279.8,60.0,0.9550
 whatslaps__p5brMRgRe9w.jpg,base,people,crowd of people,0.34128,9.6,2.4,1272.2,543.2,0.0075,0.00338,0.99388,0.7544,1280,720
 whatslaps__p5brMRgRe9w.jpg,base,overlays,border outline,0.40893,16.4,541.6,1273.6,682.1,0.01284,0.75217,0.995,0.94731,1280,720
 WolfeyVGC__7Gm89xlZMuE.jpg,base,games_characters,video game screenshot,0.34027,2.7,1.6,1275.7,715.7,0.00213,0.00216,0.99665,0.994,1280,720
-WolfeyVGC__7Gm89xlZMuE.jpg,base,games_characters,pixel art,0.31492,3.5,3.4,1275.2,717.3,0.00277,0.0047,0.99627,0.9963,1280,720
+WolfeyVGC__BJey-HgFMuI.jpg,base,people,head,0.69547,712.5,11.3,1127.4,589.6,0.55661,0.01574,0.88077,0.81886,1280,720
+WolfeyVGC__BJey-HgFMuI.jpg,base,people,hand,0.48721,768.7,484.1,1023.6,714.4,0.60052,0.6724,0.7997,0.99216,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,base,people,hand,0.35996,3.3,173.6,576.5,693.1,0.00258,0.24115,0.45036,0.96262,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,base,cartoon_characters,cartoon character,0.34335,139.0,61.6,533.6,685.3,0.10857,0.08555,0.41688,0.95185,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,base,cartoon_characters,anime character,0.48973,139.0,61.6,533.6,685.3,0.10857,0.08555,0.41688,0.95185,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,base,cartoon_characters,cartoon character,0.31421,137.6,61.3,535.2,684.3,0.10753,0.08514,0.41814,0.95044,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,base,cartoon_characters,cartoon character,0.4551,487.6,8.6,1268.5,715.9,0.38091,0.01201,0.99099,0.99428,1280,720
-WolfeyVGC__BJey-HgFMuI.jpg,base,cartoon_characters,anime character,0.30074,487.6,8.6,1268.5,715.9,0.38091,0.01201,0.99099,0.99428,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,base,weapons_effects,money,0.33174,117.6,43.0,548.4,701.4,0.09189,0.05967,0.42846,0.97412,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,base,games_characters,video game screenshot,0.38258,122.6,41.1,546.1,698.1,0.09577,0.05705,0.42662,0.96955,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,base,logos,epic games logo,0.40135,122.2,51.4,537.4,687.6,0.09545,0.0714,0.41985,0.955,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,base,overlays,sticker,0.39593,118.4,43.1,547.5,701.1,0.09246,0.05987,0.42775,0.97376,1280,720
 WolfeyVGC__BJey-HgFMuI.jpg,base,overlays,border outline,0.38307,117.4,43.1,550.7,698.6,0.09174,0.05989,0.43027,0.97031,1280,720
 WolfeyVGC__HVZIEtHCb3k.jpg,base,games_characters,video game screenshot,0.33547,13.3,0.0,624.0,477.9,0.02073,0.0,0.97494,0.99559,640,480
-WolfeyVGC__HVZIEtHCb3k.jpg,base,games_characters,pixel art,0.42362,13.3,0.0,624.0,477.9,0.02073,0.0,0.97494,0.99559,640,480
 WolfeyVGC__HVZIEtHCb3k.jpg,base,overlays,border outline,0.33505,13.3,0.0,617.8,479.3,0.02082,0.0,0.96533,0.99844,640,480
 WolfeyVGC__qopbbXxz7oo.jpg,base,people,person,0.30259,5.1,2.9,1269.9,716.1,0.00401,0.00401,0.99213,0.99453,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,base,people,person,0.30932,1.7,2.9,1273.5,714.9,0.0013,0.00396,0.99489,0.99291,1280,720
 WolfeyVGC__QP_WCnTglQc.jpg,base,people,crowd of people,0.34745,1.7,2.9,1273.5,714.9,0.0013,0.00396,0.99489,0.99291,1280,720
-WolfeyVGC__QP_WCnTglQc.jpg,base,cartoon_characters,cartoon character,0.3141,6.0,3.4,1271.8,714.3,0.00472,0.00478,0.99363,0.99207,1280,720

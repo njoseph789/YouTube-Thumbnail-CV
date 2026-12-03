@@ -93,7 +93,17 @@ PROMPTS = {name: make_prompt(kws) for name, kws in KEYWORDS.items()}
 # get the list a given model searches for in a given trial.
 # Trial 3 = trial 2 detections with contained (inner) boxes dropped, see drop_inner_boxes.py
 # (results/trial_3_no_inner_boxes). Same keywords as trial 2; no model rerun.
-TRIALS = {1: "trial_1_all_labels", 2: "trial_2_pruned_labels", 3: "trial_3_no_inner_boxes"}
+# Trial 4 = same, but only boxes inside a `hand` or `head` box are dropped (results/trial_4_inner_of_hand_head).
+# Trial 5 = trial 4 plus: boxes inside an `epic games logo` box are dropped too, and the logo takes
+# precedence even when the inner box is almost the same size (results/trial_5_epic_games_logo).
+# Trial 6 = trial 5 plus more labels dropped (results/trial_6_more_labels_dropped).
+# Trial 7 = trial 6 plus `plate of food` dropped, and base boxes relabelled for training: woman/boy ->
+# person, epic games logo/ubereats logo -> overlayed text (results/trial_7_relabeled_for_training).
+TRIALS = {1: "trial_1_all_labels", 2: "trial_2_pruned_labels", 3: "trial_3_no_inner_boxes",
+          4: "trial_4_inner_of_hand_head",
+          5: "trial_5_epic_games_logo",
+          6: "trial_6_more_labels_dropped",
+          7: "trial_7_relabeled_for_training"}
 
 _REMOVED_BOTH = ["basketball player", "emoji", "action figure", "astronaut"]
 REMOVED_TRIAL2 = {
