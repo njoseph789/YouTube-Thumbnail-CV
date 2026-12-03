@@ -91,7 +91,9 @@ PROMPTS = {name: make_prompt(kws) for name, kws in KEYWORDS.items()}
 # eda_overlap_examples.ipynb) found redundant or unreliable (results/trial_2_pruned_labels).
 # KEYWORDS / PROMPTS above stay the trial 1 lists; use keywords_for / prompts_for to
 # get the list a given model searches for in a given trial.
-TRIALS = {1: "trial_1_all_labels", 2: "trial_2_pruned_labels"}
+# Trial 3 = trial 2 detections with contained (inner) boxes dropped, see drop_inner_boxes.py
+# (results/trial_3_no_inner_boxes). Same keywords as trial 2; no model rerun.
+TRIALS = {1: "trial_1_all_labels", 2: "trial_2_pruned_labels", 3: "trial_3_no_inner_boxes"}
 
 _REMOVED_BOTH = ["basketball player", "emoji", "action figure", "astronaut"]
 REMOVED_TRIAL2 = {
