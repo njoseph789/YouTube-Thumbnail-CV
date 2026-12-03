@@ -157,3 +157,20 @@ Ground truth filtered the same way (660 -> 536 rows).
 epic games logo and ubereats logo become `overlayed text` (the old name stays in the `original_label` column).
 `keyword_scores.csv` and the ground truth keep the original labels, so metrics for trial 7 are not meaningful.
 Same-label duplicates (about 57 pairs at IoU 0.8 or more) are not merged yet.
+
+## Labelling the full dataset
+
+`label_dataset.py` pseudo-labels the thumbnail dataset with the trial 7 pipeline (Grounding DINO base, fp32,
+trial 2 keywords, then `drop_inner_boxes.apply_trial`). Only the train split is labelled.
+
+Drive (shared drive "Computer Vision"), folder `data/`: `raw` (the scraper's per-creator folders), `labelled training`
+(labelled train images), `val` and `test` (images only). The images in the last three are flat `<video_id>.jpg` files
+copied inside Drive. The labels go into a new BigQuery table, `youtube_thumbnails.pseudo_labels` (one row per labelled
+image, boxes as a repeated record); a local COCO json (`file_name` = `<video_id>.jpg`) is also written by `export`.
+
+Stages: `manifest` (BigQuery `videos` table, split per creator by `published_at`: oldest 70% train, next 15% val,
+newest 15% test), `download` (train thumbnails to `images/full_dataset/`, git-ignored), `label` (resumable),
+`export` (COCO json per labelled split in `labeled_dataset/coco/`), `publish` (copy images into the Drive folders),
+`bigquery` (load the new `pseudo_labels` table; `--dry-run`, `--replace`). Needs `client_secret*.json` in the repo folder; the logins are saved
+as `token_readonly.json` and `token_upload.json` (both git-ignored). Labelling takes about 3.7 s per image (about
+14 hours for the train split).

@@ -18,7 +18,7 @@ from google.oauth2.credentials import Credentials
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = "youtube-scraper-512714"
 DATASET = f"{PROJECT}.youtube_thumbnails"
-PARENT_FOLDER = "1ZnJkfHHtUeDsuR80pDtq4AP-ikVhbIlS"  # "Thumbnail Images"
+PARENT_FOLDER = "1ZnJkfHHtUeDsuR80pDtq4AP-ikVhbIlS"  # "raw": Computer Vision shared drive > data > raw (was "Thumbnail Images"; same folder id)
 SHEET_ID = "17Pwf7ZBwKnHGMreaRuwShroqn-lJvhY8GzqB0C4kXNI"  # creator tracker, first tab
 SHEETS = "https://sheets.googleapis.com/v4/spreadsheets"
 SCOPES = ["https://www.googleapis.com/auth/drive",
@@ -368,7 +368,7 @@ def resolve_channel_id(url):
 
 
 def list_creator_folders(drive):
-    """{normalized creator name: folder id} for the subfolders of 'Thumbnail Images'."""
+    """{normalized creator name: folder id} for the subfolders of the Drive folder "raw" (PARENT_FOLDER)."""
     folders, token = {}, None
     while True:
         r = drive.get("https://www.googleapis.com/drive/v3/files", params={

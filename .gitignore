@@ -20,3 +20,6 @@ generation/outputs/
 
 # Local decision log, not shared
 experiments/*/decisions.md
+token_readonly.json
+images/full_dataset/
+token_upload.json

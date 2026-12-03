@@ -148,3 +148,71 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call.
 - Consequences: On trial 2 base detections: 3 logos dropped for a near-identical arrow (2 images), 11 arrows dropped inside a logo (8 images). Trial 5 base 859 boxes (was 868), trial 6 780 (was 784), trial 7 777 (was 781); OWLv2 unchanged. Ground truth 550 / 536 / 535 rows. Also made draw_boxes.py skip images another program has open and list them (two trial 6 compare images, Ididathing__D63FTbswmjw and Ididathing__Jf4GBKmU8Ww, were open and are stale until redrawn).
 - Files affected: experiments/object_detection/drop_inner_boxes.py, draw_boxes.py, results/trial_5_epic_games_logo/, results/trial_6_more_labels_dropped/, results/trial_7_relabeled_for_training/
+
+## D-091: Pseudo-label only the train split of the full dataset (for now)
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The user wants a labelled training dataset built with the trial 7 base Grounding DINO setup across the whole image dataset (18,768 videos, 48 creators, in BigQuery `youtube_thumbnails.videos` and the Drive folder "Thumbnail Images"). The docs (thumbnail_generation_research.md, step 1) propose a time-based split within each creator by `published_at`: oldest 70% train, next 15% val, newest 15% test. Base takes about 3.7 s/image on the Intel Arc B580, so all images would take about 19 hours.
+- Options considered: label every image; label train only; label train + val.
+- Decision: Label the train split only (about 13,100 images, roughly 13.5 hours) for now. The script still downloads all images and writes the train/val/test split; labelling takes a `--splits` option so val (or test) can be added later. My first plan to label everything was a misreading of "full dataset" and was rejected.
+- Rationale: Only training needs labels; val/test labels from the same model cannot measure label accuracy; the 100 hand-labelled images remain the real check.
+- Consequences: Val/test have no labels yet. Split ratios 70/15/15 are from the docs' example and still need confirming. Output format (YOLO vs COCO) not yet decided.
+- Files affected: none yet
+
+## D-092: Save the pseudo-labelled dataset in COCO format
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Format choice for the train-split pseudo-labels (D-091).
+- Options considered: YOLO (one .txt per image, normalized boxes); COCO (one JSON per split, pixel boxes plus metadata).
+- Decision: COCO. The per-image detections CSV with scores is kept alongside.
+- Rationale: User's call: COCO carries more data that can be filtered later, rather than relabelling for about 13 hours when more is needed.
+- Consequences: Split ratios (70/15/15 by `published_at` within each creator) still to be confirmed. Conversion to YOLO later is possible.
+- Files affected: none yet
+
+## D-093: Keep fp32 and a single process for the full-dataset labelling
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Benchmark on 10 images, base model, Intel Arc B580: one process fp32 4.44 s/image; two processes fp32 7.1 s/image each (about 1.25x total throughput); one process fp16 3.31 s/image (about 1.34x, but 211 vs 209 detections, so not identical to trial 7).
+- Options considered: two processes; fp16; fp32 single process with image download/decoding overlapped on threads.
+- Decision: fp32, single GPU process, downloads on threads. Matches the trial 7 setup exactly. Expected about 13 hours for the train split.
+- Rationale: User's call: stay identical to trial 7 rather than save about 3 hours.
+- Consequences: Long run; the labelling stage must be resumable.
+- Files affected: none yet
+
+## D-094: label_dataset.py builds the pseudo-labelled COCO dataset
+- Date: 2026-12-03
+- Status: Accepted
+- Context: D-091 to D-093: label the train split with the trial 7 base Grounding DINO setup, COCO output, fp32.
+- Options considered: re-implement the trial 7 steps in the new script; share the code with the trial scripts.
+- Decision: `experiments/object_detection/label_dataset.py` with stages manifest, download, label, export (resumable). The detector code was moved out of `run_baseline.run_model` into `load_detector` / `detect_image`, and the trial 7 rules out of `drop_inner_boxes.main` into `apply_trial`, so the dataset run and the trials share the same code. Splits assumed from the docs' example: per creator by `published_at`, oldest 70% train, next 15% val, newest 15% test (13,137 / 2,816 / 2,815 images, 18,768 videos, 48 creators). Read-only Google token `token_readonly.json`; images go to `images/full_dataset/` (git-ignored); outputs to `experiments/object_detection/labeled_dataset/` (not ignored: manifest, raw detections, progress, coco/<split>.json). COCO annotations carry score, original_label and prompt_category; images carry video_id, channel, published_at and split.
+- Rationale: Identical code path to the trial 7 results.
+- Consequences: Checked: trial 7 results regenerate identically after the refactor; the new detector function gives the same boxes and labels as the saved trial 2 base run (scores differ by up to 2.5e-4 from GPU run-to-run noise). A 12-image end-to-end test passed (3.9 s/image, valid COCO, every creator's train <= val <= test by date). The full train run (13,137 images, about 14 hours) has not been started. The 70/15/15 ratio still needs the user's confirmation.
+- Files affected: experiments/object_detection/label_dataset.py, run_baseline.py, drop_inner_boxes.py, .gitignore
+
+## D-095: Share the dataset through the Drive "data" folder, metadata through Cloud Storage
+- Date: 2026-12-03
+- Status: Accepted (the Cloud Storage part is superseded by D-097)
+- Context: Every teammate should not run a 14-hour labelling job. Options discussed: Cloud Storage bucket for everything (uploads are free; storage about $0.02/GB/month, downloads about $0.12/GB egress), or Google Drive folders. User chose Drive for images and GCP for the small COCO metadata.
+- Options considered: bucket for everything; Drive for everything; Drive for images + bucket for metadata.
+- Decision: Drive layout under the Computer Vision shared drive, `data/`: `raw` (the scraper folder, formerly "Thumbnail Images", same folder id 1ZnJkfHHtUeDsuR80pDtq4AP-ikVhbIlS), `labelled training` (labelled train images), `val` and `test` (images only, not labelled). Only the train split is labelled (D-091 stands, user confirmed). COCO json, manifest and detections go to a Cloud Storage bucket (name not given yet). Images are copied inside Drive (files.copy, server side) into flat folders named `<video_id>.jpg`; COCO `file_name` is `<video_id>.jpg`, relative to the split folder (my choice: flat folders, no per-creator subfolders). New stages in label_dataset.py: `publish` and `metadata`; `download` now defaults to the train split only, because val/test are copied inside Drive. Write access uses a separate token, `token_upload.json` (git-ignored).
+- Rationale: Nothing is uploaded from the laptop, so no bandwidth or egress cost; teammates download a single folder.
+- Consequences: Needs the user's browser login for write scopes, a bucket name, and `pip install google-cloud-storage` (not installed). `labelled training` receives only images that have been labelled.
+- Files affected: experiments/object_detection/label_dataset.py, .gitignore, README.md
+
+## D-096: Scraper unaffected by the Drive restructuring; labels updated
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The Drive folders were reorganised into data/raw, labelled training, val, test. Checked the scraper: `PARENT_FOLDER` is a folder id, and the folder with that id is now named `raw` and sits in the shared drive under `data`; file ids in BigQuery (`drive_file_id`) are unchanged (sampled 3, all found, not trashed). The scraper already sends supportsAllDrives / includeItemsFromAllDrives on every Drive call.
+- Decision: No functional change to scraper.py; only the stale "Thumbnail Images" comment and docstring now say `raw`. label_dataset.py's download request now also sends supportsAllDrives. `generation/smoke_test.py` still looks for a local copy at images/Thumbnail Images/<creator> (a local folder name, left as is).
+- Consequences: If the folder is ever re-created instead of moved, PARENT_FOLDER and the BigQuery drive_file_id values would need updating.
+- Files affected: scraper.py, experiments/object_detection/label_dataset.py
+
+## D-097: Put the labels in a new BigQuery table instead of a Cloud Storage bucket
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The BigQuery console shows the project is in Sandbox (no billing), so a bucket is probably not available; labels are tabular and the scraper already lives in dataset youtube_thumbnails. The user chose BigQuery and asked for a new table, not an existing one, since the data will be used for the model.
+- Options considered: bucket with COCO json; add columns or rows to an existing table; new table.
+- Decision: New table `youtube-scraper-512714.youtube_thumbnails.pseudo_labels`: one row per labelled image (video_id, image_id, file_name, split, channel, published_at, width, height, drive_folder, model, pipeline, labelled_at) with the boxes as a repeated record (label, category_id, original_label, prompt_category, score, x, y, width, height, area); images with no boxes are kept. New stage `label_dataset.py bigquery` (replaces `metadata`): refuses to run if the table exists unless `--replace`, which only drops and recreates this table; `--dry-run` prints a row. Write token scopes are now Drive + BigQuery (no Cloud Storage), so `google-cloud-storage` is not needed. COCO json stays a local output (`labeled_dataset/coco/`).
+- Rationale: Nothing in the existing tables is touched; teammates can query it or export it.
+- Consequences: The dataset's tables show an expiration of Dec 25, 2026 in the console (sandbox); if that applies to the new table too, it needs billing enabled on the project or an export before then. Not yet written to BigQuery: needs the labels (labelling not restarted) and the user's browser login for write access.
+- Files affected: experiments/object_detection/label_dataset.py, README.md

@@ -85,14 +85,59 @@ def phrase_spans(input_ids, dot_id, n_expected):
     return spans
 
 
-@torch.inference_mode()
-def run_model(name, args, device, image_paths):
+def load_detector(name, device, fp16=False):
+    """(processor, model, dot_id) for a Grounding DINO model."""
     model_id = MODEL_IDS[name]
     processor = AutoProcessor.from_pretrained(model_id)
     model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id).to(device).eval()
-    if args.fp16:
+    if fp16:
         model = model.half()
     dot_id = processor.tokenizer.convert_tokens_to_ids(".")
+    return processor, model, dot_id
+
+
+@torch.inference_mode()
+def detect_image(name, img, image_name, keywords, prompts, detector, device,
+                 box_threshold=BOX_THRESHOLD, text_threshold=TEXT_THRESHOLD, fp16=False):
+    """One image, every category prompt: (det_rows, score_rows) as written to detections.csv and
+    keyword_scores.csv. Shared by run_model (the labelled subset) and label_dataset.py (the full dataset)."""
+    processor, model, dot_id = detector
+    w, h = img.size
+    det_rows, score_rows = [], []
+    for cat, prompt in prompts.items():
+        kws = keywords[cat]
+        inputs = processor(images=img, text=prompt, return_tensors="pt").to(device)
+        if fp16:
+            inputs["pixel_values"] = inputs["pixel_values"].half()
+        spans = phrase_spans(inputs["input_ids"][0].tolist(), dot_id, len(kws))
+        out = model(**inputs)
+        probs = out.logits[0].float().sigmoid()  # (queries, tokens)
+        boxes = out.pred_boxes[0].float()  # (queries, 4) cx, cy, w, h normalized
+        ph = torch.stack([probs[:, a:b].max(dim=1).values for a, b in spans], dim=1)
+
+        img_scores = ph.max(dim=0).values.cpu().tolist()
+        for kw, sc in zip(kws, img_scores):
+            score_rows.append([image_name, name, cat, kw, f"{sc:.5f}"])
+
+        keep = (ph.max(dim=1).values >= box_threshold).nonzero().flatten().tolist()
+        for q in keep:
+            cx, cy, bw, bh = boxes[q].tolist()
+            xn1, yn1 = max(cx - bw / 2, 0.0), max(cy - bh / 2, 0.0)
+            xn2, yn2 = min(cx + bw / 2, 1.0), min(cy + bh / 2, 1.0)
+            for p, kw in enumerate(kws):
+                sc = ph[q, p].item()
+                if sc >= text_threshold:
+                    det_rows.append([
+                        image_name, name, cat, kw, f"{sc:.5f}",
+                        f"{xn1 * w:.1f}", f"{yn1 * h:.1f}", f"{xn2 * w:.1f}", f"{yn2 * h:.1f}",
+                        f"{xn1:.5f}", f"{yn1:.5f}", f"{xn2:.5f}", f"{yn2:.5f}", w, h,
+                    ])
+    return det_rows, score_rows
+
+
+def run_model(name, args, device, image_paths):
+    detector = load_detector(name, device, args.fp16)
+    model = detector[1]
     keywords = keywords_for(name, args.trial)
     prompts = prompts_for(name, args.trial)
     if device.type == "cuda":
@@ -102,42 +147,17 @@ def run_model(name, args, device, image_paths):
     elapsed = 0.0
     for path in tqdm(image_paths, desc=name):
         img = Image.open(path).convert("RGB")
-        w, h = img.size
         sync(device)
         t0 = time.perf_counter()
-        for cat, prompt in prompts.items():
-            kws = keywords[cat]
-            inputs = processor(images=img, text=prompt, return_tensors="pt").to(device)
-            if args.fp16:
-                inputs["pixel_values"] = inputs["pixel_values"].half()
-            spans = phrase_spans(inputs["input_ids"][0].tolist(), dot_id, len(kws))
-            out = model(**inputs)
-            probs = out.logits[0].float().sigmoid()  # (queries, tokens)
-            boxes = out.pred_boxes[0].float()  # (queries, 4) cx, cy, w, h normalized
-            ph = torch.stack([probs[:, a:b].max(dim=1).values for a, b in spans], dim=1)
-
-            img_scores = ph.max(dim=0).values.cpu().tolist()
-            for kw, sc in zip(kws, img_scores):
-                score_rows.append([path.name, name, cat, kw, f"{sc:.5f}"])
-
-            keep = (ph.max(dim=1).values >= args.box_threshold).nonzero().flatten().tolist()
-            for q in keep:
-                cx, cy, bw, bh = boxes[q].tolist()
-                xn1, yn1 = max(cx - bw / 2, 0.0), max(cy - bh / 2, 0.0)
-                xn2, yn2 = min(cx + bw / 2, 1.0), min(cy + bh / 2, 1.0)
-                for p, kw in enumerate(kws):
-                    sc = ph[q, p].item()
-                    if sc >= args.text_threshold:
-                        det_rows.append([
-                            path.name, name, cat, kw, f"{sc:.5f}",
-                            f"{xn1 * w:.1f}", f"{yn1 * h:.1f}", f"{xn2 * w:.1f}", f"{yn2 * h:.1f}",
-                            f"{xn1:.5f}", f"{yn1:.5f}", f"{xn2:.5f}", f"{yn2:.5f}", w, h,
-                        ])
+        d, s = detect_image(name, img, path.name, keywords, prompts, detector, device,
+                            args.box_threshold, args.text_threshold, args.fp16)
+        det_rows += d
+        score_rows += s
         sync(device)
         elapsed += time.perf_counter() - t0
 
     peak_gb = torch.cuda.max_memory_allocated() / 1e9 if device.type == "cuda" else 0.0
-    del model
+    del model, detector
     if device.type == "cuda":
         torch.cuda.empty_cache()
     return det_rows, score_rows, elapsed, peak_gb
