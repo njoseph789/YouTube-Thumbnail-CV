@@ -89,3 +89,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call.
 - Consequences: Base 1134 -> 785 boxes, OWLv2 3373 -> 2933 (after label drops, then the inner filter). video game screenshot, question mark, postmates logo and team logo were already removed for OWLv2 in trial 2, so they change base only; the others affect both. Metrics not reported (D-082); images in results/trial_6_more_labels_dropped/annotated/.
 - Files affected: experiments/object_detection/drop_inner_boxes.py, prompts.py (TRIALS), results/trial_6_more_labels_dropped/
+
+## D-085: `red arrow` is exempt from the epic games logo precedence rule
+- Date: 2026-12-03
+- Status: Accepted
+- Context: In hacksmith__3TDn9a0e6qA.jpg the `epic games logo` box (a false positive covering the arrow and dollar signs) removed a correct `red arrow` 0.57 (IoU 0.94 with the logo box).
+- Options considered: keep precedence for every label; exempt `red arrow`.
+- Decision: `red arrow` is never dropped because of an `epic games logo` box (`PRECEDENCE_EXEMPT` in `drop_inner_boxes.py`). Trials 5 and 6 rerun. Other labels still lose to the logo; hand/head rules unchanged.
+- Rationale: User's call: red arrow should not be replaced by the epic games logo rule.
+- Consequences: Base 7 more boxes kept in each of trials 5 and 6 (trial 5 base 864 -> 871, trial 6 785 -> 792); OWLv2 unchanged (it has no epic games logo). Ground truth unchanged (550 / 536 rows). Not committed yet.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, results/trial_5_epic_games_logo/, results/trial_6_more_labels_dropped/

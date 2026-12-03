@@ -138,7 +138,7 @@ Trial 4 box counts start after the label drops (trial 2: base 2003 -> 1558, OWLv
 
 `python experiments/object_detection/drop_inner_boxes.py --trial 5`, then `draw_boxes.py --trial 5`.
 Outer boxes are `hand`, `head` and `epic games logo`; a different label that is at least 0.9 inside an
-`epic games logo` is dropped whatever the IoU. Also dropped as labels: exclamation mark, youtube logo,
+`epic games logo` is dropped whatever the IoU, except `red arrow`, which is never dropped for this reason. Also dropped as labels: exclamation mark, youtube logo,
 google logo, border outline, red circle, doordash logo, iron man suit, playstation logo, armor suit,
 nintendo switch, toy figures, sticker. Ground truth filtered the same way (660 -> 550 rows).
 

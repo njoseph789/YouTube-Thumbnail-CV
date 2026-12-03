@@ -52,7 +52,8 @@ DROP_LABELS_TRIAL5 = {"exclamation mark", "youtube logo", "google logo", "border
 DROP_LABELS_TRIAL6 = {"video game screenshot", "petri dish", "paint splatter", "3D printed part",
                       "question mark", "briefcase of cash", "speech bubble", "postmates logo",
                       "team logo", "thumbs up icon", "thumbs down icon"}  # on top of trial 5
-PRECEDENCE_TRIAL5 = {"epic games logo"}  # outer boxes that also win over near-identical boxes
+PRECEDENCE_TRIAL5 = {"epic games logo"}
+PRECEDENCE_EXEMPT = {"red arrow"}  # never dropped because of an epic games logo box  # outer boxes that also win over near-identical boxes
 CONTAIN_THR = 0.9
 IOU_THR = 0.8
 
@@ -77,6 +78,9 @@ def inner_mask(df, outer_labels=None, precedence=()):
         lab = df.label.to_numpy()
         win = df.label.isin(precedence).to_numpy()[None, :] & (lab[:, None] != lab[None, :])
         contained |= (frac_inside >= CONTAIN_THR) & win
+        # these labels are not dropped because of a precedence (epic games logo) box
+        exempt = df.label.isin(PRECEDENCE_EXEMPT).to_numpy()[:, None] & df.label.isin(precedence).to_numpy()[None, :]
+        contained &= ~exempt
     return contained.any(axis=1)
 
 
