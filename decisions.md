@@ -59,3 +59,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call.
 - Consequences: Base 142 keywords in trials 3/4. Trial 3: base 1558 -> 424 boxes, mAP base 0.498 / OWLv2 0.594, within noise (-0.10 to +0.14); micro F1 0.338 vs 0.415. Trial 4: base 1558 -> 1244 boxes, OWLv2 3804 -> 3322; mAP base 0.540 / OWLv2 0.724 (mAP_common 0.582 vs 0.729), OWLv2 ahead by +0.07 to +0.20 (significant); micro F1 0.412 vs 0.398. Ground truth 660 -> 344 (trial 3) and 562 (trial 4).
 - Files affected: experiments/object_detection/drop_inner_boxes.py, README.md, results/trial_3_no_inner_boxes/, results/trial_4_inner_of_hand_head/
+
+## D-082: Stop tracking metrics; judge trials by the annotated images
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Trials 3 and 4 use filtered ground truths, so their metrics are not comparable with each other or with trials 1-2.
+- Options considered: keep reporting mAP/F1 after each trial; stop and review the annotated images.
+- Decision: User will look at the annotated images and decide when a trial is good. Do not report metrics after each change unless asked.
+- Rationale: User's call.
+- Consequences: Still run evaluate.py as part of a rerun, but only mention it if asked. Images are in results/<trial>/annotated/.
+- Files affected: none
