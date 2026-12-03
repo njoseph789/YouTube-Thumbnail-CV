@@ -23,3 +23,7 @@ experiments/*/decisions.md
 token_readonly.json
 images/full_dataset/
 token_upload.json
+
+# thumbnail_entropy: 109 MB pixel array is over GitHub's file limit; extract_features.py rebuilds it
+experiments/thumbnail_entropy/data/thumbs_64x36.npy
+experiments/thumbnail_entropy/data/*.log

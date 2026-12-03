@@ -226,3 +226,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Smallest change, same outputs and MLflow layout as other trials, thresholds comparable.
 - Consequences: 346 raw boxes (183 epic, 163 ubereats), mean scores about 0.35 to 0.37, so both labels fire on ~90% of images at low confidence; next step is checking the annotated images and probably a higher threshold. Not evaluated against ground truth.
 - Files affected: experiments/object_detection/prompts.py, experiments/object_detection/README.md, experiments/object_detection/results/trial_8_logos_only/
+
+## D-099: Thumbnail entropy experiment - outcome metric and what is committed
+- Date: 2026-12-03
+- Status: Accepted
+- Context: New experiment on how thumbnail entropy relates to views relative to a channel baseline, plus PCA of the thumbnails (feature plan steps 2 and 4). Needed view counts and upload order per channel; these came from yt-dlp's public channel listings (no API key), fetched 2026-12-03.
+- Options considered: baseline = channel-wide mean (ignores channel growth and video age) vs. a rolling median of neighbouring uploads.
+- Decision: lift = log10(views) - log10(median views of the 10 uploads before and 10 after on the same channel). Videos under 30 days old and channels with fewer than 20 usable videos are left out (15,729 videos, 47 channels). Entropy features standardised within channel; standard errors clustered by channel. Commit the code, CSV/JSON outputs and both reports (Markdown and HTML), but not data/thumbs_64x36.npy (109 MB, over GitHub's 100 MB limit; extract_features.py rebuilds it).
+- Rationale: Compares each video with its own channel at the time it was uploaded, so channel size, growth and video age drop out together.
+- Consequences: lift is in experiments/thumbnail_entropy/data/analysis_table.csv keyed by (channel, video_id), so other features can be tested against the same target. View counts are a snapshot; refetching moves the numbers. The input zip (15,815 thumbnails) may be only the first part of a split Drive download. Main result: the plainest 10% of a channel's thumbnails get 12.3% fewer views than the rest; above that, more entropy adds nothing; no pixel component survives FDR correction.
+- Files affected: experiments/thumbnail_entropy/, .gitignore
