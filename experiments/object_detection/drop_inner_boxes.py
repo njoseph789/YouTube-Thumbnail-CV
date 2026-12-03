@@ -53,7 +53,13 @@ DROP_LABELS_TRIAL6 = {"video game screenshot", "petri dish", "paint splatter", "
                       "question mark", "briefcase of cash", "speech bubble", "postmates logo",
                       "team logo", "thumbs up icon", "thumbs down icon"}  # on top of trial 5
 PRECEDENCE_TRIAL5 = {"epic games logo"}
-PRECEDENCE_EXEMPT = {"red arrow"}  # never dropped because of an epic games logo box  # outer boxes that also win over near-identical boxes
+DROP_LABELS_TRIAL7 = {"plate of food"}  # on top of trial 6
+# Trial 7: base boxes are relabelled after all filtering (original name kept in `original_label`).
+RELABEL_TRIAL7 = {"woman": "person", "boy": "person", "child": "person",
+                  "epic games logo": "overlayed text", "ubereats logo": "overlayed text"}
+RELABEL_MODELS = {"base"}
+ARROW_BEATS = {"ubereats logo", "epic games logo"}  # trial 5+: see arrow_beats_mask / arrow_inside_logo_mask
+PRECEDENCE_EXEMPT = set()  # D-085 exempted red arrow; D-090 replaced that (see arrow_beats_mask)  # outer boxes that also win over near-identical boxes
 CONTAIN_THR = 0.9
 IOU_THR = 0.8
 
@@ -84,13 +90,66 @@ def inner_mask(df, outer_labels=None, precedence=()):
     return contained.any(axis=1)
 
 
+def overlap_matrix(df):
+    """[i, j] True when boxes i and j overlap: IoU >= IOU_THR, or either box >= CONTAIN_THR inside the other."""
+    b = df[["x1", "y1", "x2", "y2"]].to_numpy(float)
+    area = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
+    ix = np.clip(np.minimum(b[:, None, 2], b[None, :, 2]) - np.maximum(b[:, None, 0], b[None, :, 0]), 0, None)
+    iy = np.clip(np.minimum(b[:, None, 3], b[None, :, 3]) - np.maximum(b[:, None, 1], b[None, :, 1]), 0, None)
+    inter = ix * iy
+    union = area[:, None] + area[None, :] - inter
+    iou = np.where(union > 0, inter / union, 0)
+    share_i = np.where(area[:, None] > 0, inter / area[:, None], 0)  # [i, j]: share of i inside j
+    share_j = np.where(area[None, :] > 0, inter / area[None, :], 0)  # share of j inside i
+    return (iou >= IOU_THR) | (share_i >= CONTAIN_THR) | (share_j >= CONTAIN_THR)
+
+
+def arrow_beats_mask(df):
+    """True for ubereats/epic games logo boxes that are almost exactly the same box as a red arrow
+    (IoU >= IOU_THR). The arrow wins only in that case."""
+    b = df[["x1", "y1", "x2", "y2"]].to_numpy(float)
+    area = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
+    ix = np.clip(np.minimum(b[:, None, 2], b[None, :, 2]) - np.maximum(b[:, None, 0], b[None, :, 0]), 0, None)
+    iy = np.clip(np.minimum(b[:, None, 3], b[None, :, 3]) - np.maximum(b[:, None, 1], b[None, :, 1]), 0, None)
+    inter = ix * iy
+    union = area[:, None] + area[None, :] - inter
+    iou = np.where(union > 0, inter / union, 0)
+    logo = df.label.isin(ARROW_BEATS).to_numpy()
+    arrow = (df.label == "red arrow").to_numpy()
+    return logo & ((iou >= IOU_THR) & arrow[None, :]).any(axis=1)
+
+
+def arrow_inside_logo_mask(df):
+    """True for red arrow boxes that sit clearly inside an ubereats/epic games logo box (>= CONTAIN_THR of
+    the arrow inside the logo, IoU < IOU_THR). The logo wins."""
+    b = df[["x1", "y1", "x2", "y2"]].to_numpy(float)
+    area = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
+    ix = np.clip(np.minimum(b[:, None, 2], b[None, :, 2]) - np.maximum(b[:, None, 0], b[None, :, 0]), 0, None)
+    iy = np.clip(np.minimum(b[:, None, 3], b[None, :, 3]) - np.maximum(b[:, None, 1], b[None, :, 1]), 0, None)
+    inter = ix * iy
+    union = area[:, None] + area[None, :] - inter
+    iou = np.where(union > 0, inter / union, 0)
+    inside = np.where(area[:, None] > 0, inter / area[:, None], 0)  # [i, j]: share of i inside j
+    logo = df.label.isin(ARROW_BEATS).to_numpy()
+    arrow = (df.label == "red arrow").to_numpy()
+    return arrow & ((inside >= CONTAIN_THR) & (iou < IOU_THR) & logo[None, :]).any(axis=1)
+
+
+def epic_beats_ubereats_mask(df):
+    """True for ubereats logo boxes that overlap an epic games logo box. The epic games logo stays."""
+    uber = (df.label == "ubereats logo").to_numpy()
+    epic = (df.label == "epic games logo").to_numpy()
+    return uber & (overlap_matrix(df) & epic[None, :]).any(axis=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=Path, default=HERE / "results" / TRIALS[2])
-    ap.add_argument("--trial", type=int, default=3, choices=[3, 4, 5, 6],
+    ap.add_argument("--trial", type=int, default=3, choices=[3, 4, 5, 6, 7],
                     help="3 = drop boxes inside any box, 4 = only inside a hand or head box, "
                          "5 = trial 4 plus boxes inside an epic games logo and more dropped labels, "
-                         "6 = trial 5 plus more dropped labels")
+                         "6 = trial 5 plus more dropped labels, "
+                         "7 = trial 6 plus plate of food dropped and base boxes relabelled")
     ap.add_argument("--out", type=Path, default=None, help="default: results/<trial folder>")
     ap.add_argument("--truth", type=Path, default=HERE / "ground_truth.csv")
     ap.add_argument("--models", nargs="+", default=["base", "owlv2"])
@@ -106,7 +165,7 @@ def main():
         precedence = PRECEDENCE_TRIAL5
 
     drop_labels = set(DROP_LABELS) | (DROP_LABELS_TRIAL5 if args.trial >= 5 else set()) | (
-        DROP_LABELS_TRIAL6 if args.trial >= 6 else set())
+        DROP_LABELS_TRIAL6 if args.trial >= 6 else set()) | (DROP_LABELS_TRIAL7 if args.trial >= 7 else set())
 
     kept_by, all_boxes = {}, []
     for m in args.models:
@@ -114,6 +173,16 @@ def main():
         det = det[~det.label.isin(drop_labels)].reset_index(drop=True)
         drop = pd.Series(False, index=det.index)
         for _, g in det.groupby("image"):
+            if args.trial >= 5:
+                gone = arrow_beats_mask(g)
+                drop[g.index[gone]] = True
+                g = g[~gone]  # a logo removed for a red arrow no longer acts as an outer box
+                gone = epic_beats_ubereats_mask(g)
+                drop[g.index[gone]] = True
+                g = g[~gone]
+                gone = arrow_inside_logo_mask(g)
+                drop[g.index[gone]] = True
+                g = g[~gone]
             drop[g.index] = inner_mask(g, outer_labels, precedence)
         det["inner"] = drop
         all_boxes.append(det[["image", "label", "inner"]])
@@ -121,7 +190,16 @@ def main():
         kept_by[m] = (det, kept)
         out = args.out / m
         out.mkdir(parents=True, exist_ok=True)
-        kept.to_csv(out / "detections.csv", index=False)
+        written = kept  # keyword_scores below keep the original labels; only detections.csv is relabelled
+        if args.trial >= 7 and m in RELABEL_MODELS:
+            written = kept.copy()
+            written["original_label"] = written.label
+            new_label = written.label.map(RELABEL_TRIAL7)
+            hit = new_label.notna()
+            written.loc[hit, "label"] = new_label[hit]
+            written.loc[written.label == "overlayed text", "prompt_category"] = "overlays"
+            print(f"{m}: relabelled {int(hit.sum())} boxes: {written[hit].original_label.value_counts().to_dict()}")
+        written.to_csv(out / "detections.csv", index=False)
 
         sc = pd.read_csv(args.src / m / "keyword_scores.csv")
         sc = sc[~sc.keyword.isin(drop_labels)].reset_index(drop=True)

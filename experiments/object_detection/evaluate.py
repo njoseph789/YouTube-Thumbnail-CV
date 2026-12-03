@@ -77,7 +77,8 @@ def load_detected(path, images):
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["image"] in idx:
-                d[idx[r["image"]], kw_idx[r["label"]]] = 1
+                if r["label"] in kw_idx:  # trial 7 relabels boxes (e.g. "overlayed text")
+                    d[idx[r["image"]], kw_idx[r["label"]]] = 1
     return d
 
 

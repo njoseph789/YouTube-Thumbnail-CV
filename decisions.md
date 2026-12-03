@@ -99,3 +99,52 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call: red arrow should not be replaced by the epic games logo rule.
 - Consequences: Base 7 more boxes kept in each of trials 5 and 6 (trial 5 base 864 -> 871, trial 6 785 -> 792); OWLv2 unchanged (it has no epic games logo). Ground truth unchanged (550 / 536 rows). Not committed yet.
 - Files affected: experiments/object_detection/drop_inner_boxes.py, results/trial_5_epic_games_logo/, results/trial_6_more_labels_dropped/
+
+## D-086: A red arrow beats an overlapping `ubereats logo` / `epic games logo` (trials 5 and 6)
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Follow-on to D-085. The logos are often false positives on arrows; user wants only the `red arrow` kept when they overlap.
+- Options considered: any intersection; IoU >= 0.8 or one box >= 0.9 inside the other (my choice: "overlap" is not defined by the user, this matches the thresholds used elsewhere and avoids deleting logos that merely touch an arrow); only exact IoU.
+- Decision: In trials 5 and 6, within each model, an `ubereats logo` or `epic games logo` box that overlaps a `red arrow` box (IoU >= 0.8, or either box >= 0.9 inside the other) is dropped; the red arrow stays. A logo dropped this way no longer acts as an outer box in the epic games logo precedence rule, so boxes it covered (e.g. hair, finger) are only subject to the hand/head rules. Ground truth filtered the same way.
+- Rationale: User's call.
+- Consequences: In trial 2 detections 9 images have a base logo overlapping a red arrow (AlphaPhoenix, Fireship, MichaelReeves, PracticalEngineering, TheActionLab, colinfurze, hacksmith, simonegiertz, whatslaps). Base trial 5: 871 -> 868 boxes, trial 6: 792 -> 784; ground truth 549 / 535 rows. OWLv2 unchanged. Overlap thresholds can be changed if the user wants a looser or tighter rule.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, results/trial_5_epic_games_logo/, results/trial_6_more_labels_dropped/
+
+## D-087: An `epic games logo` beats an overlapping `ubereats logo` (trials 5 and 6)
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Follow-on to D-086. The two logo labels often sit on the same box.
+- Options considered: keep both; drop the `ubereats logo` when it overlaps an `epic games logo`.
+- Decision: In trials 5 and 6, within each model, an `ubereats logo` that overlaps an `epic games logo` (same overlap definition as D-086: IoU >= 0.8, or either box >= 0.9 inside the other) is dropped; the epic games logo stays. Runs after the red arrow rule (D-086), so an epic games logo already removed for a red arrow no longer removes an ubereats logo.
+- Rationale: User's call.
+- Consequences: No change in box counts (base trial 5 868, trial 6 784): the epic games logo precedence rule already dropped an ubereats logo that sat >= 0.9 inside an epic games logo, so the new rule only makes the order explicit and also covers an ubereats logo that contains the epic games logo. Ground truth unchanged (549 / 535 rows). Annotated image write for trial 6 stopped at compare/Ididathing__D63FTbswmjw.jpg (file locked by another program); detections are unchanged from before this rule, so the existing images are still correct.
+- Files affected: experiments/object_detection/drop_inner_boxes.py
+
+## D-088: Trial 7 = trial 6 + `plate of food` dropped + base relabelled for training
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The user is preparing bounding boxes across the whole dataset so the final model is easier to train.
+- Options considered: relabel before or after the filter rules; relabel in detections only or also in keyword scores; relabel both models or base only.
+- Decision: `drop_inner_boxes.py --trial 7` keeps every trial 6 rule, also drops `plate of food`, then relabels base boxes after all filtering: woman -> person, boy -> person, epic games logo -> overlayed text, ubereats logo -> overlayed text (new `original_label` column keeps the old name; `overlayed text` boxes get prompt_category `overlays`). Base only, as asked (OWLv2 has none of these labels). Filter rules run on the original labels, so the logo and red arrow rules behave as in trial 6. Only detections.csv is relabelled; keyword_scores.csv and ground_truth.csv keep the original labels, so evaluate.py now skips labels not in the keyword list (metrics for trial 7 are not meaningful, D-082). Annotated images show the new labels.
+- Rationale: Relabel last so earlier decisions still apply; keeps scores comparable with trial 6.
+- Consequences: Base 1131 -> 781 boxes (156 relabelled: 53 epic games logo, 53 boy, 38 woman, 12 ubereats logo -> 165 `person`, 65 `overlayed text` in total); OWLv2 3369 -> 2929. Open issue, not acted on: after relabelling, 57 same-label box pairs with IoU >= 0.8 exist (36 image/label combos), mainly base `person` next to a former woman/boy, so duplicates remain. Cross-model merging of base and OWLv2 boxes is also not done yet.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, evaluate.py, prompts.py (TRIALS), README.md, results/trial_7_relabeled_for_training/
+
+## D-089: Also relabel base `child` as `person` in trial 7
+- Date: 2026-12-03
+- Status: Accepted
+- Context: Follow-on to D-088 (woman and boy -> person).
+- Decision: Base `child` boxes are relabelled `person` too (same rule, applied after filtering; `original_label` keeps `child`). Trial 7 rerun.
+- Rationale: User's call.
+- Consequences: 183 base boxes relabelled now (53 epic games logo, 53 boy, 38 woman, 27 child, 12 ubereats logo). Box counts unchanged (base 781, OWLv2 2929). The duplicate same-label pair count from D-088 (57) was measured before this change and will be higher.
+- Files affected: experiments/object_detection/drop_inner_boxes.py, README.md, results/trial_7_relabeled_for_training/
+
+## D-090: Red arrow vs ubereats/epic games logo: only an almost identical arrow wins (replaces D-085 and the arrow part of D-086)
+- Date: 2026-12-03
+- Status: Accepted
+- Context: A red arrow clearly inside a logo box should lose to the logo; the arrow should only win when its box is almost exactly the logo's box.
+- Options considered: keep D-085/D-086 (arrow always wins over an overlapping logo); arrow wins only when IoU is high, logo wins when the arrow is clearly inside it.
+- Decision: Trials 5, 6 and 7, within each model: (1) a logo (`ubereats logo` or `epic games logo`) with IoU >= 0.8 against a `red arrow` is dropped, the arrow stays; (2) the D-087 rule (epic games logo beats an overlapping ubereats logo) runs; (3) a `red arrow` that is >= 0.9 inside a remaining logo, IoU < 0.8, is dropped, the logo stays. The `red arrow` exemption from the epic games logo precedence rule (D-085) is removed (an almost identical arrow already survives because its logo is dropped first). A logo that is clearly inside a red arrow is no longer dropped: no rule applies, both stay (my reading of "only default to red arrow if almost exactly the same"). Supersedes the arrow rules in D-085 and D-086; D-087 unchanged.
+- Rationale: User's call.
+- Consequences: On trial 2 base detections: 3 logos dropped for a near-identical arrow (2 images), 11 arrows dropped inside a logo (8 images). Trial 5 base 859 boxes (was 868), trial 6 780 (was 784), trial 7 777 (was 781); OWLv2 unchanged. Ground truth 550 / 536 / 535 rows. Also made draw_boxes.py skip images another program has open and list them (two trial 6 compare images, Ididathing__D63FTbswmjw and Ididathing__Jf4GBKmU8Ww, were open and are stale until redrawn).
+- Files affected: experiments/object_detection/drop_inner_boxes.py, draw_boxes.py, results/trial_5_epic_games_logo/, results/trial_6_more_labels_dropped/, results/trial_7_relabeled_for_training/

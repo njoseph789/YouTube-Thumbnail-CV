@@ -74,6 +74,17 @@ def annotate(img, dets, colors):
     return img
 
 
+LOCKED = []
+
+
+def save_image(img, path, quality):
+    """Save, but skip files another program has open (e.g. an image viewer) instead of aborting."""
+    try:
+        img.save(path, quality=quality)
+    except PermissionError:
+        LOCKED.append(path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trial", type=int, default=2, choices=list(TRIALS),
@@ -108,7 +119,7 @@ def main():
         rendered = []
         for m in args.models:
             a = annotate(img, dets[m].get(p.name, []), colors)
-            a.save(args.out / m / p.name, quality=92)
+            save_image(a, args.out / m / p.name, 92)
             rendered.append(a)
         if both:
             w, h = rendered[0].size
@@ -117,10 +128,14 @@ def main():
             canvas.paste(rendered[1], (w, 0))
             ImageDraw.Draw(canvas).text((8, 8), f"{args.models[0]} | {args.models[1]}",
                                         fill="white", font=get_font(24))
-            canvas.save(args.out / "compare" / p.name, quality=90)
+            save_image(canvas, args.out / "compare" / p.name, 90)
 
     print(f"{len(images)} images -> {args.out}")
     print("category colors:", {c: "#%02x%02x%02x" % col for c, col in colors.items()})
+    if LOCKED:
+        print(f"WARNING: {len(LOCKED)} images were open in another program and were not updated:")
+        for path in LOCKED:
+            print("  ", path)
 
 
 if __name__ == "__main__":

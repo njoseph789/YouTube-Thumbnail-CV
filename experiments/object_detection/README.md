@@ -13,6 +13,7 @@ Open-vocabulary detectors (Grounding DINO tiny/base, OWLv2) run over the 100-ima
 | **4** | `results/trial_4_inner_of_hand_head/` | Like trial 3, but only boxes inside a `hand` or `head` box are dropped. | base, owlv2 |
 | **5** | `results/trial_5_epic_games_logo/` | Trial 4 plus: boxes inside an `epic games logo` are dropped (the logo takes precedence), and more labels are dropped (see `drop_inner_boxes.py`, `DROP_LABELS_TRIAL5`). | base, owlv2 |
 | **6** | `results/trial_6_more_labels_dropped/` | Trial 5 plus 11 more labels dropped (`DROP_LABELS_TRIAL6` in `drop_inner_boxes.py`). | base, owlv2 |
+| **7** | `results/trial_7_relabeled_for_training/` | Trial 6 plus `plate of food` dropped, and base boxes relabelled for training (`woman`/`boy`/`child` -> `person`, `epic games logo`/`ubereats logo` -> `overlayed text`). | base, owlv2 |
 
 Trial 1 is the baseline and is never overwritten. Everything that differs between the trials is in
 `prompts.py` (`TRIALS`, `REMOVED_TRIAL2`, `keywords_for`, `prompts_for`); the scripts take `--trial 1|2`
@@ -138,7 +139,7 @@ Trial 4 box counts start after the label drops (trial 2: base 2003 -> 1558, OWLv
 
 `python experiments/object_detection/drop_inner_boxes.py --trial 5`, then `draw_boxes.py --trial 5`.
 Outer boxes are `hand`, `head` and `epic games logo`; a different label that is at least 0.9 inside an
-`epic games logo` is dropped whatever the IoU, except `red arrow`, which is never dropped for this reason. Also dropped as labels: exclamation mark, youtube logo,
+`epic games logo` is dropped whatever the IoU. A `red arrow` that is almost exactly an `ubereats logo` or `epic games logo` box (IoU 0.8 or more) wins and the logo is dropped; a `red arrow` clearly inside such a logo (at least 0.9 inside) is dropped instead (trials 5 to 7). An `ubereats logo` that overlaps an `epic games logo` is dropped too. Also dropped as labels: exclamation mark, youtube logo,
 google logo, border outline, red circle, doordash logo, iron man suit, playstation logo, armor suit,
 nintendo switch, toy figures, sticker. Ground truth filtered the same way (660 -> 550 rows).
 
@@ -148,3 +149,11 @@ nintendo switch, toy figures, sticker. Ground truth filtered the same way (660 -
 these dropped labels: video game screenshot, petri dish, paint splatter, 3D printed part, question mark,
 briefcase of cash, speech bubble, postmates logo, team logo, thumbs up icon, thumbs down icon.
 Ground truth filtered the same way (660 -> 536 rows).
+
+## Trial 7 (relabelled for training)
+
+`python experiments/object_detection/drop_inner_boxes.py --trial 7`, then `draw_boxes.py --trial 7`. Trial 6 rules, plus
+`plate of food` dropped. After all filtering, base `detections.csv` is relabelled: woman, boy and child become `person`,
+epic games logo and ubereats logo become `overlayed text` (the old name stays in the `original_label` column).
+`keyword_scores.csv` and the ground truth keep the original labels, so metrics for trial 7 are not meaningful.
+Same-label duplicates (about 57 pairs at IoU 0.8 or more) are not merged yet.
