@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnail Entropy Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics-desk report; finding first, calm and exact.
+   IDEA: a weekly's leader page about one data question, with a picture desk's contact sheets.
+   PICTURE: the band chart carries the finding; galleries of real thumbnails show what entropy looks like.
+   COLOUR and TYPE: white, ink, red for losses, slate for gains, pale slate panels; Source Serif 4 + Inter.
+   LAYOUT: red tab, full-width headline, key figures beside the hero chart, ruled sections below. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--ink2:light-dark(#56616a,#9fb0ba);
+  --rule:light-dark(#d6dce0,#2a3a44);--panel:light-dark(#e3ecf0,#172630);
+  --red:light-dark(#e3120b,#ff6a5f);--slate:light-dark(#2e6f8e,#6fb3d4);--neutral:light-dark(#a3acb2,#5f6d75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:18px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:17px;margin:32px 0 8px}
+.dek{font-size:17px;max-width:68ch;margin:16px 0 6px}
+.meta{font-size:13px;color:var(--ink2)}
+p{max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:28px;border-top:1px solid var(--ink);padding-top:20px}
+.kf{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.kf div{padding:14px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.kf div:nth-child(odd){border-right:1px solid var(--rule)}.kf div:nth-child(even){padding-left:16px}
+.kf b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:600}
+.kf span{font-size:13px;color:var(--ink2)}
+.neg{color:var(--red)}.pos{color:var(--slate)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.short{min-height:150px}.fig.mid{min-height:220px}.fig.sm{min-height:130px}
+.cap{font-size:13px;color:var(--ink2);margin:6px 0 0;max-width:80ch}
+.figt{font-weight:600;font-size:15px;margin:0 0 4px}
+nav.scroll{display:flex;gap:20px;overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);font-size:14px;white-space:nowrap;background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;flex:none}nav a:hover{color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.panel{background:var(--panel);padding:18px 20px;margin:18px 0}
+.rows{display:grid;gap:2px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5.2em 4.4em;gap:12px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.row.head{font-size:12px;color:var(--ink2);border-bottom:1px solid var(--ink)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:22px}
+.track .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink2)}
+.track .ci{position:absolute;top:10px;height:3px;border-radius:2px}
+.track .iqr{position:absolute;top:7px;height:9px;border-radius:2px;background:var(--neutral)}
+.track .dot{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--bg)}
+.track .bar{position:absolute;top:4px;height:14px;border-radius:0 3px 3px 0;background:var(--slate)}
+.prow{grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,1fr) 4.4em;column-gap:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+figure{margin:18px 0}
+.plate{background:#fff;padding:10px;border:1px solid var(--rule)}
+.plate img{display:block;width:100%;height:auto}
+.wide{min-width:880px}
+details{margin:14px 0;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible,nav a:focus-visible,.chips button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+code{font-size:13px;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--ink2)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.galrow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.galrow h4{margin:0;font-size:15px}.galrow h4 span{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.card{margin:0}
+.ph{aspect-ratio:16/9;background-repeat:no-repeat;background-color:var(--panel);outline:1px solid var(--rule);outline-offset:-1px}
+.card figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:12.5px;margin-top:4px;font-variant-numeric:tabular-nums}
+.card .chn{color:var(--ink2);flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.means{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.means figure{margin:0}.means img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.means figcaption{font-size:12px;color:var(--ink2);text-align:center;margin-top:3px}
+.smg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px 28px;margin-top:10px}
+.smg .smt{font-size:14px;font-weight:600;margin:0 0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--slate);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:2px dashed var(--ink2)}
+.heat td,.heat th{text-align:center;padding:6px 4px;font-variant-numeric:tabular-nums;font-size:12.5px;border:1px solid var(--bg)}
+.heat th{border-bottom:1px solid var(--bg)}.heat th:first-child{text-align:right;padding-right:8px;white-space:nowrap}
+.heat thead th{writing-mode:vertical-rl;transform:rotate(180deg);height:7.5em;vertical-align:bottom;text-align:left}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;max-width:280px;opacity:0;transition:opacity .12s;z-index:10}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+svg text{font-family:Inter,system-ui,sans-serif}
+html{scroll-padding-top:72px}
+@media(max-width:820px){.hero,.cols{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,1fr) 4.6em 3.8em}.row .track{grid-column:1/-1;grid-row:2}.row.head .track{display:none}
+  .prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow>span:first-child{grid-column:1/-1}.prow .track{grid-column:auto;grid-row:auto}.prow .v{display:none}.prow.head .track{display:block}
+  .galrow{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.means{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="tab">Thumbnail entropy study</span>
+  <h1>Plain thumbnails cost views. Busier ones don’t earn more.</h1>
+  <p class="dek">Across 15,729 videos from 47 YouTube channels, thumbnails in the plainest tenth of their own channel drew about 12% fewer views than that channel’s norm. Above that floor, extra entropy made no measurable difference, and PCA of the pixels found no layout pattern that reliably predicts performance.</p>
+  <p class="meta">Outcome: views relative to the median of the 10 uploads before and after on the same channel. View counts read from YouTube’s public channel listings on 3 December 2026.</p>
+  <div class="hero">
+    <div class="kf">
+      <div><b class="neg">−21%</b><span>views for each channel’s plainest 2% of thumbnails</span></div>
+      <div><b class="neg">−12%</b><span>plainest 10% vs. the rest (95% CI −16% to −8%)</span></div>
+      <div><b>33 of 47</b><span>channels where the plainest tenth underperforms</span></div>
+      <div><b>0.3%</b><span>of video-to-video variation predicted by entropy (out-of-sample R²)</span></div>
+    </div>
+    <div>
+      <p class="figt">Views vs. channel baseline, by how plain the thumbnail is within its channel</p>
+      <div class="fig" id="hero"><svg aria-label="Bar chart of view lift by complexity band"></svg></div>
+      <p class="cap">Bars: mean views relative to baseline; whiskers: 95% CI. Bands are percentiles of a complexity index (first PC of seven entropy measures), ranked within each channel.</p>
+    </div>
+  </div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#outcome">Outcome</a><a href="#examples">Examples</a><a href="#entropy">Measures</a><a href="#deciles">Deciles</a><a href="#robust">Robustness</a><a href="#channels">Channels</a><a href="#time">Over time</a><a href="#pca">Pixel PCA</a><a href="#predict">Predictive power</a><a href="#caveats">Caveats</a><a href="#methods">Methods</a></nav>
+
+<section class="band" id="outcome"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>Most videos land within a factor of three of their channel’s norm</h2>
+      <p>Each video is compared with its neighbours in upload order on the same channel (median of the 10 uploads before and the 10 after), on a log scale. This handles channel size, growth over time and video age together: a video uploaded three years ago is judged against other videos uploaded around then.</p>
+      <p>The median video sits right at its baseline. The middle 80% runs from <b>÷2.6</b> to <b>×3.1</b>; <span id="o-over"></span> of videos doubled their baseline and <span id="o-under"></span> fell below half of it. Any thumbnail effect has to show up against that much noise.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">What went in</h3>
+      <table><tbody>
+        <tr><td>Thumbnails in the Drive zip</td><td class="n">15,815</td></tr>
+        <tr><td>Matched to a public YouTube video</td><td class="n">15,793</td></tr>
+        <tr><td>With a usable baseline (analysis set)</td><td class="n">15,729</td></tr>
+        <tr><td>Channels</td><td class="n">47</td></tr>
+        <tr><td>Shorts among them</td><td class="n">0</td></tr>
+      </tbody></table>
+      <p class="cap">The 22 unmatched videos are private, deleted, or show no public count. 64 more lacked enough eligible neighbours for a baseline.</p>
+    </div>
+  </div>
+  <p class="figt" style="margin-top:24px">Distribution of views vs. channel baseline</p>
+  <div class="fig mid" id="lifthist"><svg aria-label="Histogram of views relative to baseline"></svg></div>
+  <p class="cap">Log scale; values beyond ×32 or ÷32 are piled into the end bars.</p>
+</div></section>
+
+<section class="band" id="examples"><div class="wrap">
+  <h2>What low and high entropy look like</h2>
+  <p>Pick a measure to see eight randomly drawn thumbnails from its lowest 1%, from around its median, and from its highest 1% across the whole dataset. Under each: the measure’s value, how the video did against its channel’s baseline (× above, ÷ below), and the channel. Hover a thumbnail for the video title.</p>
+  <div class="chips" id="galchips" role="group" aria-label="Entropy measure"></div>
+  <p class="cap" id="galdesc"></p>
+  <div id="gal"></div>
+  <p class="cap">Across the whole dataset, the busiest thumbnails come mostly from gaming channels (card-game and anime collages) and the plainest from a few minimalist channels. Comparing across channels would mostly compare channels, which is why every model here ranks thumbnails within their own channel.</p>
+
+  <h3>How each measure sees an image</h3>
+  <figure class="scroll"><div class="plate wide"><img src="img/how_entropy.png" alt="A plain and a busy thumbnail, each with its tone histogram, local entropy heat map and Canny edge map" loading="lazy"></div>
+    <figcaption class="cap">Left to right: the thumbnail; its tone histogram (grayscale entropy is high when tones spread across the whole range); local entropy, where darker blue marks busier 9-pixel neighbourhoods; and the Canny edge map behind edge density.</figcaption></figure>
+
+  <h3>The average thumbnail, plainest to busiest</h3>
+  <div class="means" id="means"></div>
+  <p class="cap">Pixel-wise average of every thumbnail in each within-channel complexity decile (about 1,570 each). The plainest decile averages darker and keeps more large-scale structure, because big flat blocks survive averaging; busier deciles blur to an even mid-tone.</p>
+</div></section>
+
+<section class="band" id="entropy"><div class="wrap">
+  <h2>The seven entropy measures mostly measure one thing</h2>
+  <div class="cols">
+    <div>
+      <p>Each thumbnail was cropped to 16:9, resized to 320×180, and scored seven ways (definitions in <a href="#methods">Methods</a>). Within a channel these measures rise and fall together: a PCA of the seven gives a first component that explains <b>70%</b> of their variance, loading almost equally on every measure except hue. That first component is the <b>complexity index</b> used in the headline chart.</p>
+      <p>So “which entropy?” barely matters. Local (spatial) entropy and PNG compression complexity load highest and give the sharpest estimates, but they are near-interchangeable with grayscale and colour entropy. Hue entropy, which counts how many distinct hues appear, is the odd one out and has no link to views.</p>
+    </div>
+    <div>
+      <p class="figt">Loadings on the complexity index (entropy PC1)</p>
+      <div class="rows" id="load"></div>
+      <p class="cap">PC2 (13% of variance) contrasts hue variety and edges against tonal range; it is not related to views (p = 0.12).</p>
+    </div>
+  </div>
+
+  <h3>How each measure is distributed</h3>
+  <div class="smg" id="dists"></div>
+  <p class="cap">All 15,729 thumbnails, 0.5th to 99.5th percentile. Dashed line: median. Grayscale entropy piles up near its 8-bit maximum: most thumbnails use nearly every tone.</p>
+
+  <h3>How the measures correlate (within channel)</h3>
+  <div class="scroll"><table class="heat" id="corr" style="min-width:640px;max-width:860px"></table></div>
+  <p class="cap">Pearson r after removing each channel’s average. Grayscale, RGB, colour and local entropy and compression correlate at r = 0.67–0.98; edge density at 0.45–0.79; hue entropy at only 0.33–0.52. Entropy is nearly independent of brightness and contrast (|r| ≤ 0.16).</p>
+
+  <h3>Effect of each measure on views (per +1 SD within channel)</h3>
+  <div class="rows" id="forest" style="max-width:860px"></div>
+  <p class="cap">Dot: estimate; bar: 95% CI, standard errors clustered by channel. “Adj.” holds brightness, contrast, saturation and colourfulness fixed. Every measure except hue keeps its effect after that adjustment.</p>
+</div></section>
+
+<section class="band" id="deciles"><div class="wrap">
+  <h2>Measure by measure, the plainest tenth is where views drop</h2>
+  <p>The straight-line slopes above hide the shape. Split each channel’s thumbnails into tenths on a measure, and for every measure except hue the bottom tenth is the low point, 8–11% below the channel’s norm. The middle is flat to slightly positive and the top tenth slips back.</p>
+  <div class="smg" id="decs"></div>
+  <p class="cap">Mean views vs. baseline in each within-channel decile; shaded band: 95% CI. Same vertical scale in every panel.</p>
+</div></section>
+
+<section class="band" id="robust"><div class="wrap">
+  <h2>The whole effect lives at the plain end</h2>
+  <div class="cols">
+    <p>The overall slope (+3% views per SD of complexity) holds whether the baseline uses 5, 10 or 20 neighbouring uploads. But it is not a steady climb. Drop each channel’s plainest 10% and the slope is zero (−0.7%, p = 0.73). Drop only the plainest 2% and it halves and loses significance.</p>
+    <p>The practical reading is a floor, not a dial. Avoid thumbnails that are much sparser than your channel usually makes. Past that floor, making a thumbnail busier does not buy views; the busiest tenth comes out slightly <i>below</i> average.</p>
+  </div>
+  <div class="scroll"><table class="stack" id="rob"><thead><tr><th>Specification</th><th class="n">Videos</th><th class="n">Effect per SD of complexity</th><th class="n">95% CI</th><th class="n">p</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="channels"><div class="wrap">
+  <h2>Channel by channel, the plain-thumbnail penalty varies a lot</h2>
+  <p>Pick one of the ten largest channels to see its four plainest and four busiest thumbnails, ranked within that channel, with how each video did. The penalty is steep on some channels and reversed on others: the pooled result is an average over real differences in style and audience.</p>
+  <div class="chips" id="chchips" role="group" aria-label="Channel"></div>
+  <p id="chsum" style="font-size:15px"></p>
+  <div id="chex"></div>
+
+  <h3>Every channel: how busy its thumbnails are, and whether busier helped</h3>
+  <div class="rows" id="prof"></div>
+  <p class="cap">Left: interquartile range (bar) and median (dot) of the complexity index on the whole-dataset scale; channels sorted busiest first. Right: % change in views per +1 SD of within-channel complexity, 95% CI; coloured where the interval excludes zero. 34 of 47 estimates are positive, 10 significantly so and 1 significantly negative.</p>
+</div></section>
+
+<section class="band" id="time"><div class="wrap cols">
+  <div>
+    <h2>No steady march toward busier thumbnails</h2>
+    <p>Thumbnail complexity by upload year moves around but has no clear trend from 2011 to 2026. Year-to-year swings in the raw average mostly reflect which channels were uploading most that year. Measured against each channel’s own average (dashed), complexity stays within about ±0.2 SD every year.</p>
+    <p class="cap">Upload years are approximate: YouTube’s listing gives dates as “3 years ago”, so a video can land a year off. Years with fewer than 100 videos are left out.</p>
+  </div>
+  <div>
+    <div class="legend"><span><i></i>All thumbnails that year</span><span><i class="d"></i>Relative to the channel’s own average</span></div>
+    <div class="fig" id="trend" style="min-height:300px"><svg aria-label="Mean thumbnail complexity by upload year"></svg></div>
+  </div>
+</div></section>
+
+<section class="band" id="pca"><div class="wrap">
+  <h2>Pixel PCA: the big components are brightness and layout, and none predicts views</h2>
+  <div class="cols">
+    <div>
+      <p>Every thumbnail was shrunk to 64×36 pixels (6,912 colour values) and run through PCA to get “eigen-thumbnails”. The top 10 components capture 47% of pixel variance and the top 50 capture 65%.</p>
+      <p><b>Most influential by variance:</b> PC1, 24% of all pixel variance on its own. It is overall brightness (r = 0.99 with mean luminance): dark backgrounds at one end, white ones at the other. Next come PC2 (top vs. bottom weight, e.g. screenshots with a dark lower band), PC3 (subject on the left vs. right), PC4 and PC5 (warm orange vs. cool blue cast), and PC6 (centre vs. corners).</p>
+      <p><b>Most influential for views:</b> nothing survives correction for testing 50 components (best FDR q = 0.18). The nominal leader, PC45 (+2.5% per SD, p = 0.004), carries 0.3% of pixel variance and looks like fine texture noise. PC1 brightness comes closest among the large components: brighter thumbnails do about 2% better per SD (p = 0.06).</p>
+    </div>
+    <div>
+      <p class="figt">Share of pixel variance, by component</p>
+      <div class="fig short" id="scree"><svg aria-label="Variance explained by each pixel principal component"></svg></div>
+      <p class="figt" style="margin-top:18px">Association with views over baseline (t-statistic, joint model)</p>
+      <div class="fig mid" id="pcinf"><svg aria-label="t-statistics for each pixel principal component"></svg></div>
+      <p class="cap">Dashed lines: |t| = 1.96. The components that dominate the variance chart are not the ones that nudge past the lines, and none clear an FDR-corrected threshold.</p>
+    </div>
+  </div>
+  <figure class="scroll"><div class="plate wide"><img src="img/pixel_pcs_top_variance.jpg" alt="The six largest eigen-thumbnails shown as mean minus and plus three standard deviations, with the lowest- and highest-scoring real thumbnails for each" loading="lazy"></div>
+    <figcaption class="cap">The six largest eigen-thumbnails. Left: the average thumbnail pushed 3 SD each way along the component. Right: real thumbnails with the lowest and highest scores. The faint wordmark in some panels is one channel’s recurring logo.</figcaption></figure>
+  <details><summary>The five components most associated with views (none significant after correction)</summary>
+    <figure class="scroll"><div class="plate wide"><img src="img/pixel_pcs_most_influential.jpg" alt="Eigen-thumbnails PC45, PC25, PC24, PC1 and PC46 with example thumbnails" loading="lazy"></div></figure></details>
+</div></section>
+
+<section class="band" id="predict"><div class="wrap cols">
+  <div>
+    <h2>Real, but small</h2>
+    <p>Statistically, the plain-thumbnail penalty is solid. As a predictor it is weak. Using ridge regression with 5-fold cross-validation to forecast an unseen video’s lift from its thumbnail, no feature set gets past half a percent of the variance, and the 50 pixel components predict nothing.</p>
+    <p>That fits how thumbnails work. Topic, title, timing and the algorithm’s first test audience drive most of a video’s spread. A thumbnail’s overall entropy is a crude summary of what it shows.</p>
+  </div>
+  <div><table class="stack" id="cv"><thead><tr><th>Features</th><th class="n">Out-of-sample R²</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="caveats"><div class="wrap cols">
+  <div>
+    <h2>Caveats</h2>
+    <p><b>Correlation, not causation.</b> Plain thumbnails cluster in particular kinds of upload: announcements, podcasts, text-only jokes, older videos. Those may underperform for reasons that have nothing to do with the image.</p>
+    <p><b>Rounded view counts.</b> YouTube’s listing shows “1.2M”-style figures (2–3 significant digits). That adds roughly ±5% noise to each count but no bias.</p>
+    <p><b>Thumbnail timing.</b> The image was scraped on 29 October 2026; creators often swap thumbnails after launch, so some images are not what viewers first saw.</p>
+  </div>
+  <div>
+    <p style="margin-top:0"><b>Possibly incomplete download.</b> The Drive zip is 2.0 GB, which is exactly where Google Drive splits a folder download into several files. If a second part exists, the channels in it are missing here.</p>
+    <p><b>Channel mix.</b> Mostly science, engineering and maker channels, plus some comedy, sports and gaming. Results may not carry over to other genres.</p>
+    <h3>Worth trying next</h3>
+    <p>Face and text detection (count, size, emotion); CLIP or CNN embeddings in place of raw-pixel PCA, since what likely matters is semantic rather than linear in pixels; adding title features; and a test on videos whose thumbnail changed after launch.</p>
+  </div>
+</div></section>
+
+<section class="band" id="methods"><div class="wrap">
+  <h2>Methods &amp; files</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>What it captures</th></tr></thead><tbody>
+    <tr><td>Grayscale entropy</td><td>Shannon entropy of the 256-bin luminance histogram (bits, max 8): how spread out the tones are.</td></tr>
+    <tr><td>Per-channel RGB entropy</td><td>The same, averaged over the R, G and B channels.</td></tr>
+    <tr><td>Joint colour entropy</td><td>Entropy of colours quantised to 8×8×8 levels (max 9 bits): how many distinct colours appear.</td></tr>
+    <tr><td>Hue entropy</td><td>Entropy over 36 hue bins, counting only saturated, lit pixels: variety of hues.</td></tr>
+    <tr><td>Local (spatial) entropy</td><td>Mean entropy in 9-pixel neighbourhoods: how busy small regions are. Unlike histogram entropy, it is sensitive to arrangement.</td></tr>
+    <tr><td>Compression complexity</td><td>PNG-compressed bits per pixel: an algorithmic-complexity proxy.</td></tr>
+    <tr><td>Edge density</td><td>Share of pixels on a Canny edge (σ = 1.5).</td></tr>
+  </tbody></table></div>
+  <p>All features were standardised within channel, so every effect compares a thumbnail with its own channel’s typical thumbnail. Models are OLS on channel-demeaned lift with standard errors clustered by channel (47 clusters). Effects are converted from log₁₀ units to % change in views. Videos under 30 days old were left out of both the outcome and the baselines.</p>
+  <p>The code is in <code>experiments/thumbnail_entropy/</code> of the team repository (its README has the commands to rerun everything): <code>src/extract_features.py</code> (entropy features and 64×36 arrays from the zip or an unzipped folder), <code>src/fetch_views.py</code> (view counts with yt-dlp), <code>src/analyze.py</code> (models, PCA, figures), <code>src/robustness.py</code>, and <code>src/extras.py</code> (galleries and extra charts). Merged data: <code>data/analysis_table.csv</code>; every number on this page is in <code>data/results.json</code> and <code>data/extras.json</code>.</p>
+</div></section>
+
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const D = __DATA__;
+const col = n => `var(${n})`;
+const f1 = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+const fp = p => p < 0.001 ? "<0.001" : p.toFixed(3);
+const fx10 = l => { const x = 10 ** l; return x >= 1 ? "×" + (x < 10 ? x.toFixed(1) : x.toFixed(0)) : "÷" + (1 / x < 10 ? (1 / x).toFixed(1) : (1 / x).toFixed(0)); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tipAttr = lines => `data-tip="${esc(JSON.stringify(lines))}"`;
+const tip = document.getElementById("tip");
+function showTip(e, lines){ tip.replaceChildren(...lines.map((t,i)=>{const d=document.createElement("div"); d.textContent=t; if(i===0) d.style.fontWeight="600"; return d;}));
+  tip.style.opacity=1; tip.style.left=Math.max(4,Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8))+"px"; tip.style.top=Math.max(4,Math.min(e.clientY+14, innerHeight-tip.offsetHeight-8))+"px"; }
+function hideTip(){ tip.style.opacity=0; }
+function bindTips(root){ root.querySelectorAll("[data-tip]").forEach(el=>{ const L=JSON.parse(el.dataset.tip); el.addEventListener("pointermove",e=>showTip(e,L)); el.addEventListener("pointerleave",hideTip); }); }
+const sizeObs = new ResizeObserver(es => es.forEach(e => e.target.__draw && e.target.__draw()));
+function reg(svg, fn){ svg.__draw = () => { fn(svg, svg.clientWidth, svg.clientHeight); bindTips(svg); }; sizeObs.observe(svg); }
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs||11}" text-anchor="${o.a||"start"}" ${o.w?'font-weight="600"':""} style="fill:${o.c||col("--ink2")}">${s}</text>`;
+const L = (x1, y1, x2, y2, c, o = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c}" ${o}/>`;
+
+document.getElementById("o-over").textContent = Math.round(D.lift.share_2x_over*100) + "%";
+document.getElementById("o-under").textContent = Math.round(D.lift.share_half_under*100) + "%";
+
+// ---- hero: complexity bands ----
+const bandLabels = ["Plainest 2%","2–5%","5–10%","10–50%","50–90%","Busiest 10%"];
+const bandTips = ["Plainest 2% of each channel","2nd–5th percentile of complexity","5th–10th percentile","10th–50th percentile","50th–90th percentile","Busiest 10% of each channel"];
+reg(document.querySelector("#hero svg"), (svg, W, H) => {
+  const narrow = W < 520, m = {l: narrow?34:44, r:8, t:16, b: narrow?44:38};
+  const lo = -32, hi = 8, y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), bw = (W - m.l - m.r) / D.bands.length;
+  let s = "";
+  for (const t of [-30,-20,-10,0]) s += L(m.l, y(t), W-m.r, y(t), t===0?col("--ink2"):col("--rule")) + T(m.l-6, y(t)+4, t===0?"0":t+"%", {a:"end"});
+  D.bands.forEach((b,i)=>{
+    const x0 = m.l + i*bw + bw*0.2, w = bw*0.6, c = b.hi < 0 ? col("--red") : b.lo > 0 ? col("--slate") : col("--neutral");
+    s += `<g ${tipAttr([bandTips[i], `Views vs. baseline: ${f1(b.pct)}`, `95% CI ${f1(b.lo)} to ${f1(b.hi)}`, `${b.n.toLocaleString()} videos`])}><rect x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`;
+    s += `<rect x="${x0}" y="${Math.min(y(0), y(b.pct))}" width="${w}" height="${Math.max(1, Math.abs(y(b.pct)-y(0)))}" style="fill:${c}" rx="3"/>`;
+    s += L(x0+w/2, y(b.lo), x0+w/2, y(b.hi), col("--ink"), 'stroke-width="1.5"');
+    s += T(x0+w/2, b.pct<0 ? y(b.lo)+14 : y(b.hi)-6, f1(b.pct), {a:"middle", fs:12, w:1, c:col("--ink")}) + "</g>";
+    s += T(m.l+i*bw+bw/2, H-m.b+18, narrow ? ["≤2%","2–5","5–10","10–50","50–90","≥90%"][i] : bandLabels[i], {a:"middle", fs: narrow?10:11.5});
+  });
+  svg.innerHTML = s + T(m.l, H-4, "← plainer") + T(W-m.r, H-4, "busier →", {a:"end"});
+});
+
+// ---- lift histogram ----
+reg(document.querySelector("#lifthist svg"), (svg, W, H) => {
+  const h = D.lift_hist, n = h.counts.length, m = {l:8, r:8, t:8, b:24}, bw = (W-m.l-m.r)/n, mx = Math.max(...h.counts);
+  const xv = v => m.l + (v - h.lo) / (h.hi - h.lo) * (W-m.l-m.r);
+  let s = "";
+  h.counts.forEach((c,i) => { const a = h.lo + i*(h.hi-h.lo)/n, b = a + (h.hi-h.lo)/n, bh = c/mx*(H-m.t-m.b);
+    s += `<rect x="${m.l+i*bw+0.5}" y="${H-m.b-bh}" width="${Math.max(1,bw-1)}" height="${bh}" style="fill:${col("--slate")}" ${tipAttr([`${fx10(a)} to ${fx10(b)}`, `${c.toLocaleString()} videos`])}/>`; });
+  s += L(xv(0), m.t, xv(0), H-m.b, col("--ink"));
+  for (const [v, lab] of [[-1,"÷10"],[-Math.log10(3),"÷3"],[0,"baseline"],[Math.log10(3),"×3"],[1,"×10"]]) s += T(xv(v), H-6, lab, {a:"middle"});
+  svg.innerHTML = s;
+});
+
+// ---- gallery ----
+const UNIT = {cx_abs: v => (v>0?"+":"−")+Math.abs(v).toFixed(1)+" SD", cx_w: v => (v>0?"+":"−")+Math.abs(v).toFixed(1)+" SD",
+  H_gray: v => v.toFixed(2)+" bits", H_color: v => v.toFixed(2)+" bits", H_hue: v => v.toFixed(2)+" bits", H_local: v => v.toFixed(2)+" bits",
+  edge_density: v => (v*100).toFixed(1)+"% edges", png_bpp: v => v.toFixed(1)+" bits/px"};
+const DESC = {cx_abs: "All seven measures combined (whole-dataset scale).", H_gray: "How spread out the tones are, from 0 to 8 bits. Low: a few flat shades.",
+  H_color: "How many distinct colours appear, from 0 to 9 bits.", H_local: "How busy small patches are: texture, detail and text.",
+  edge_density: "Share of pixels that sit on an outline.", H_hue: "Variety of hues among coloured pixels. Low: one dominant hue or nearly grayscale.",
+  png_bpp: "How hard the image is to compress losslessly."};
+function cards(g, fmt){ const n = g.items.length;
+  return `<div class="cards">` + g.items.map((it,i) => `<figure class="card"><div class="ph" role="img" aria-label="${esc(it.ch + ": " + it.title)}" title="${esc(it.title)}" style="background-image:url('${esc(g.strip)}');background-size:${n*100}% 100%;background-position:${n>1?(i/(n-1)*100).toFixed(4):0}% 0"></div><figcaption><span>${esc(fmt(it.v))}</span><span class="${it.lift>=0?"pos":"neg"}">${fx10(it.lift)}</span><span class="chn">${esc(it.ch)}</span></figcaption></figure>`).join("") + `</div>`; }
+function chips(el, items, onPick){
+  el.innerHTML = items.map((t,i) => `<button type="button" aria-pressed="${i===0}" data-i="${i}">${esc(t)}</button>`).join("");
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(+b.dataset.i); });
+  onPick(0);
+}
+chips(document.getElementById("galchips"), D.gallery.map(g => g.label), i => {
+  const g = D.gallery[i], f = UNIT[g.key];
+  document.getElementById("galdesc").textContent = `${DESC[g.key]} 1st percentile ${f(g.p1)}, median ${f(g.p50)}, 99th percentile ${f(g.p99)}.`;
+  document.getElementById("gal").innerHTML = [["Lowest 1%","least entropy",g.low],["Middle","around the median",g.mid],["Highest 1%","most entropy",g.high]]
+    .map(([a,b,grp]) => `<div class="galrow"><h4>${a}<span>${b}</span></h4>${cards(grp, f)}</div>`).join("");
+});
+
+// ---- mean thumbnails per decile ----
+document.getElementById("means").innerHTML = Array.from({length:10}, (_,k) =>
+  `<figure><img src="img/mean_d${k}.png" alt="Average thumbnail, complexity decile ${k+1}" loading="lazy"><figcaption>${k===0?"D1 plainest":k===9?"D10 busiest":"D"+(k+1)}</figcaption></figure>`).join("");
+
+// ---- loadings ----
+document.getElementById("load").innerHTML = D.loadings.map(r =>
+  `<div class="row" style="grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em"><span>${esc(r.label)}</span><div class="track"><div class="bar" style="width:${(r.v/0.45*100).toFixed(1)}%"></div></div><span class="v">${r.v.toFixed(2)}</span></div>`).join("");
+
+// ---- distributions (small multiples) ----
+const dWrap = document.getElementById("dists");
+dWrap.innerHTML = D.dists.map((d,i) => `<div><p class="smt">${esc(d.label)}</p><div class="fig sm"><svg id="dist${i}"></svg></div></div>`).join("");
+D.dists.forEach((d,i) => reg(document.getElementById("dist"+i), (svg, W, H) => {
+  const n = d.counts.length, m = {l:2, r:2, t:6, b:20}, bw = (W-m.l-m.r)/n, mx = Math.max(...d.counts), f = UNIT[d.key] || (v => v.toFixed(2));
+  const xv = v => m.l + (v-d.lo)/(d.hi-d.lo)*(W-m.l-m.r);
+  let s = "";
+  d.counts.forEach((c,j) => { const a = d.lo + j*(d.hi-d.lo)/n, bh = c/mx*(H-m.t-m.b);
+    s += `<rect x="${m.l+j*bw+0.5}" y="${H-m.b-bh}" width="${Math.max(1,bw-1)}" height="${bh}" style="fill:${col("--slate")}" ${tipAttr([`${f(a)} to ${f(a+(d.hi-d.lo)/n)}`, `${c.toLocaleString()} thumbnails`])}/>`; });
+  s += L(xv(d.median), m.t, xv(d.median), H-m.b, col("--ink"), 'stroke-dasharray="3 3"');
+  svg.innerHTML = s + T(m.l, H-4, f(d.lo), {fs:10.5}) + T(W-m.r, H-4, f(d.hi), {a:"end", fs:10.5});
+}));
+
+// ---- correlation heatmap ----
+{ const c = D.corr, n = c.labels.length;
+  let s = `<thead><tr><th></th>${c.labels.map(l => `<th scope="col">${esc(l)}</th>`).join("")}</tr></thead><tbody>`;
+  c.m.forEach((r,i) => { s += `<tr><th scope="row">${esc(c.labels[i])}</th>` + r.map((v,j) => {
+    const a = Math.round(Math.abs(v)*85), bg = i === j ? "var(--panel)" : `color-mix(in oklab, ${v>=0?col("--slate"):col("--red")} ${a}%, var(--bg))`;
+    return `<td style="background:${bg};color:${Math.abs(v)>0.55?"#fff":"var(--ink)"}" title="${esc(c.labels[i])} × ${esc(c.labels[j])}: r = ${v.toFixed(2)}">${i===j?"":v.toFixed(2).replace("-","−")}</td>`; }).join("") + `</tr>`; });
+  document.getElementById("corr").innerHTML = s + "</tbody>"; }
+
+// ---- forest ----
+const F_LO = -5, F_HI = 7, fx = v => ((Math.max(F_LO, Math.min(F_HI, v)) - F_LO) / (F_HI - F_LO) * 100).toFixed(2);
+document.getElementById("forest").innerHTML =
+  `<div class="row head"><span>Measure</span><div class="track"><span style="position:absolute;left:0">${F_LO}%</span><span style="position:absolute;left:${fx(0)}%;transform:translateX(-50%)">0</span><span style="position:absolute;right:0">+${F_HI}%</span></div><span class="v">Effect</span><span class="v">Adj.</span></div>` +
+  D.forest.map(r => { const c = r.pct_lo > 0 ? "var(--slate)" : "var(--neutral)";
+    return `<div class="row"><span>${esc(r.label)}</span><div class="track" title="95% CI ${f1(r.pct_lo)} to ${f1(r.pct_hi)}, p = ${fp(r.p)}"><div class="z" style="left:${fx(0)}%"></div><div class="ci" style="left:${fx(r.pct_lo)}%;width:${(fx(r.pct_hi)-fx(r.pct_lo)).toFixed(2)}%;background:${c}"></div><div class="dot" style="left:${fx(r.pct)}%;background:${c}"></div></div><span class="v">${f1(r.pct)}</span><span class="v">${f1(r.pct_ctrl)}</span></div>`; }).join("");
+
+// ---- decile small multiples ----
+document.getElementById("decs").innerHTML = D.deciles.map((d,i) => `<div><p class="smt">${esc(d.label)}</p><div class="fig sm" style="min-height:150px"><svg id="dec${i}"></svg></div></div>`).join("");
+D.deciles.forEach((d,i) => reg(document.getElementById("dec"+i), (svg, W, H) => {
+  const m = {l:32, r:6, t:8, b:20}, lo = -17, hi = 13, x = k => m.l + (k+0.5)/10*(W-m.l-m.r), y = v => m.t + (hi-v)/(hi-lo)*(H-m.t-m.b);
+  const c = d.key === "H_hue" ? col("--neutral") : col("--slate");
+  let s = "";
+  for (const t of [-10,0,10]) s += L(m.l, y(t), W-m.r, y(t), t===0?col("--ink2"):col("--rule")) + T(m.l-5, y(t)+4, t===0?"0":(t>0?"+":"−")+Math.abs(t)+"%", {a:"end", fs:10.5});
+  s += `<path d="M${d.hi.map((v,k)=>`${x(k)},${y(v)}`).join("L")}L${d.lo.map((v,k)=>`${x(k)},${y(v)}`).reverse().join("L")}Z" style="fill:${c};fill-opacity:.16"/>`;
+  s += `<path d="M${d.pct.map((v,k)=>`${x(k)},${y(v)}`).join("L")}" fill="none" style="stroke:${c}" stroke-width="2"/>`;
+  d.pct.forEach((v,k) => { s += `<g ${tipAttr([`${d.label}, decile ${k+1}${k===0?" (plainest)":k===9?" (busiest)":""}`, `Views vs. baseline: ${f1(v)}`, `95% CI ${f1(d.lo[k])} to ${f1(d.hi[k])}`])}><rect x="${x(k)-(W-m.l-m.r)/20}" y="${m.t}" width="${(W-m.l-m.r)/10}" height="${H-m.t-m.b}" fill="transparent"/><circle cx="${x(k)}" cy="${y(v)}" r="${k===0?4.5:3}" style="fill:${k===0&&d.hi[0]<0?col("--red"):c};stroke:var(--bg)" stroke-width="1.5"/></g>`; });
+  svg.innerHTML = s + T(x(0), H-4, "D1", {a:"middle", fs:10.5}) + T(x(9), H-4, "D10", {a:"middle", fs:10.5});
+}));
+
+// ---- robustness, CV ----
+document.querySelector("#rob tbody").innerHTML = D.robust.map(r =>
+  `<tr><td>${esc(r.label)}</td><td class="n">${r.n.toLocaleString()}</td><td class="n ${r.lo>0?"pos":""}">${f1(r.pct)}</td><td class="n">${f1(r.lo)} to ${f1(r.hi)}</td><td class="n">${fp(r.p)}</td></tr>`).join("");
+document.querySelector("#cv tbody").innerHTML = D.cv.map(r => `<tr><td>${esc(r.label)}</td><td class="n">${(Math.max(0,r.v)*100).toFixed(2)}%</td></tr>`).join("");
+
+// ---- channel examples ----
+chips(document.getElementById("chchips"), D.chanex.map(c => c.ch), i => {
+  const c = D.chanex[i];
+  document.getElementById("chsum").innerHTML = `On <b>${esc(c.ch)}</b> (${c.n.toLocaleString()} videos), the plainest tenth of thumbnails averages <b class="${c.gap<0?"neg":"pos"}">${f1(c.gap)}</b> views compared with the rest of the channel.`;
+  document.getElementById("chex").innerHTML = `<div class="galrow"><h4>Plainest 4<span>within this channel</span></h4>${cards(c.low, UNIT.cx_w)}</div><div class="galrow"><h4>Busiest 4<span>within this channel</span></h4>${cards(c.high, UNIT.cx_w)}</div>`;
+});
+
+// ---- channel profiles ----
+{ const P = D.profiles.filter(p => p.pct !== null);
+  const A0 = Math.floor(Math.min(...D.profiles.map(p => p.q25)) * 2) / 2, A1 = Math.ceil(Math.max(...D.profiles.map(p => p.q75)) * 2) / 2;
+  const B0 = Math.max(-80, Math.floor(Math.min(...P.map(p => p.lo)) / 10) * 10), B1 = Math.min(120, Math.ceil(Math.max(...P.map(p => p.hi)) / 10) * 10);
+  const ax = v => ((Math.max(A0, Math.min(A1, v)) - A0)/(A1-A0)*100).toFixed(2), bx = v => ((Math.max(B0, Math.min(B1, v)) - B0)/(B1-B0)*100).toFixed(2);
+  document.getElementById("prof").innerHTML =
+    `<div class="row prow head"><span>Channel (videos)</span><div class="track"><span style="position:absolute;left:0">plainer</span><span style="position:absolute;right:0">busier</span></div><div class="track"><span style="position:absolute;left:0">${B0}%</span><span style="position:absolute;left:${bx(0)}%;transform:translateX(-50%)">0</span><span style="position:absolute;right:0">+${B1}%</span></div><span class="v">Effect</span></div>` +
+    D.profiles.map(p => { const c = p.lo > 0 ? "var(--slate)" : p.hi < 0 ? "var(--red)" : "var(--neutral)";
+      return `<div class="row prow"><span>${esc(p.ch)} <span style="color:var(--ink2)">(${p.n.toLocaleString()})</span></span>
+      <div class="track" title="Median complexity ${p.med.toFixed(2)} SD, middle half ${p.q25.toFixed(2)} to ${p.q75.toFixed(2)}"><div class="z" style="left:${ax(0)}%;opacity:.4"></div><div class="iqr" style="left:${ax(p.q25)}%;width:${(ax(p.q75)-ax(p.q25)).toFixed(2)}%"></div><div class="dot" style="left:${ax(p.med)}%;background:var(--ink)"></div></div>
+      <div class="track" title="${f1(p.pct)} per SD, 95% CI ${f1(p.lo)} to ${f1(p.hi)}, p = ${fp(p.p)}"><div class="z" style="left:${bx(0)}%"></div><div class="ci" style="left:${bx(p.lo)}%;width:${(bx(p.hi)-bx(p.lo)).toFixed(2)}%;background:${c}"></div><div class="dot" style="left:${bx(p.pct)}%;background:${c}"></div></div>
+      <span class="v">${f1(p.pct)}</span></div>`; }).join(""); }
+
+// ---- trend by year ----
+reg(document.querySelector("#trend svg"), (svg, W, H) => {
+  const t = D.trend, m = {l:42, r:12, t:10, b:24}, y0 = t[0].year, y1 = t[t.length-1].year;
+  const x = yr => m.l + (yr-y0)/(y1-y0)*(W-m.l-m.r), lo = -0.5, hi = 0.5, y = v => m.t + (hi-v)/(hi-lo)*(H-m.t-m.b);
+  let s = "";
+  for (const v of [-0.4,-0.2,0,0.2,0.4]) s += L(m.l, y(v), W-m.r, y(v), v===0?col("--ink2"):col("--rule")) + T(m.l-6, y(v)+4, (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+" SD", {a:"end", fs:10.5});
+  s += `<path d="M${t.map(d=>`${x(d.year)},${y(d.raw+1.96*d.raw_se)}`).join("L")}L${t.map(d=>`${x(d.year)},${y(d.raw-1.96*d.raw_se)}`).reverse().join("L")}Z" style="fill:${col("--slate")};fill-opacity:.15"/>`;
+  s += `<path d="M${t.map(d=>`${x(d.year)},${y(d.raw)}`).join("L")}" fill="none" style="stroke:${col("--slate")}" stroke-width="2"/>`;
+  s += `<path d="M${t.map(d=>`${x(d.year)},${y(d.rel)}`).join("L")}" fill="none" style="stroke:${col("--ink2")}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  const step = W < 520 ? 5 : 2;
+  t.forEach(d => { s += `<g ${tipAttr([`${d.year}`, `All thumbnails: ${d.raw>=0?"+":"−"}${Math.abs(d.raw).toFixed(2)} SD`, `Relative to own channel: ${d.rel>=0?"+":"−"}${Math.abs(d.rel).toFixed(2)} SD`, `${d.n.toLocaleString()} videos`])}><rect x="${x(d.year)-(W-m.l-m.r)/(y1-y0)/2}" y="${m.t}" width="${(W-m.l-m.r)/(y1-y0)}" height="${H-m.t-m.b}" fill="transparent"/><circle cx="${x(d.year)}" cy="${y(d.raw)}" r="3.5" style="fill:${col("--slate")};stroke:var(--bg)" stroke-width="1.5"/></g>`;
+    if ((d.year - y0) % step === 0 || d.year === y1) s += T(x(d.year), H-6, d.year, {a:"middle", fs:10.5}); });
+  svg.innerHTML = s;
+});
+
+// ---- pixel PCA: scree + influence ----
+function pcChart(svg, W, H, key, o){
+  const narrow = W < 520, m = {l:38, r:6, t:8, b:22}, n = D.pcs.length, bw = (W-m.l-m.r)/n, y = v => m.t + (o.hi - v)/(o.hi - o.lo)*(H-m.t-m.b);
+  let s = "";
+  for (const t of o.ticks) s += L(m.l, y(t), W-m.r, y(t), t===0?col("--ink2"):col("--rule")) + T(m.l-5, y(t)+4, o.fmt(t), {a:"end", fs:10.5});
+  if (o.dashed) for (const t of o.dashed) s += L(m.l, y(t), W-m.r, y(t), col("--ink2"), 'stroke-dasharray="3 3" opacity=".7"');
+  D.pcs.forEach((p,i) => { const v = p[key], xx = m.l + i*bw, yt = Math.min(y(0), y(v)), h = Math.max(1, Math.abs(y(v)-y(0)));
+    s += `<g ${tipAttr([`PC${p.k}`, `${(p.var*100).toFixed(1)}% of pixel variance`, `${f1(p.pct)} views per SD (t = ${p.t.toFixed(2)})`, `p = ${fp(p.p)}, FDR q = ${p.q.toFixed(2)}`])}><rect x="${xx}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/><rect x="${xx+bw*0.15}" y="${yt}" width="${Math.max(1,bw*0.7)}" height="${h}" style="fill:${o.color(p)}" rx="${bw>8?2:0}"/></g>`;
+    if (o.labels.includes(p.k)) s += T(xx+bw/2, v>=0 ? yt-4 : yt+h+11, "PC"+p.k, {a:"middle", fs:10.5, w:1, c:col("--ink")}); });
+  for (const k of [1,10,20,30,40,50]) if (!narrow || k%20===0 || k===1) s += T(m.l+(k-0.5)*bw, H-6, k, {a:"middle", fs:10.5});
+  svg.innerHTML = s;
+}
+reg(document.querySelector("#scree svg"), (svg, W, H) => pcChart(svg, W, H, "var", {lo:0, hi:0.26, ticks:[0,0.1,0.2], fmt:t=>Math.round(t*100)+"%", labels:[1], color:()=>col("--slate")}));
+reg(document.querySelector("#pcinf svg"), (svg, W, H) => pcChart(svg, W, H, "t", {lo:-3.3, hi:3.3, ticks:[-2,0,2], dashed:[-1.96,1.96], fmt:t=>t, labels:[24,25,45],
+  color:p => p.q < 0.05 ? (p.t>0?col("--slate"):col("--red")) : (p.p < 0.05 ? col("--ink2") : col("--neutral"))}));
+}
+</script>
+</body>
+</html>
