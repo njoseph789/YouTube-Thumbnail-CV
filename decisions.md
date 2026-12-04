@@ -265,3 +265,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call; they know about it.
 - Consequences: The `pseudo_labels` table may expire with the others (not verified). Not mentioned again by default.
 - Files affected: none
+
+## D-103: Pause the train labelling and carry the progress files to another machine through git
+- Date: 2026-12-04
+- Status: Accepted
+- Context: Labelling was at about 10,300 of 13,137 train images when the user had to continue from a different location and machine.
+- Options considered: wait for the local run to finish; pause and move the state through git.
+- Decision: Stop the local job and commit labeled_dataset/manifest.csv, progress.tsv and raw_base_detections.csv (about 37 MB) to data/colab-labeling. Resume on the other machine with `label_dataset.py all`. Duplicate rows (from two jobs that ran at the same time) are left in for now and removed before `export`.
+- Rationale: The label stage resumes from progress.tsv; the files are well under GitHub's 100 MB limit.
+- Consequences: The other machine needs its own client_secret*.json and logins (git-ignored) and a Drive download of the train images. Up to 20 images done after the last flush may be redone.
+- Files affected: experiments/object_detection/labeled_dataset/{manifest.csv,progress.tsv,raw_base_detections.csv}, decisions.md
