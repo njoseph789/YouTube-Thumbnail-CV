@@ -227,7 +227,56 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Consequences: 346 raw boxes (183 epic, 163 ubereats), mean scores about 0.35 to 0.37, so both labels fire on ~90% of images at low confidence; next step is checking the annotated images and probably a higher threshold. Not evaluated against ground truth.
 - Files affected: experiments/object_detection/prompts.py, experiments/object_detection/README.md, experiments/object_detection/results/trial_8_logos_only/
 
-## D-099: Thumbnail entropy experiment - outcome metric and what is committed
+## D-099: Publish the train labels as soon as labelling finishes, without a manual spot check
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The labels are not hand-checked. Asked whether to publish to Drive and BigQuery right after labelling or wait for the user to check some annotated images first.
+- Options considered: publish as soon as labelling finishes; wait for a spot check.
+- Decision: Publish as soon as it finishes: `publish` (labelled train images into Drive "labelled training"), then `bigquery` (new table pseudo_labels). My reading of the user's "No, what you have is fine" (the wording was ambiguous; it is the plan already agreed in D-095 and D-097).
+- Rationale: User's call.
+- Consequences: Unchecked pseudo-labels go into the shared folder and table. The `pseudo_labels` table records model and pipeline, and the 100 hand-labelled images remain available for a later check.
+- Files affected: none
+
+## D-100: Finish the train labelling on a Colab GPU
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The local run labelled 2,660 of 13,137 train images (about 3.8 s/image on the Intel Arc B580), then every remaining image failed with OUT_OF_DEVICE_MEMORY at 17:57 (probably another GPU job running at the same time; not verified) and the script skipped through about 8,950 images in 1 to 2 minutes without recording them. The machine was then restarted.
+- Options considered: resume locally; resume on a Colab GPU.
+- Decision: Resume on Colab with `experiments/object_detection/label_dataset_colab.ipynb`, same code path, fp32, transformers pinned to 5.20.1 (local version). The saved state (manifest.csv, progress.tsv, raw_base_detections.csv) goes to a Drive folder so a disconnect only loses the last 20 images; the three files are copied back locally afterwards, and `export`, `publish` and `bigquery` run locally where the logins are. Changes: label_dataset.py uses Colab's login when running in Colab; the label stage now stops after 5 errors in a row instead of skipping on; run_baseline.py imports mlflow only in main().
+- Rationale: User's call; a T4 should be faster than the Arc GPU (not measured).
+- Consequences: Scores from CUDA may differ by tiny amounts from the XPU ones (GPU noise); labels near a threshold could differ. The local errors.txt contains the 8,954 out-of-memory entries and should be cleared. Not run yet.
+- Files affected: experiments/object_detection/label_dataset.py, run_baseline.py, label_dataset_colab.ipynb
+
+## D-101: Annotated preview copies in Drive, after the labelling, storing and splitting are done
+- Date: 2026-12-03
+- Status: Accepted
+- Context: `publish` copies the original, unmarked images into `labelled training` (boxes live in the BigQuery `pseudo_labels` table and the COCO json); nothing shows the boxes drawn on images for the team.
+- Options considered: preview images only locally; annotated copies in a separate Drive folder as well; annotated images in the training folder (rejected: training needs clean images).
+- Decision: Also put annotated copies (boxes, labels and scores drawn) in a separate Drive folder for people to browse, not in `labelled training`. Done only after the initial process (labelling the train split, publishing images, creating the BigQuery table, splitting) is finished. Folder name and which images (all train, or a sample) not decided yet.
+- Rationale: User's call.
+- Consequences: Needs a drawing step that reads the final trial 7 boxes (a preview script, not written yet) and a Drive write.
+- Files affected: none yet
+
+## D-102: Stop raising the BigQuery billing / Dec 25 table expiry
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The BigQuery console shows Sandbox mode and a Dec 25, 2026 expiry on the existing tables; I raised enabling billing or exporting several times.
+- Decision: Do not bring up billing or the table expiry again unless the user asks.
+- Rationale: User's call; they know about it.
+- Consequences: The `pseudo_labels` table may expire with the others (not verified). Not mentioned again by default.
+- Files affected: none
+
+## D-103: Pause the train labelling and carry the progress files to another machine through git
+- Date: 2026-12-04
+- Status: Accepted
+- Context: Labelling was at about 10,300 of 13,137 train images when the user had to continue from a different location and machine.
+- Options considered: wait for the local run to finish; pause and move the state through git.
+- Decision: Stop the local job and commit labeled_dataset/manifest.csv, progress.tsv and raw_base_detections.csv (about 37 MB) to data/colab-labeling. Resume on the other machine with `label_dataset.py all`. Duplicate rows (from two jobs that ran at the same time) are left in for now and removed before `export`.
+- Rationale: The label stage resumes from progress.tsv; the files are well under GitHub's 100 MB limit.
+- Consequences: The other machine needs its own client_secret*.json and logins (git-ignored) and a Drive download of the train images. Up to 20 images done after the last flush may be redone.
+- Files affected: experiments/object_detection/labeled_dataset/{manifest.csv,progress.tsv,raw_base_detections.csv}, decisions.md
+
+## D-104: Thumbnail entropy experiment - outcome metric and what is committed
 - Date: 2026-12-03
 - Status: Accepted
 - Context: New experiment on how thumbnail entropy relates to views relative to a channel baseline, plus PCA of the thumbnails (feature plan steps 2 and 4). Needed view counts and upload order per channel; these came from yt-dlp's public channel listings (no API key), fetched 2026-12-03.

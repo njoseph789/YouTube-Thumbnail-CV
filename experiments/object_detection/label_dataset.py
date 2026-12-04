@@ -76,11 +76,21 @@ MODEL = "base"
 FINAL_TRIAL = 7  # the trial whose post-processing is applied
 TIMEOUT = 60
 FLUSH_EVERY = 20  # images
+MAX_CONSECUTIVE_ERRORS = 5  # the label stage stops (it does not skip on) after this many failures in a row
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 
 
 # ----------------------------------------------------------------------------- Google access
 def get_credentials(write=False):
+    try:
+        import google.colab  # noqa: F401  only importable on Colab, also in a "!python" subprocess
+        on_colab = True
+    except ImportError:
+        on_colab = False
+    if on_colab:  # the notebook ran auth.authenticate_user(), which saves default credentials
+        import google.auth
+
+        return google.auth.default()[0]
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
 
@@ -222,7 +232,7 @@ def stage_label(out, images_dir, splits, limit):
     if new_file:
         w.writerow(DET_COLS)
     errors = open(out / "errors.txt", "a", encoding="utf-8")
-    t0, n_done = time.perf_counter(), 0
+    t0, n_done, streak = time.perf_counter(), 0, 0
     try:
         for r in tqdm(todo, desc="label"):
             path = images_dir / r.file
@@ -233,7 +243,13 @@ def stage_label(out, images_dir, splits, limit):
                                                BOX_THRESHOLD, TEXT_THRESHOLD, fp16=False)
             except Exception as e:  # missing or broken image: note it and carry on
                 errors.write(f"{r.image}\t{type(e).__name__}: {e}\n")
+                streak += 1
+                if streak >= MAX_CONSECUTIVE_ERRORS:  # e.g. GPU out of memory: do not burn through the dataset
+                    errors.flush()
+                    sys.exit(f"label: stopping after {streak} errors in a row (last: {type(e).__name__}: {e}). "
+                             "Fix the cause and rerun; finished images are kept.")
                 continue
+            streak = 0
             w.writerows(det_rows)
             f_prog.write(f"{r.image}\t{img.width}\t{img.height}\n")
             n_done += 1

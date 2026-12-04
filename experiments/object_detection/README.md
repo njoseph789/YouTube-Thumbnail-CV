@@ -188,3 +188,7 @@ newest 15% test), `download` (train thumbnails to `images/full_dataset/`, git-ig
 `bigquery` (load the new `pseudo_labels` table; `--dry-run`, `--replace`). Needs `client_secret*.json` in the repo folder; the logins are saved
 as `token_readonly.json` and `token_upload.json` (both git-ignored). Labelling takes about 3.7 s per image (about
 14 hours for the train split).
+
+Colab: `label_dataset_colab.ipynb` runs the `download` and `label` stages on a Colab GPU and keeps its progress in a
+Drive folder (see the notebook for the steps). The label stage stops after 5 errors in a row, for example when the
+GPU runs out of memory, instead of skipping through the dataset.
