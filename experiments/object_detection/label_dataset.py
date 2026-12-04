@@ -82,7 +82,12 @@ DRIVE = "https://www.googleapis.com/drive/v3/files"
 
 # ----------------------------------------------------------------------------- Google access
 def get_credentials(write=False):
-    if "google.colab" in sys.modules:  # Colab: the notebook ran auth.authenticate_user()
+    try:
+        import google.colab  # noqa: F401  only importable on Colab, also in a "!python" subprocess
+        on_colab = True
+    except ImportError:
+        on_colab = False
+    if on_colab:  # the notebook ran auth.authenticate_user(), which saves default credentials
         import google.auth
 
         return google.auth.default()[0]
