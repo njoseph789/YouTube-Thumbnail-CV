@@ -246,3 +246,22 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call; a T4 should be faster than the Arc GPU (not measured).
 - Consequences: Scores from CUDA may differ by tiny amounts from the XPU ones (GPU noise); labels near a threshold could differ. The local errors.txt contains the 8,954 out-of-memory entries and should be cleared. Not run yet.
 - Files affected: experiments/object_detection/label_dataset.py, run_baseline.py, label_dataset_colab.ipynb
+
+## D-101: Annotated preview copies in Drive, after the labelling, storing and splitting are done
+- Date: 2026-12-03
+- Status: Accepted
+- Context: `publish` copies the original, unmarked images into `labelled training` (boxes live in the BigQuery `pseudo_labels` table and the COCO json); nothing shows the boxes drawn on images for the team.
+- Options considered: preview images only locally; annotated copies in a separate Drive folder as well; annotated images in the training folder (rejected: training needs clean images).
+- Decision: Also put annotated copies (boxes, labels and scores drawn) in a separate Drive folder for people to browse, not in `labelled training`. Done only after the initial process (labelling the train split, publishing images, creating the BigQuery table, splitting) is finished. Folder name and which images (all train, or a sample) not decided yet.
+- Rationale: User's call.
+- Consequences: Needs a drawing step that reads the final trial 7 boxes (a preview script, not written yet) and a Drive write.
+- Files affected: none yet
+
+## D-102: Stop raising the BigQuery billing / Dec 25 table expiry
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The BigQuery console shows Sandbox mode and a Dec 25, 2026 expiry on the existing tables; I raised enabling billing or exporting several times.
+- Decision: Do not bring up billing or the table expiry again unless the user asks.
+- Rationale: User's call; they know about it.
+- Consequences: The `pseudo_labels` table may expire with the others (not verified). Not mentioned again by default.
+- Files affected: none
