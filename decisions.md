@@ -226,3 +226,23 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Smallest change, same outputs and MLflow layout as other trials, thresholds comparable.
 - Consequences: 346 raw boxes (183 epic, 163 ubereats), mean scores about 0.35 to 0.37, so both labels fire on ~90% of images at low confidence; next step is checking the annotated images and probably a higher threshold. Not evaluated against ground truth.
 - Files affected: experiments/object_detection/prompts.py, experiments/object_detection/README.md, experiments/object_detection/results/trial_8_logos_only/
+
+## D-099: Publish the train labels as soon as labelling finishes, without a manual spot check
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The labels are not hand-checked. Asked whether to publish to Drive and BigQuery right after labelling or wait for the user to check some annotated images first.
+- Options considered: publish as soon as labelling finishes; wait for a spot check.
+- Decision: Publish as soon as it finishes: `publish` (labelled train images into Drive "labelled training"), then `bigquery` (new table pseudo_labels). My reading of the user's "No, what you have is fine" (the wording was ambiguous; it is the plan already agreed in D-095 and D-097).
+- Rationale: User's call.
+- Consequences: Unchecked pseudo-labels go into the shared folder and table. The `pseudo_labels` table records model and pipeline, and the 100 hand-labelled images remain available for a later check.
+- Files affected: none
+
+## D-100: Finish the train labelling on a Colab GPU
+- Date: 2026-12-03
+- Status: Accepted
+- Context: The local run labelled 2,660 of 13,137 train images (about 3.8 s/image on the Intel Arc B580), then every remaining image failed with OUT_OF_DEVICE_MEMORY at 17:57 (probably another GPU job running at the same time; not verified) and the script skipped through about 8,950 images in 1 to 2 minutes without recording them. The machine was then restarted.
+- Options considered: resume locally; resume on a Colab GPU.
+- Decision: Resume on Colab with `experiments/object_detection/label_dataset_colab.ipynb`, same code path, fp32, transformers pinned to 5.20.1 (local version). The saved state (manifest.csv, progress.tsv, raw_base_detections.csv) goes to a Drive folder so a disconnect only loses the last 20 images; the three files are copied back locally afterwards, and `export`, `publish` and `bigquery` run locally where the logins are. Changes: label_dataset.py uses Colab's login when running in Colab; the label stage now stops after 5 errors in a row instead of skipping on; run_baseline.py imports mlflow only in main().
+- Rationale: User's call; a T4 should be faster than the Arc GPU (not measured).
+- Consequences: Scores from CUDA may differ by tiny amounts from the XPU ones (GPU noise); labels near a threshold could differ. The local errors.txt contains the 8,954 out-of-memory entries and should be cleared. Not run yet.
+- Files affected: experiments/object_detection/label_dataset.py, run_baseline.py, label_dataset_colab.ipynb

@@ -26,7 +26,6 @@ import sys
 import time
 from pathlib import Path
 
-import mlflow
 import torch
 from PIL import Image
 from tqdm import tqdm
@@ -35,7 +34,6 @@ from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from prompts import BOX_THRESHOLD, TEXT_THRESHOLD, TRIALS, keywords_for, prompts_for  # noqa: E402
-from tracking import setup_mlflow  # noqa: E402
 
 IMAGE_DIR = HERE.parents[1] / "images" / "labeled_subset"
 MODEL_IDS = {
@@ -171,6 +169,9 @@ def write_csv(path, header, rows):
 
 
 def main():
+    import mlflow  # only needed here, so label_dataset.py (and Colab) can import this file without it
+    from tracking import setup_mlflow
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", default=["tiny", "base"], choices=list(MODEL_IDS))
     ap.add_argument("--limit", type=int, default=None, help="only the first N images (smoke test)")
