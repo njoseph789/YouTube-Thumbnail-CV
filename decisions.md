@@ -285,3 +285,23 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Compares each video with its own channel at the time it was uploaded, so channel size, growth and video age drop out together.
 - Consequences: lift is in experiments/thumbnail_entropy/data/analysis_table.csv keyed by (channel, video_id), so other features can be tested against the same target. View counts are a snapshot; refetching moves the numbers. The input zip (15,815 thumbnails) may be only the first part of a split Drive download. Main result: the plainest 10% of a channel's thumbnails get 12.3% fewer views than the rest; above that, more entropy adds nothing; no pixel component survives FDR correction.
 - Files affected: experiments/thumbnail_entropy/, .gitignore
+
+## D-105: Deduplicate the train labelling outputs, keeping the first block per image
+- Date: 2026-12-07
+- Status: Accepted
+- Context: Train labelling is complete (13,137/13,137 images). Two concurrent jobs left duplicate rows in progress.tsv (16,797 rows) and raw_base_detections.csv (351,817 rows); D-103 deferred removal until before `export`.
+- Options considered: drop exact duplicate rows (would also drop legitimately identical boxes within one image); keep only the first contiguous block of rows per image.
+- Decision: Keep the first block per image in raw_base_detections.csv (-> 268,889 rows) and the first line per image in progress.tsv (-> 13,137 rows).
+- Rationale: Duplicates were whole repeated blocks per image (3,689 images appeared in more than one block); progress lines for the same image were identical.
+- Consequences: Original duplicated versions remain in git history (commit 678a943). No images lost; 3 train images have no detections.
+- Files affected: experiments/object_detection/labeled_dataset/{progress.tsv,raw_base_detections.csv}, decisions.md
+
+## D-106: Labelling pipeline finished; transfer learning on Grounding DINO base planned
+- Date: 2026-12-07
+- Status: Accepted
+- Context: Train labelling is complete. Export, publish and BigQuery load were run, and the next phase is transfer learning.
+- Options considered: keep all 100 label names vs drop or merge rare ones; YOLO-World vs Grounding DINO base as the model; run training locally vs a Colab notebook.
+- Decision: Export wrote coco/train.json (13,137 images, 100,566 boxes); 13,137 train images were copied to the Drive "labelled training" folder; 13,137 rows were loaded into youtube_thumbnails.pseudo_labels. Fine-tune Grounding DINO base, keep all 100 label names as they are, run it on Colab through a notebook that calls a script, and skip scoring for now. The freezing scheme is not yet chosen (Option 1, frozen backbone and text encoder, was proposed).
+- Rationale: The user chose to keep the label set and the Grounding DINO base model; the local PyTorch is the XPU build, so training needs a Colab GPU.
+- Consequences: Rare labels (some under 5 boxes) and near-duplicate names (arrow/red arrow, jersey/basketball jersey) stay in. No val/test labels, so no scoring yet. Claude cannot run Colab, so the user runs the notebook. coco/train.json was committed and pushed (f34040f).
+- Files affected: experiments/object_detection/labeled_dataset/coco/train.json, decisions.md
