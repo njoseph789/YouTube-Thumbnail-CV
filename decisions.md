@@ -285,3 +285,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Compares each video with its own channel at the time it was uploaded, so channel size, growth and video age drop out together.
 - Consequences: lift is in experiments/thumbnail_entropy/data/analysis_table.csv keyed by (channel, video_id), so other features can be tested against the same target. View counts are a snapshot; refetching moves the numbers. The input zip (15,815 thumbnails) may be only the first part of a split Drive download. Main result: the plainest 10% of a channel's thumbnails get 12.3% fewer views than the rest; above that, more entropy adds nothing; no pixel component survives FDR correction.
 - Files affected: experiments/thumbnail_entropy/, .gitignore
+
+## D-105: Deduplicate the train labelling outputs, keeping the first block per image
+- Date: 2026-12-07
+- Status: Accepted
+- Context: Train labelling is complete (13,137/13,137 images). Two concurrent jobs left duplicate rows in progress.tsv (16,797 rows) and raw_base_detections.csv (351,817 rows); D-103 deferred removal until before `export`.
+- Options considered: drop exact duplicate rows (would also drop legitimately identical boxes within one image); keep only the first contiguous block of rows per image.
+- Decision: Keep the first block per image in raw_base_detections.csv (-> 268,889 rows) and the first line per image in progress.tsv (-> 13,137 rows).
+- Rationale: Duplicates were whole repeated blocks per image (3,689 images appeared in more than one block); progress lines for the same image were identical.
+- Consequences: Original duplicated versions remain in git history (commit 678a943). No images lost; 3 train images have no detections.
+- Files affected: experiments/object_detection/labeled_dataset/{progress.tsv,raw_base_detections.csv}, decisions.md
