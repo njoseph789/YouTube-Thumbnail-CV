@@ -295,3 +295,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Duplicates were whole repeated blocks per image (3,689 images appeared in more than one block); progress lines for the same image were identical.
 - Consequences: Original duplicated versions remain in git history (commit 678a943). No images lost; 3 train images have no detections.
 - Files affected: experiments/object_detection/labeled_dataset/{progress.tsv,raw_base_detections.csv}, decisions.md
+
+## D-106: Labelling pipeline finished; transfer learning on Grounding DINO base planned
+- Date: 2026-12-07
+- Status: Accepted
+- Context: Train labelling is complete. Export, publish and BigQuery load were run, and the next phase is transfer learning.
+- Options considered: keep all 100 label names vs drop or merge rare ones; YOLO-World vs Grounding DINO base as the model; run training locally vs a Colab notebook.
+- Decision: Export wrote coco/train.json (13,137 images, 100,566 boxes); 13,137 train images were copied to the Drive "labelled training" folder; 13,137 rows were loaded into youtube_thumbnails.pseudo_labels. Fine-tune Grounding DINO base, keep all 100 label names as they are, run it on Colab through a notebook that calls a script, and skip scoring for now. The freezing scheme is not yet chosen (Option 1, frozen backbone and text encoder, was proposed).
+- Rationale: The user chose to keep the label set and the Grounding DINO base model; the local PyTorch is the XPU build, so training needs a Colab GPU.
+- Consequences: Rare labels (some under 5 boxes) and near-duplicate names (arrow/red arrow, jersey/basketball jersey) stay in. No val/test labels, so no scoring yet. Claude cannot run Colab, so the user runs the notebook. coco/train.json was committed and pushed (f34040f).
+- Files affected: experiments/object_detection/labeled_dataset/coco/train.json, decisions.md
