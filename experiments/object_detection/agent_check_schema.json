@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent check verdicts for one batch (D-112)",
+  "description": "One file per batch of 10 images. Every image in the batch appears once, and every numbered box of that image appears once in `boxes`. Labels must come from the final label list (checked against the batch file by the aggregation step, not here).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["batch", "images"],
+  "properties": {
+    "batch": {"type": "integer", "minimum": 1},
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["image", "boxes", "missed"],
+        "properties": {
+          "image": {"type": "string", "description": "file name, e.g. abc123.jpg"},
+          "boxes": {
+            "type": "array",
+            "description": "one entry per numbered box on the annotated image",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "verdict", "correct_label"],
+              "properties": {
+                "id": {"type": "integer", "minimum": 1, "description": "the number drawn on the box"},
+                "verdict": {
+                  "enum": ["right_object_right_label", "right_object_wrong_label", "wrong_object", "ignored"],
+                  "description": "ignored = duplicate of a box the agent kept (neither correct nor wrong)"
+                },
+                "correct_label": {
+                  "type": ["string", "null"],
+                  "description": "only for right_object_wrong_label: the right label from the list, or null if none fits; null for every other verdict"
+                }
+              }
+            }
+          },
+          "missed": {
+            "type": "array",
+            "description": "one label per visible object that has no box; repeat a label for several objects",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}
