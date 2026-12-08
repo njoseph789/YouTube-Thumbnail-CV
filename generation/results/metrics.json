@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "n_eval": 94,
+  "n_creators": 47,
+  "n_reference": 5500,
+  "faces_requested": 60
+ },
+ "results": {
+  "real (held-out)": {
+   "n": 94,
+   "KID_128x72": 0.0034543748514276017,
+   "KID_128x72_std": 0.001490141971151056,
+   "FID_128x72": 162.74143856068662,
+   "KID_full": 0.0050545553247685416,
+   "KID_full_std": 0.001944476774553968,
+   "FID_full": 186.9121416525143,
+   "CLIPScore": 26.828184127807617,
+   "diversity": 0.5927383303642273,
+   "memorization_max_cos": 0.6955296397209167,
+   "memorization_share_gt_0.95": 0.0,
+   "face_found_rate": 0.9,
+   "face_IoU": 0.8006561994552612,
+   "palette_dE": 0.0,
+   "too_plain_share": 0.10638297872340426
+  },
+  "SDXL champion": {
+   "n": 94,
+   "KID_128x72": 0.02175466166117734,
+   "KID_128x72_std": 0.002542995486755483,
+   "FID_128x72": 168.38302393366888,
+   "KID_full": 0.022563149188957885,
+   "KID_full_std": 0.003717878511002348,
+   "FID_full": 186.6386848846363,
+   "CLIPScore": 31.310834884643555,
+   "diversity": 0.6094435453414917,
+   "memorization_max_cos": 0.6060262322425842,
+   "memorization_share_gt_0.95": 0.0,
+   "face_found_rate": 0.7666666666666667,
+   "face_IoU": 0.23418167233467102,
+   "palette_dE": 20.015616298256155,
+   "too_plain_share": 0.010638297872340425
+  },
+  "cGAN challenger": {
+   "n": 94,
+   "KID_128x72": 0.1865754877817124,
+   "KID_128x72_std": 0.003802018339888876,
+   "FID_128x72": 284.32942324740566,
+   "CLIPScore": 21.47685432434082,
+   "diversity": 0.08877533674240112,
+   "memorization_max_cos": 0.6989633440971375,
+   "memorization_share_gt_0.95": 0.0,
+   "face_found_rate": 0.08333333333333333,
+   "face_IoU": 0.35188907384872437,
+   "palette_dE": 4.8938652944543914,
+   "too_plain_share": 0.010638297872340425
+  }
+ }
+}
