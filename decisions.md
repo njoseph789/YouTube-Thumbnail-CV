@@ -325,3 +325,33 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: User's call.
 - Consequences: The current defaults (lr 1e-5, 3 epochs, accum 16, frozen backbone and text encoder) are used as they are; the held-out loss stays in the script but only for monitoring.
 - Files affected: none
+
+## D-109: Check the fine-tuned detector with agents on every val and test image
+- Date: 2026-12-08
+- Status: Accepted
+- Context: Val and test (about 5,600 images) are too many to check by hand, and the 100 hand-labelled images are the only other check.
+- Options considered: agent review of a random sample (300 to 500 images); agent review of every image; 15 to 20 images per agent vs 10.
+- Decision: Every val and test image is judged by an agent, 10 images per agent (about 560 agents). The user is fine with the token usage (school enterprise account; billing not verified).
+- Rationale: The user wants full coverage. 10 per agent keeps each judgement careful and the boxes legible.
+- Consequences: Needs the fine-tuned model to finish training and a detector run on val and test first. Running that many agents needs the user's explicit go-ahead to use a workflow. The agent verdicts are an estimate, not ground truth.
+- Files affected: none yet
+
+## D-110: Inference script for the fine-tuned detector
+- Date: 2026-12-08
+- Status: Accepted
+- Context: D-109 needs the fine-tuned model run over val and test before the agent check.
+- Options considered: one script reusing the labelling code (run_baseline.detect_image) vs a separate script for the fine-tuned model.
+- Decision: New run_finetuned.py. It splits the 114 label names over two prompts (`label_chunks`), runs each image once per prompt, merges the detections, and applies per-label NMS at IoU 0.5 (`--nms`). It uses the labelling thresholds (prompts.BOX_THRESHOLD and TEXT_THRESHOLD) and the raw_base_detections.csv columns without `model` and `prompt_category`. It is resumable through a progress file.
+- Rationale: The fine-tuned model has no per-image keyword prompts; the labelling code is built around them. NMS is my addition because the labelling run's drop_inner_boxes step is not applied here.
+- Consequences: Smoke-tested locally on 3 images with a tiny test model only; not run on val or test. Needs the val and test images on the Colab machine (`label_dataset.py download --download-splits val test`).
+- Files affected: experiments/object_detection/run_finetuned.py
+
+## D-111: Separate Colab notebook for the val and test detection run
+- Date: 2026-12-08
+- Status: Accepted
+- Context: Asked whether to add the val and test cells to the training notebook.
+- Options considered: add cells to train_grounding_dino_colab.ipynb; a separate run_finetuned_colab.ipynb.
+- Decision: Separate notebook; the training notebook is left untouched.
+- Rationale: The user's training run uses that notebook and any edit still needs a manual rerun to take effect, so there is no benefit in changing it.
+- Consequences: Both notebooks use the same OUT_DIR; the new one reads OUT_DIR/final and writes OUT_DIR/detections/finetuned_detections.csv. Not run yet.
+- Files affected: experiments/object_detection/run_finetuned_colab.ipynb
