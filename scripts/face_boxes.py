@@ -278,25 +278,49 @@ def cmd_run(a):
     rel = lambda p: p.relative_to(root).as_posix()  # unique key: channel/file.jpg
 
     dfs, timing = {}, {}
+    restrict = {}
+    for spec in a.model_channels or []:  # "model=chan1,chan2"
+        m, _, chans = spec.partition("=")
+        restrict[m] = {c.strip() for c in chans.split(",") if c.strip()}
     for name in a.models:
         try:
             det = DETECTORS[name]()
         except Exception as e:
             print(f"[skip] {name}: {type(e).__name__}: {e}")
             continue
-        rows, t0 = [], time.time()
-        for p in tqdm(images, desc=name):
+        cols = ["image", "face_idx", "conf", "x", "y", "w", "h", "cx", "cy"]
+        csv_path, done_path = out / f"faces_{name}.csv", out / f"faces_{name}.done.txt"
+        rows, done, t0 = [], set(), time.time()
+        if a.resume and csv_path.exists() and done_path.exists():  # continue an interrupted run
+            rows = pd.read_csv(csv_path).to_dict("records")
+            done = set(done_path.read_text().split("\n"))
+            print(f"{name}: resuming, {len(done)} images already done")
+        todo = [p for p in images if rel(p) not in done]
+        if name in restrict:  # e.g. --model-channels "gdino=Domics,Casually Explained": run only on those channels
+            chan = lambda p: rel(p).split("/")[0] if "/" in rel(p) else p.stem.split("__")[0]
+            todo = [p for p in todo if chan(p) in restrict[name]]
+            print(f"{name}: restricted to {len(restrict[name])} channels, {len(todo)} images to do")
+        n_new = 0
+
+        def checkpoint():
+            pd.DataFrame(rows, columns=cols).to_csv(csv_path, index=False)
+            done_path.write_text("\n".join(sorted(done)))
+
+        for p in tqdm(todo, desc=name):
             img = cv2.imread(str(p))
-            if img is None:
-                continue
-            H, W = img.shape[:2]
-            try:
-                rows += to_rows(rel(p), det(img), W, H)
-            except Exception as e:
-                print(f"  {name} failed on {p.name}: {e}")
-        timing[name] = (time.time() - t0) / len(images)
-        dfs[name] = pd.DataFrame(rows, columns=["image", "face_idx", "conf", "x", "y", "w", "h", "cx", "cy"])
-        dfs[name].to_csv(out / f"faces_{name}.csv", index=False)
+            if img is not None:
+                H, W = img.shape[:2]
+                try:
+                    rows += to_rows(rel(p), det(img), W, H)
+                except Exception as e:
+                    print(f"  {name} failed on {p.name}: {e}")
+            done.add(rel(p))
+            n_new += 1
+            if a.checkpoint and n_new % a.checkpoint == 0:
+                checkpoint()
+        checkpoint()
+        timing[name] = (time.time() - t0) / max(1, n_new)
+        dfs[name] = pd.DataFrame(rows, columns=cols)
 
     truth = pd.read_csv(a.truth) if a.truth else None
     names = [rel(p) for p in images]
@@ -337,7 +361,7 @@ def cmd_final(a):
 
 # ------------------------------------------- ensemble + manual review -> truth
 ENS_THR = {"yolo": 0.5, "mtcnn": 0.9, "yunet": 0.7, "scrfd": 0.7,
-           "animeface": 0.5, "gdino": 0.35}  # last two are starting guesses; tune from image-level scores  # per-model cutoffs from comparison.csv
+           "animeface": 0.5, "gdino": 0.5}  # gdino 0.35 was too noisy (boxes in ~99% of images)  # per-model cutoffs from comparison.csv
 
 
 def load_models(out):
@@ -399,6 +423,9 @@ def cmd_ensemble(a):
     else:
         names = sorted(set().union(*[set(d.image) for d in dfs.values()]))
         print("WARNING: images.txt missing (re-run `run` to include no-face images in the sample).")
+    if a.uncertain:  # restrict to images flagged by `stats`
+        names = list(pd.read_csv(out / "uncertain_images.csv").image)
+        print(f"{len(names)} uncertain images to sample from")
     sample = spread(names, a.n)
     (out / "reviewed_images.txt").write_text("\n".join(sample))
     rev_dir = out / "review_imgs"
@@ -568,6 +595,12 @@ def cmd_realface(a):
     df["p_real"] = 1.0 if a.no_clip else (clip_real_scores(root, df) if len(df) else [])
     df["is_real"] = (df.p_real >= a.real_thr).astype(int)
     df["face_idx"] = df.groupby("image").cumcount()
+    # channel / video_id for joining with metadata (works for "channel__id.jpg" and "channel/id.jpg")
+    stem = df.image.map(lambda s: Path(s).stem)
+    parent = df.image.map(lambda s: Path(s).parent.name)
+    has_sep = stem.str.contains("__", regex=False)
+    df["channel"] = [s.split("__", 1)[0] if h else p for s, p, h in zip(stem, parent, has_sep)]
+    df["video_id"] = [s.split("__", 1)[1] if h else s for s, h in zip(stem, has_sep)]
     df.to_csv(out / "faces_final.csv", index=False)
     print(f"faces_final.csv: {len(df)} boxes, {df.image.nunique()} images, "
           f"{int(df.is_real.sum())} marked real at p_real>={a.real_thr}")
@@ -711,9 +744,45 @@ def cmd_heldout(a):
     print("Fill has_face / has_real_face (1/0) for every row; row order = tile numbers (#0 = first row).")
 
 
+def cmd_stats(a):
+    """Label-free summary for a large run: face rate by channel, detector agreement, uncertain images."""
+    out = Path(a.out)
+    dfs = load_models(out)
+    names = (out / "images.txt").read_text().split("\n")
+    chan = lambda n: Path(n).parent.name or Path(n).stem.split("__")[0]
+    rows = []
+    for n in names:
+        votes = [len(f[5]) for f in fuse(dfs, n)]
+        row = dict(image=n, channel=chan(n), n_faces=sum(v >= 2 for v in votes),
+                   n_lowvote=sum(v == 1 for v in votes), max_votes=max(votes, default=0))
+        for m, d in dfs.items():
+            row[f"any_{m}"] = int(any(b[4] >= ENS_THR.get(m, 0.5) for b in boxes_of(d, n)))
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    # uncertain = ensemble says no face but some detector fired, or the only support is exactly 2 votes
+    df["uncertain"] = (((df.n_faces == 0) & (df.n_lowvote > 0)) | (df.max_votes == 2)).astype(int)
+    df.to_csv(out / "image_stats.csv", index=False)
+    df[df.uncertain == 1].to_csv(out / "uncertain_images.csv", index=False)
+    by = df.groupby("channel").agg(images=("image", "count"), face_rate=("n_faces", lambda s: (s > 0).mean()),
+                                   faces_per_img=("n_faces", "mean"), uncertain=("uncertain", "mean")).round(3)
+    by.to_csv(out / "stats_by_channel.csv")
+    print(f"{len(df)} images | ensemble finds a face in {(df.n_faces > 0).mean():.1%} | "
+          f"uncertain: {df.uncertain.sum()} ({df.uncertain.mean():.1%})")
+    print(f"mean faces per image: {df.n_faces.mean():.2f}\n")
+    anyc = [c for c in df.columns if c.startswith("any_")]
+    print("pairwise agreement on 'has a face' (fraction of images where two detectors agree):")
+    print(pd.DataFrame([[round(float((df[x] == df[y]).mean()), 3) for y in anyc] for x in anyc],
+                       index=[c[4:] for c in anyc], columns=[c[4:] for c in anyc]).to_string())
+    print("\nchannels with the highest uncertainty (check these first):")
+    print(by.sort_values("uncertain", ascending=False).head(8).to_string())
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
+    st = sp.add_parser("stats")
+    st.add_argument("--out", default="face_results")
+    st.set_defaults(fn=cmd_stats)
     ho = sp.add_parser("heldout")
     ho.add_argument("--images", required=True, help="root folder of all thumbnails (channel subfolders)")
     ho.add_argument("--exclude", required=True, help="face_labels.csv of the already-used subset")
@@ -750,6 +819,7 @@ if __name__ == "__main__":
     e.add_argument("--images", required=True)
     e.add_argument("--out", default="face_results")
     e.add_argument("--n", type=int, default=40)
+    e.add_argument("--uncertain", action="store_true", help="sample only from uncertain_images.csv (run `stats` first)")
     e.set_defaults(fn=cmd_ensemble)
     t = sp.add_parser("truth")
     t.add_argument("--out", default="face_results")
@@ -760,11 +830,15 @@ if __name__ == "__main__":
     r = sp.add_parser("run")
     r.add_argument("--images", required=True)
     r.add_argument("--out", default="face_results")
-    r.add_argument("--models", nargs="+", default=["scrfd", "yunet", "yolo", "mtcnn"],
+    r.add_argument("--models", nargs="+", default=["scrfd", "yunet", "yolo", "mtcnn", "animeface", "gdino"],
                    choices=list(DETECTORS))
     r.add_argument("--truth")
     r.add_argument("--limit", type=int)
     r.add_argument("--list", help="CSV whose first column lists the images to use (e.g. face_labels.csv)")
+    r.add_argument("--resume", action="store_true", help="skip images already in faces_<model>.csv (needs .done.txt)")
+    r.add_argument("--model-channels", nargs="*", metavar="MODEL=CH1,CH2",
+                   help='restrict a model to some channels, e.g. "gdino=Domics,Casually Explained"')
+    r.add_argument("--checkpoint", type=int, default=200, help="save progress every N images (0 = only at the end)")
     r.set_defaults(fn=cmd_run)
     f = sp.add_parser("final")
     f.add_argument("--out", default="face_results")
