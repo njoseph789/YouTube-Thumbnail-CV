@@ -1,0 +1,130 @@
+{
+  "batch": 282,
+  "images": [
+    {
+      "image": "tUpD3AOd9LY.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["person"]
+    },
+    {
+      "image": "6n9WcQzBHHo.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "ignored", "correct_label": null},
+        {"id": 7, "verdict": "wrong_object", "correct_label": null},
+        {"id": 8, "verdict": "ignored", "correct_label": null},
+        {"id": 9, "verdict": "wrong_object", "correct_label": null},
+        {"id": 10, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 11, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 12, "verdict": "wrong_object", "correct_label": null},
+        {"id": 13, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "QlTf5X0MKbg.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null},
+        {"id": 5, "verdict": "wrong_object", "correct_label": null},
+        {"id": 6, "verdict": "wrong_object", "correct_label": null},
+        {"id": 7, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "bGH8UQeCVJY.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "wrong_object", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "ignored", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "ujX-StFvFdY.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": ["smartphone"]
+    },
+    {
+      "image": "508H_RbZj8c.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "PTxkYZnw2XQ.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "Z228xymQYho.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_wrong_label", "correct_label": "channel logo"},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["circuit board", "fire"]
+    },
+    {
+      "image": "OdW7vhYYSdM.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["power tool"]
+    },
+    {
+      "image": "sVzqEn_qyFM.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "ignored", "correct_label": null},
+        {"id": 4, "verdict": "right_object_wrong_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_wrong_label", "correct_label": null},
+        {"id": 6, "verdict": "ignored", "correct_label": null}
+      ],
+      "missed": []
+    }
+  ]
+}
