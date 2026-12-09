@@ -13,6 +13,7 @@ experiments/dataset_source/
 experiments/Test Images/
 experiments/*/results/
 !experiments/object_detection/results/
+!experiments/object_regression/results/
 /Thumbnail Images
 images/Thumbnail Images/
 generation/outputs/

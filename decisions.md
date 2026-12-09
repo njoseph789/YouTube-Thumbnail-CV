@@ -435,3 +435,33 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Flat tables mirror the CSVs and are simpler to query; the user will not be available to approve each step.
 - Consequences: Verdicts and detections join on video_id plus label and box position. A failed load can be retried with --replace, which touches only these two tables.
 - Files affected: experiments/object_detection/load_verdicts.py
+
+## D-120: Regression of views on objects, faces, emotion and overlay text
+- Date: 2026-12-09
+- Status: Accepted
+- Context: D-112 planned a regression on the fine-tuned detections. Nathan's val/test detections (D-115) are in; the agent-check verdicts are not yet.
+- Options considered: val/test fine-tuned detections only vs adding the train pseudo-labels; wait for the verdicts vs run now; per-feature OLS vs joint or predictive models.
+- Decision: Val/test only (3,804 images with an eligible D-104 lift, 47 channels). Run now on raw detections at score cutoffs 0.25, 0.35 and 0.5, and rerun on verified boxes when the verdicts land. One feature at a time, lift and feature demeaned within channel, SEs clustered by channel, BH FDR across features (D-104 setup). Features: presence of each label in at least 50 images, box counts, area of main labels, Nick's faces (is_real == 1) and emotion of the largest face, and OCR text features.
+- Rationale: The user's calls; the D-104 setup keeps results comparable to the entropy experiment.
+- Consequences: Only `car` survives FDR (−24% views, q = 0.04 at score ≥ 0.25; not FDR-significant at 0.35 or 0.5). Faces, emotion and text show nothing. See experiments/object_regression/REPORT.md. The branch merges main to get Nick's emotion files.
+- Files affected: experiments/object_regression/, .gitignore
+
+## D-121: Overlay text read with DINO boxes + Florence-2 OCR on the val/test images
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The user wanted text features: use DINO to find the overlay text, then OCR it.
+- Options considered: rerun DINO for text vs reuse the fine-tuned detector's `overlayed text` boxes.
+- Decision: Reuse the 6,701 `overlayed text` boxes from finetuned_detections.csv and read them with read_overlay_text.py (Florence-2 base, 3 beams) on the local GPU. Images are found by video id because local channel folder names differ from the manifest (e.g. TheActionLab vs The Action Lab); 26 boxes had no local image. Boxes with OCR confidence < 0.5 and number-run hallucinations on rulers ("1/2/3/.../130") are dropped.
+- Rationale: The fine-tuned detector already finds the text boxes; no second detection run needed.
+- Consequences: 6,675 boxes read in 9 minutes on an RTX 5070 Ti; 3,425 of 4,628 images have readable text. Outputs in experiments/object_regression/data/ocr/.
+- Files affected: experiments/object_regression/prep_ocr_input.py, experiments/text_reading/
+
+## D-122: Component-level check by out-of-sample prediction, and Eric's slides 10-12
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The per-feature tests (D-120) leave open whether the components as a whole predict views. A within-channel permutation test answered it, but on the slides "beats 66% of scrambles" did not explain itself to the user.
+- Options considered: permutation test (lift shuffled within channel, share of shuffled R² beaten); out-of-sample prediction against a channel-only baseline.
+- Decision: regress.py runs both for score ≥ 0.25 and writes results/components_s25.csv. The slides lead with prediction: 5-fold cross-validation over videos; the baseline guesses a video's channel mean lift, the model adds the component's within-channel OLS prediction; reported as the typical miss (10 ** mean absolute error, a factor on views) and the share of videos put on the right side of the channel baseline. The permutation result stays in REPORT.md and the speaker notes.
+- Rationale: "Off by ×1.70 without the thumbnail, ×1.72 with it" and "right 48% of the time, a coin flip gets 50%" need no statistics to read.
+- Consequences: Baseline ×1.70; objects, faces, text ×1.71; all 64 features ×1.72; right side 47-50%. Permutation: real fit beats 66% (objects), 11% (faces), <1% (text), 22% (all) of 2,000 shuffles. Deck slides 10-12 (method, components, car) are in the team deck, which is not kept in git.
+- Files affected: experiments/object_regression/regress.py, experiments/object_regression/results/components_s25.csv, experiments/object_regression/REPORT.md, experiments/object_regression/results_plots.ipynb
