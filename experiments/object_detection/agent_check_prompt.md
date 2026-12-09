@@ -14,12 +14,18 @@ label list, which is every label the detector can output.
    - **right object, wrong label** (name the correct label from the list, or none)
    - **wrong object** (background or nothing there)
 
-   Don't judge how tight the box is.
+   Don't judge how tight the box is. A box that contains the object is right however loose it is, even if it covers
+   much more than the object.
+
+   Cartoon characters, creatures and animals: a box is right if its label is either a specific label that fits
+   (`pokemon` on a Pokémon, `demon` on a demon) or a generic one that reasonably fits (`person` or `head` on a
+   humanoid character). It is wrong only if neither fits.
 3. If two boxes cover the same object, keep the one (or the label) you think is more accurate, and mark the other
+   **ignored**. If both labels are wrong, count one box as **right object, wrong label** and mark the other
    **ignored**.
 4. List every visible object whose label is in the list and that has no box, as **missed**. Don't list anything that
-   sits inside a `hand`, `head` or `overlayed text` box, such as fingers, hair or glasses. An object inside any other
-   box still counts as missed. Write one entry per missing object, with just its label, repeating the label if
+   sits inside a `hand`, `head`, `overlayed text` or `crowd of people` box, such as fingers, hair, glasses or the
+   individual people in a crowd. An object inside any other box still counts as missed. Write one entry per missing object, with just its label, repeating the label if
    several objects are missing (two unboxed people = `person`, `person`). No location. Skip tiny, blurry or
    ambiguous things.
 

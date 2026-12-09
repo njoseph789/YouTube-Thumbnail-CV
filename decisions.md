@@ -365,3 +365,83 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: The user wants to see how often the model finds the right object with the right label, the right object with the wrong label, and the wrong object, plus what it misses, measured against what it was trained to find. Rule-aware recall keeps misses from being inflated by parts the model was told not to box.
 - Consequences: Recall is an estimate: it only counts objects the agent noticed, so it reads high. Case 2 shows which labels get confused. The agent has to apply the drop rules consistently across about 560 agents, so the prompt must spell them out and the pilot should check this. Checked in the data: no dropped label is in the list; `green slime` was never dropped (46 training boxes); `circuit board`, `goku`, `lightning` and `toolbox` have no training boxes, so expect no correct detections for them. The relabel and logo-precedence rules key on original label names the fine-tuned model no longer outputs, so they would do nothing anyway. A 20-image pilot checks how consistently the agents see the images before the full run. The agent prompt is drafted in agent_check_prompt.md; the exact JSON schema, annotated-image script, flattening script and aggregation are not written yet.
 - Files affected: none yet
+
+## D-113: Keep the agent check; no mAP against hand labels or teacher-model comparison
+- Date: 2026-12-08
+- Status: Accepted
+- Context: The user asked whether there are standard alternatives to the agent check of val and test (D-109, D-112).
+- Options considered: agent review of every image; COCO mAP and per-label scores against hand-labelled ground truth (only a sample, needs labelling time, also measures box tightness); agreement with a stronger teacher model such as a bigger Grounding DINO or OWLv2 (automatic, but measures agreement with another model, and the labels already came from Grounding DINO).
+- Decision: Keep the agent check as planned.
+- Rationale: The user finds the agent method interesting; it covers every image and judges the right object and label, not just agreement with a model.
+- Consequences: No box-tightness metric (D-112 already leaves box quality out); the 100 hand-labelled images and evaluate.py stay available if a mAP number is wanted later.
+- Files affected: none
+
+## D-114: Fine-tuned detections: CSV on Colab, then loaded into BigQuery from the user's computer
+- Date: 2026-12-08
+- Status: Accepted
+- Context: The user asked to store the fine-tuned detections in a BigQuery table instead of only a CSV.
+- Options considered: write to BigQuery directly from Colab (the Colab login may be a personal Gmail without write access to youtube-scraper-512714, and resuming would need table queries); keep the CSV on Colab and load it locally with the account that already has access.
+- Decision: run_finetuned_colab.ipynb keeps writing finetuned_detections.csv; a loader run on the user's computer will create the BigQuery table afterwards (not written yet).
+- Rationale: Keeps the Colab run simple and resumable, keeps draw_numbered_boxes.py working from the CSV, and uses the login that already has BigQuery access.
+- Consequences: A small loader script (modelled on the `bigquery` stage of label_dataset.py) and a table name still need to be decided once the CSV exists.
+- Files affected: none yet
+
+## D-115: Fine-tuned detections loaded into BigQuery
+- Date: 2026-12-09
+- Status: Accepted
+- Context: D-114 chose to load finetuned_detections.csv into BigQuery from the user's computer. The run on Colab (L4) covered all 5,631 val and test images in 43 minutes.
+- Options considered: one row per image with a repeated `boxes` record (same layout as `pseudo_labels`); one row per box.
+- Decision: Table youtube_thumbnails.finetuned_detections, one row per val and test image with `boxes` as a repeated record (label, category_id, score, x, y, width, height, area), loaded with load_finetuned_detections.py. 5,631 rows, 52,027 boxes. 6 images with no detections have an empty `boxes` list and null width and height. Label names and category ids come from coco/train.json.
+- Rationale: Same layout as pseudo_labels so the two tables join on video_id.
+- Consequences: finetuned_detections.csv stays in labeled_dataset/ (the agent-check scripts read it). The table refuses to be overwritten unless --replace is passed. Mean 9.2 boxes per image vs about 7.7 in train; not yet judged for quality (agent check pending).
+- Files affected: experiments/object_detection/load_finetuned_detections.py, experiments/object_detection/labeled_dataset/finetuned_detections.csv, decisions.md
+
+## D-116: Number tags in the annotated images no longer overlap
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The 20-image pilot (D-112) showed that in crowded images the number tags covered each other (up to 31 boxes in one image), so the agents could not find some boxes and guessed their verdicts, which would inflate precision on exactly the busiest images.
+- Options considered: leave the tags at the box's top-left corner and tell the agents to expect hidden ones; place each tag in a free spot.
+- Decision: draw_numbered_boxes.py now places every tag ("n label score") in a free spot at a box corner or along its edges, highest score first; if none is free, the tag is shortened to just the number (the batch file lists each box's label and score as text), and as a last resort the least overlapping spot is used. All 5,631 images were redrawn; 19 still have overlapping tags. The batches were remade with the same seed, so batch contents and box numbers are unchanged.
+- Rationale: Every box should be findable so the verdicts are not guesses.
+- Consequences: The two pilot verdict files (batches 1 and 2) were judged on the old, overlapping images and should be redone. The other rule gaps the pilot agents reported (duplicates, crowd members as missed, cartoon characters, oversized boxes) are not fixed yet.
+- Files affected: experiments/object_detection/draw_numbered_boxes.py (agent_check/ is generated)
+
+## D-117: Rules for the four gaps the pilot agents found
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The 20-image pilot (D-112) left four rules unclear, and the agents guessed differently.
+- Options considered: duplicates with both labels wrong (one right_object_wrong_label and the other ignored, vs both wrong); people inside a `crowd of people` box (each a missed `person` vs covered by the crowd box); cartoon characters and creatures (accept a specific or a generic label vs only the specific one); boxes much larger than their object (right if it contains the object vs wrong object when the object is under about a fifth of the box).
+- Decision: (1) Two boxes on one object with both labels wrong: one counts as right_object_wrong_label, the other is ignored. (2) People inside a `crowd of people` box are not counted as missed; the crowd box covers them like `hand`, `head` and `overlayed text` cover their parts. (3) Cartoon characters, creatures and animals: a box is right if its label is a specific label that fits or a generic one that reasonably fits (`person` or `head` on a humanoid character); wrong only if neither fits. (4) A box that contains the object is right however loose it is.
+- Rationale: The user's calls. They keep the rules consistent across about 560 agents and follow D-112's choice not to judge box tightness.
+- Consequences: agent_check_prompt.md is updated. Recall can read higher because crowd members are not counted. Oversized boxes count as correct, so precision does not reflect box quality. Still unwritten: whether a missed `head` also covers its hair (the prompt exempts hair inside a head box but not a person with no head box). The pilot verdicts from batches 1 and 2 predate these rules and the new tags (D-116) and should be redone.
+- Files affected: experiments/object_detection/agent_check_prompt.md, decisions.md
+
+## D-118: Load the agent-check verdicts into BigQuery after the full run
+- Date: 2026-12-09
+- Status: Accepted
+- Context: D-112 planned CSV tables only (verdict_boxes.csv, verdict_missed.csv) for the later regression. The user asked whether the verdicts go to BigQuery.
+- Options considered: CSV only; also load the flattened verdicts into BigQuery next to finetuned_detections.
+- Decision: After the full agent check (workflow wf_04495ab2-cbb, batches 3 to 564; batches 1 and 2 from the pilot) is done and any bad batches are rerun, flatten the verdicts and load them into BigQuery from the user's computer, as in D-114/D-115. Table layout and names are not decided yet.
+- Rationale: The user's call; keeps the verdicts joinable with finetuned_detections.
+- Consequences: A loader script and table names are still to be written, once the run is finished. The CSVs stay the source for the aggregation.
+- Files affected: none yet
+
+## D-119: Layout of the verdict tables and the automated finish of the agent check
+- Date: 2026-12-09
+- Status: Accepted
+- Context: D-118 left the table layout open, and the user will be asleep when the full agent check (workflow wf_04495ab2-cbb) finishes, so the steps after it must run without them.
+- Options considered: two flat tables (one row per box, one per missed object); one nested table per image; adding `box_id` to finetuned_detections so verdicts join to it exactly (rejected: it means redoing a filled table).
+- Decision: Two flat tables, `youtube_thumbnails.finetuned_verdict_boxes` (video_id, file_name, split, batch, box_id, label, score, x1, y1, x2, y2, verdict, correct_label) and `youtube_thumbnails.finetuned_verdict_missed` (video_id, file_name, split, batch, label), loaded by load_verdicts.py. They repeat the box's label, score and position because finetuned_detections has no box_id to join on. Automated finish, approved by the user: when the workflow ends, run flatten_verdicts.py; rerun the bad batches through the workflow (args.batches), at most 2 rounds; if more than 2% of the 562 batches are still bad, stop without loading and leave a note; otherwise run aggregate_verdicts.py and load_verdicts.py. The loader refuses to overwrite existing tables. Nothing is committed or pushed automatically.
+- Rationale: Flat tables mirror the CSVs and are simpler to query; the user will not be available to approve each step.
+- Consequences: Verdicts and detections join on video_id plus label and box position. A failed load can be retried with --replace, which touches only these two tables.
+- Files affected: experiments/object_detection/load_verdicts.py
+
+## D-120: Stop the full agent check at 533 of 564 batches and load what exists
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The user hit their usage limit while the full agent-check workflow (wf_04495ab2-cbb) ran and then told it to stop. 533 of 564 batches had verdict files; 31 (all unjudged, none malformed) were missing.
+- Options considered: resume and finish the 31 batches; stop and use the current results.
+- Decision: Stop. Flatten and aggregate the 533 batches and load them into BigQuery as `youtube_thumbnails.finetuned_verdict_boxes` (49,177 rows, including 2,579 duplicates marked `ignored`) and `finetuned_verdict_missed` (5,011 rows). Commit the verdict JSON files and the summary CSVs, not agent_check/annotated/ (1.3 GB, regenerable with draw_numbered_boxes.py) or agent_check/batches/ (regenerable, local absolute paths).
+- Rationale: The user's call; the results cover 5,324 of 5,631 images (94.5%).
+- Consequences: Precision 0.809 and recall 0.883 on 46,598 boxes (non-ignored) over 5,324 images (test 0.803/0.881, val 0.816/0.885). Recall is an upper bound (only objects the agents noticed). The two tables lack the 307 images of the missing batches; to finish, rerun the workflow (it resumes from cache) and load again with `load_verdicts.py --replace`.
+- Files affected: experiments/object_detection/agent_check/ (verdicts, CSVs), decisions.md

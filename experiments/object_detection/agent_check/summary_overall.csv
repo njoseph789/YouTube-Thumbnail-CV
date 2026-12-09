@@ -1,0 +1,4 @@
+split,images,boxes,right_label,wrong_label,wrong_object,missed,precision,recall
+all,5324,46598,37718,1242,7638,5011,0.8094,0.8827
+test,2654,23119,18569,579,3971,2512,0.8032,0.8808
+val,2670,23479,19149,663,3667,2499,0.8156,0.8846
