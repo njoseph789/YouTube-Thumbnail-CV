@@ -365,3 +365,33 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: The user wants to see how often the model finds the right object with the right label, the right object with the wrong label, and the wrong object, plus what it misses, measured against what it was trained to find. Rule-aware recall keeps misses from being inflated by parts the model was told not to box.
 - Consequences: Recall is an estimate: it only counts objects the agent noticed, so it reads high. Case 2 shows which labels get confused. The agent has to apply the drop rules consistently across about 560 agents, so the prompt must spell them out and the pilot should check this. Checked in the data: no dropped label is in the list; `green slime` was never dropped (46 training boxes); `circuit board`, `goku`, `lightning` and `toolbox` have no training boxes, so expect no correct detections for them. The relabel and logo-precedence rules key on original label names the fine-tuned model no longer outputs, so they would do nothing anyway. A 20-image pilot checks how consistently the agents see the images before the full run. The agent prompt is drafted in agent_check_prompt.md; the exact JSON schema, annotated-image script, flattening script and aggregation are not written yet.
 - Files affected: none yet
+
+## D-113: Keep the agent check; no mAP against hand labels or teacher-model comparison
+- Date: 2026-12-08
+- Status: Accepted
+- Context: The user asked whether there are standard alternatives to the agent check of val and test (D-109, D-112).
+- Options considered: agent review of every image; COCO mAP and per-label scores against hand-labelled ground truth (only a sample, needs labelling time, also measures box tightness); agreement with a stronger teacher model such as a bigger Grounding DINO or OWLv2 (automatic, but measures agreement with another model, and the labels already came from Grounding DINO).
+- Decision: Keep the agent check as planned.
+- Rationale: The user finds the agent method interesting; it covers every image and judges the right object and label, not just agreement with a model.
+- Consequences: No box-tightness metric (D-112 already leaves box quality out); the 100 hand-labelled images and evaluate.py stay available if a mAP number is wanted later.
+- Files affected: none
+
+## D-114: Fine-tuned detections: CSV on Colab, then loaded into BigQuery from the user's computer
+- Date: 2026-12-08
+- Status: Accepted
+- Context: The user asked to store the fine-tuned detections in a BigQuery table instead of only a CSV.
+- Options considered: write to BigQuery directly from Colab (the Colab login may be a personal Gmail without write access to youtube-scraper-512714, and resuming would need table queries); keep the CSV on Colab and load it locally with the account that already has access.
+- Decision: run_finetuned_colab.ipynb keeps writing finetuned_detections.csv; a loader run on the user's computer will create the BigQuery table afterwards (not written yet).
+- Rationale: Keeps the Colab run simple and resumable, keeps draw_numbered_boxes.py working from the CSV, and uses the login that already has BigQuery access.
+- Consequences: A small loader script (modelled on the `bigquery` stage of label_dataset.py) and a table name still need to be decided once the CSV exists.
+- Files affected: none yet
+
+## D-115: Fine-tuned detections loaded into BigQuery
+- Date: 2026-12-09
+- Status: Accepted
+- Context: D-114 chose to load finetuned_detections.csv into BigQuery from the user's computer. The run on Colab (L4) covered all 5,631 val and test images in 43 minutes.
+- Options considered: one row per image with a repeated `boxes` record (same layout as `pseudo_labels`); one row per box.
+- Decision: Table youtube_thumbnails.finetuned_detections, one row per val and test image with `boxes` as a repeated record (label, category_id, score, x, y, width, height, area), loaded with load_finetuned_detections.py. 5,631 rows, 52,027 boxes. 6 images with no detections have an empty `boxes` list and null width and height. Label names and category ids come from coco/train.json.
+- Rationale: Same layout as pseudo_labels so the two tables join on video_id.
+- Consequences: finetuned_detections.csv stays in labeled_dataset/ (the agent-check scripts read it). The table refuses to be overwritten unless --replace is passed. Mean 9.2 boxes per image vs about 7.7 in train; not yet judged for quality (agent check pending).
+- Files affected: experiments/object_detection/load_finetuned_detections.py, experiments/object_detection/labeled_dataset/finetuned_detections.csv, decisions.md
