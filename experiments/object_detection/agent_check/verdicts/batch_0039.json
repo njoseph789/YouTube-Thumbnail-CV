@@ -1,0 +1,147 @@
+{
+  "batch": 39,
+  "images": [
+    {
+      "image": "-NzfTE8RI4w.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "Ujs96JNEpKI.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "wrong_object", "correct_label": null},
+        {"id": 6, "verdict": "wrong_object", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 9, "verdict": "ignored", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "dmSuk_0Agg4.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "wrong_object", "correct_label": null},
+        {"id": 2, "verdict": "wrong_object", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": ["drawn monster", "lightning", "mountain"]
+    },
+    {
+      "image": "dCXu8Ju_fdY.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "ignored", "correct_label": null},
+        {"id": 9, "verdict": "right_object_wrong_label", "correct_label": "baseball cap"}
+      ],
+      "missed": ["machine arm"]
+    },
+    {
+      "image": "AJ_h4ovrJV0.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "ERf4joPMDTU.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 9, "verdict": "wrong_object", "correct_label": null},
+        {"id": 10, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 11, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": ["headphones"]
+    },
+    {
+      "image": "EBgxa8OzjB8.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "ignored", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "qZydcgde1Ms.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 9, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 10, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 11, "verdict": "wrong_object", "correct_label": null},
+        {"id": 12, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 13, "verdict": "ignored", "correct_label": null},
+        {"id": 14, "verdict": "wrong_object", "correct_label": null},
+        {"id": 15, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 16, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 17, "verdict": "wrong_object", "correct_label": null},
+        {"id": 18, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 19, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "b6bD5YMEJ34.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null},
+        {"id": 5, "verdict": "wrong_object", "correct_label": null},
+        {"id": 6, "verdict": "ignored", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 9, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 10, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": ["pokemon", "sword"]
+    },
+    {
+      "image": "udQ_XUJt34M.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "wrong_object", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "batch": 104,
+  "images": [
+    {
+      "image": "mhXJt7JEMrc.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "ignored", "correct_label": null},
+        {"id": 8, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": ["head"]
+    },
+    {
+      "image": "KH1HqBaPZzg.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "wrong_object", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["flames", "flames"]
+    },
+    {
+      "image": "o8sj7uxLg88.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "ignored", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "iarVef8tFiw.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "wrong_object", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null}
+      ],
+      "missed": ["machine arm"]
+    },
+    {
+      "image": "LqetZP7QTN8.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "bFpSVwDVhk8.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 9, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["person"]
+    },
+    {
+      "image": "Cj6Jr7mFeKk.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 4, "verdict": "wrong_object", "correct_label": null},
+        {"id": 5, "verdict": "wrong_object", "correct_label": null},
+        {"id": 6, "verdict": "wrong_object", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["person", "goku", "head"]
+    },
+    {
+      "image": "8GweHSCn1gI.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "wrong_object", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 7, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 9, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 10, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 11, "verdict": "wrong_object", "correct_label": null},
+        {"id": 12, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 13, "verdict": "ignored", "correct_label": null},
+        {"id": 14, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 15, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["goku"]
+    },
+    {
+      "image": "1o8ktldjcog.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_wrong_label", "correct_label": "flames"},
+        {"id": 3, "verdict": "right_object_wrong_label", "correct_label": "bowl"},
+        {"id": 4, "verdict": "ignored", "correct_label": null},
+        {"id": 5, "verdict": "ignored", "correct_label": null}
+      ],
+      "missed": []
+    },
+    {
+      "image": "klVNb3k-5n0.jpg",
+      "boxes": [
+        {"id": 1, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 2, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 3, "verdict": "wrong_object", "correct_label": null},
+        {"id": 4, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 5, "verdict": "right_object_right_label", "correct_label": null},
+        {"id": 6, "verdict": "wrong_object", "correct_label": null},
+        {"id": 7, "verdict": "ignored", "correct_label": null},
+        {"id": 8, "verdict": "right_object_right_label", "correct_label": null}
+      ],
+      "missed": ["candy", "headband"]
+    }
+  ]
+}

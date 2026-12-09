@@ -435,3 +435,13 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: Flat tables mirror the CSVs and are simpler to query; the user will not be available to approve each step.
 - Consequences: Verdicts and detections join on video_id plus label and box position. A failed load can be retried with --replace, which touches only these two tables.
 - Files affected: experiments/object_detection/load_verdicts.py
+
+## D-120: Stop the full agent check at 533 of 564 batches and load what exists
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The user hit their usage limit while the full agent-check workflow (wf_04495ab2-cbb) ran and then told it to stop. 533 of 564 batches had verdict files; 31 (all unjudged, none malformed) were missing.
+- Options considered: resume and finish the 31 batches; stop and use the current results.
+- Decision: Stop. Flatten and aggregate the 533 batches and load them into BigQuery as `youtube_thumbnails.finetuned_verdict_boxes` (49,177 rows, including 2,579 duplicates marked `ignored`) and `finetuned_verdict_missed` (5,011 rows). Commit the verdict JSON files and the summary CSVs, not agent_check/annotated/ (1.3 GB, regenerable with draw_numbered_boxes.py) or agent_check/batches/ (regenerable, local absolute paths).
+- Rationale: The user's call; the results cover 5,324 of 5,631 images (94.5%).
+- Consequences: Precision 0.809 and recall 0.883 on 46,598 boxes (non-ignored) over 5,324 images (test 0.803/0.881, val 0.816/0.885). Recall is an upper bound (only objects the agents noticed). The two tables lack the 307 images of the missing batches; to finish, rerun the workflow (it resumes from cache) and load again with `load_verdicts.py --replace`.
+- Files affected: experiments/object_detection/agent_check/ (verdicts, CSVs), decisions.md
