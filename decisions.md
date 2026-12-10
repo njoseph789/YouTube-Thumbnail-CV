@@ -286,6 +286,7 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Consequences: lift is in experiments/thumbnail_entropy/data/analysis_table.csv keyed by (channel, video_id), so other features can be tested against the same target. View counts are a snapshot; refetching moves the numbers. The input zip (15,815 thumbnails) may be only the first part of a split Drive download. Main result: the plainest 10% of a channel's thumbnails get 12.3% fewer views than the rest; above that, more entropy adds nothing; no pixel component survives FDR correction.
 - Files affected: experiments/thumbnail_entropy/, .gitignore
 
+
 ## D-105: Deduplicate the train labelling outputs, keeping the first block per image
 - Date: 2026-12-07
 - Status: Accepted
@@ -436,7 +437,37 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Consequences: Verdicts and detections join on video_id plus label and box position. A failed load can be retried with --replace, which touches only these two tables.
 - Files affected: experiments/object_detection/load_verdicts.py
 
-## D-120: Stop the full agent check at 533 of 564 batches and load what exists
+## D-120: Regression of views on objects, faces, emotion and overlay text
+- Date: 2026-12-09
+- Status: Accepted
+- Context: D-112 planned a regression on the fine-tuned detections. Nathan's val/test detections (D-115) are in; the agent-check verdicts are not yet.
+- Options considered: val/test fine-tuned detections only vs adding the train pseudo-labels; wait for the verdicts vs run now; per-feature OLS vs joint or predictive models.
+- Decision: Val/test only (3,804 images with an eligible D-104 lift, 47 channels). Run now on raw detections at score cutoffs 0.25, 0.35 and 0.5, and rerun on verified boxes when the verdicts land. One feature at a time, lift and feature demeaned within channel, SEs clustered by channel, BH FDR across features (D-104 setup). Features: presence of each label in at least 50 images, box counts, area of main labels, Nick's faces (is_real == 1) and emotion of the largest face, and OCR text features.
+- Rationale: The user's calls; the D-104 setup keeps results comparable to the entropy experiment.
+- Consequences: Only `car` survives FDR (−24% views, q = 0.04 at score ≥ 0.25; not FDR-significant at 0.35 or 0.5). Faces, emotion and text show nothing. See experiments/object_regression/REPORT.md. The branch merges main to get Nick's emotion files.
+- Files affected: experiments/object_regression/, .gitignore
+
+## D-121: Overlay text read with DINO boxes + Florence-2 OCR on the val/test images
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The user wanted text features: use DINO to find the overlay text, then OCR it.
+- Options considered: rerun DINO for text vs reuse the fine-tuned detector's `overlayed text` boxes.
+- Decision: Reuse the 6,701 `overlayed text` boxes from finetuned_detections.csv and read them with read_overlay_text.py (Florence-2 base, 3 beams) on the local GPU. Images are found by video id because local channel folder names differ from the manifest (e.g. TheActionLab vs The Action Lab); 26 boxes had no local image. Boxes with OCR confidence < 0.5 and number-run hallucinations on rulers ("1/2/3/.../130") are dropped.
+- Rationale: The fine-tuned detector already finds the text boxes; no second detection run needed.
+- Consequences: 6,675 boxes read in 9 minutes on an RTX 5070 Ti; 3,425 of 4,628 images have readable text. Outputs in experiments/object_regression/data/ocr/.
+- Files affected: experiments/object_regression/prep_ocr_input.py, experiments/text_reading/
+
+## D-122: Component-level check by out-of-sample prediction, and Eric's slides 10-12
+- Date: 2026-12-09
+- Status: Accepted
+- Context: The per-feature tests (D-120) leave open whether the components as a whole predict views. A within-channel permutation test answered it, but on the slides "beats 66% of scrambles" did not explain itself to the user.
+- Options considered: permutation test (lift shuffled within channel, share of shuffled R² beaten); out-of-sample prediction against a channel-only baseline.
+- Decision: regress.py runs both for score ≥ 0.25 and writes results/components_s25.csv. The slides lead with prediction: 5-fold cross-validation over videos; the baseline guesses a video's channel mean lift, the model adds the component's within-channel OLS prediction; reported as the typical miss (10 ** mean absolute error, a factor on views) and the share of videos put on the right side of the channel baseline. The permutation result stays in REPORT.md and the speaker notes.
+- Rationale: "Off by ×1.70 without the thumbnail, ×1.72 with it" and "right 48% of the time, a coin flip gets 50%" need no statistics to read.
+- Consequences: Baseline ×1.70; objects, faces, text ×1.71; all 64 features ×1.72; right side 47-50%. Permutation: real fit beats 66% (objects), 11% (faces), <1% (text), 22% (all) of 2,000 shuffles. Deck slides 10-12 (method, components, car) are in "What makes a YouTube thumbnail work_.pptx".
+- Files affected: experiments/object_regression/regress.py, experiments/object_regression/results/components_s25.csv, experiments/object_regression/REPORT.md, experiments/object_regression/results_plots.ipynb, What makes a YouTube thumbnail work_.pptx
+
+## D-123: Stop the full agent check at 533 of 564 batches and load what exists
 - Date: 2026-12-09
 - Status: Accepted
 - Context: The user hit their usage limit while the full agent-check workflow (wf_04495ab2-cbb) ran and then told it to stop. 533 of 564 batches had verdict files; 31 (all unjudged, none malformed) were missing.
@@ -446,7 +477,7 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Consequences: Precision 0.809 and recall 0.883 on 46,598 boxes (non-ignored) over 5,324 images (test 0.803/0.881, val 0.816/0.885). Recall is an upper bound (only objects the agents noticed). The two tables lack the 307 images of the missing batches; to finish, rerun the workflow (it resumes from cache) and load again with `load_verdicts.py --replace`.
 - Files affected: experiments/object_detection/agent_check/ (verdicts, CSVs), decisions.md
 
-## D-121: Do not commit the agents' per-batch verdict JSON files
+## D-124: Do not commit the agents' per-batch verdict JSON files
 - Date: 2026-12-09
 - Status: Accepted
 - Context: Commit 5452672 (PR 24) included agent_check/verdicts/ (533 batch JSON files, 5.5 MB) next to the flattened CSVs.
@@ -456,12 +487,12 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Consequences: Future commits of the agent-check results leave agent_check/verdicts/ out. The 533 files already merged to main with PR 24 stay tracked there (removing them would be a 541-file commit the user did not want, so it was not done); changes to them, and the 31 newer files, are not committed. The folder stays on disk, so flatten_verdicts.py keeps working.
 - Files affected: none yet
 
-## D-122: Agent check finished; verdict tables reloaded with all 564 batches
+## D-125: Agent check finished; verdict tables reloaded with all 564 batches
 - Date: 2026-12-09
 - Status: Accepted
-- Context: After D-120 (stopped at 533 of 564 batches) the user asked to finish the last batches. The workflow was resumed from cache and judged the remaining 31; all 564 verdict files flattened with 0 bad batches.
+- Context: After D-123 (stopped at 533 of 564 batches) the user asked to finish the last batches. The workflow was resumed from cache and judged the remaining 31; all 564 verdict files flattened with 0 bad batches.
 - Options considered: keep the 533-batch tables; reload with the final results.
-- Decision: Reload finetuned_verdict_boxes (52,027 rows: every detected box, including 2,716 duplicates marked `ignored`) and finetuned_verdict_missed (5,270 rows) with `load_verdicts.py --replace`. Final result over 5,625 images and 49,311 non-ignored boxes: precision 0.810, recall 0.883 (test 0.803/0.882, val 0.816/0.885). Following D-121, no verdict JSON files are committed any more (those already on main stay); the flattened and summary CSVs are committed.
+- Decision: Reload finetuned_verdict_boxes (52,027 rows: every detected box, including 2,716 duplicates marked `ignored`) and finetuned_verdict_missed (5,270 rows) with `load_verdicts.py --replace`. Final result over 5,625 images and 49,311 non-ignored boxes: precision 0.810, recall 0.883 (test 0.803/0.882, val 0.816/0.885). Following D-124, no verdict JSON files are committed any more (those already on main stay); the flattened and summary CSVs are committed.
 - Rationale: The tables should hold the complete check; the user approved the reload and the removal.
-- Consequences: Supersedes the partial numbers in D-120 (0.809/0.883 on 533 batches). Recall is an upper bound (only objects the agents noticed). The 6 images with no detections have no box rows.
+- Consequences: Supersedes the partial numbers in D-123 (0.809/0.883 on 533 batches). Recall is an upper bound (only objects the agents noticed). The 6 images with no detections have no box rows.
 - Files affected: experiments/object_detection/agent_check/ CSVs, decisions.md

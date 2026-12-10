@@ -1,0 +1,61 @@
+crop_id,image,label,intensity,strain
+0,AM HOOPS/8GrzDpe0g7s.jpg,fear,low,0
+1,AM HOOPS/t2piKfI_OiU.jpg,happy,medium,0
+2,Almost Friday TV/diK5wZqPe3s.jpg,disgust,medium,0
+3,Almost Friday TV/mZnGZZMDPwk.jpg,neutral,low,0
+4,AlphaPhoenixChannel/j1llWnhX1-c.jpg,disgust,low,0
+5,AlphaPhoenixChannel/qiMR6yAFfyA.jpg,happy,low,0
+6,AppliedScience/ohBBiHoHph8.jpg,neutral,low,0
+7,Casually Explained/G2IWYXxO324.jpg,unclear,medium,1
+8,Casually Explained/NbEfcVIlpg4.jpg,neutral,medium,0
+9,DIYPerks/FhJ9Tx_eX9c.jpg,happy,low,0
+10,DIYPerks/sVc5szSrfIQ.jpg,happy,medium,0
+11,Degenerocity/YXW1XZEJqtg.jpg,neutral,low,0
+12,Degenerocity/ffUVhxC2LN4.jpg,happy,high,0
+13,Drew Gooden/BhiuVWaajaM.jpg,surprise,high,0
+14,Drew Gooden/vhuSnVFMDHk.jpg,neutral,low,0
+15,ElectroBOOM/MMzU66IHe-k.jpg,unclear,medium,0
+16,ElectroBOOM/h16HA4XjyD8.jpg,happy,medium,0
+17,EmpLemon/PYmi559SpWI.jpg,neutral,low,0
+18,Engineezy/9-iBA7778u8.jpg,surprise,medium,0
+19,Fireship/VkezQMb1DHw.jpg,surprise,high,0
+20,Good Work/jMJFTIW8ctU.jpg,unclear,medium,0
+21,Grayson Nekrutman/Obyzn-hvG88.jpg,happy,medium,0
+22,Grayson Nekrutman/e4__FCVMIe8.jpg,happy,low,0
+23,Ididathing/PCUyWtRlPoI.jpg,surprise,high,0
+24,Incognito Mode/Ytkmeq9yJd0.jpg,neutral,low,0
+25,Ironcane/EAtkffmtOBQ.jpg,sad,medium,0
+26,JxmyHighroller/Unx9Y_Wy5pI.jpg,unclear,high,1
+27,Kyle Tsuchiya/JTkWJmiTiNE.jpg,happy,medium,0
+28,Make With Miles/3mXvW_So_eI.jpg,neutral,low,0
+29,MarkRober/KRhofr57Na8.jpg,neutral,medium,0
+30,Matt Stonie/dVqdlngJbMg.jpg,fear,medium,0
+31,MichaelReeves/hkHCnZ5GrNc.jpg,disgust,medium,0
+32,Nanogenix/EmxQj1uFlj4.jpg,unclear,low,0
+33,NileRed/BqLH-nTZEOc.jpg,unclear,low,0
+34,PeterSripol/mhEwH6BORYs.jpg,neutral,medium,0
+35,PracticalEngineeringChannel/DdbmTl0rhGw.jpg,unclear,low,0
+36,Scamboli Reviews/V6YIWtLBMBE.jpg,fear,medium,0
+37,Sidetalk/Du8-7GQfG-g.jpg,unclear,low,0
+38,SmarterEveryDay/TCZ8MSg9FrI.jpg,unclear,low,0
+39,SteveMould/bpiMyojExpw.jpg,happy,medium,0
+40,Stuff Made Here/SjJulcvTA7Y.jpg,disgust,high,0
+41,Summoning Salt/iZT6JEOC3D8.jpg,neutral,low,0
+42,TheActionLab/ziUv_0Wdub8.jpg,unclear,low,0
+43,TheBackyardScientist/AWtr__HHjvE.jpg,happy,low,0
+44,TheBackyardScientist/AWtr__HHjvE.jpg,happy,low,0
+45,TheBackyardScientist/aXmtHo5bJ88.jpg,neutral,low,0
+46,Thinking Basketball/nZAxbiWA0tQ.jpg,happy,low,0
+47,Trash Taste/nGx-x0jrE2o.jpg,unclear,high,1
+48,Veritasium/u7KpH9_I2Dw.jpg,neutral,low,0
+49,Williamosman/9O551__3ppM.jpg,angry,medium,0
+50,Williamosman/oa5MRqrEdJI.jpg,unclear,low,0
+51,WolfeyVGC/Pf6dEqbGBxc.jpg,surprise,medium,0
+52,allenpan/zgBZtybpEuc.jpg,happy,low,0
+53,colinfurze/0dYMRj9whp4.jpg,surprise,high,1
+54,hacksmith/xqPU8hq24pI.jpg,neutral,low,0
+55,jamesbruton/Yo6d_vqwXgg.jpg,happy,medium,0
+56,simonegiertz/61FaYVGVY_I.jpg,neutral,low,0
+57,simonegiertz/BTJOS__ZH5M.jpg,happy,medium,0
+58,tomstantonengineering/tHNeLH3QYQQ.jpg,neutral,low,0
+59,whatslaps/rmQSgKH7a60.jpg,unclear,high,1
