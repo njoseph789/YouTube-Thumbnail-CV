@@ -13,6 +13,7 @@ experiments/dataset_source/
 experiments/Test Images/
 experiments/*/results/
 !experiments/object_detection/results/
+!experiments/object_regression/results/
 /Thumbnail Images
 images/Thumbnail Images/
 generation/outputs/
@@ -28,3 +29,8 @@ token_upload.json
 experiments/thumbnail_entropy/data/thumbs_64x36.npy
 experiments/thumbnail_entropy/data/*.log
 generation/cache/
+
+# agent check: regenerated or bulky (annotated images, input batches, per-batch verdicts; D-124)
+experiments/object_detection/agent_check/annotated/
+experiments/object_detection/agent_check/batches/
+experiments/object_detection/agent_check/verdicts/
