@@ -445,3 +445,23 @@ Note: the earlier log (D-042 to D-075) lived in the old OneDrive working tree an
 - Rationale: The user's call; the results cover 5,324 of 5,631 images (94.5%).
 - Consequences: Precision 0.809 and recall 0.883 on 46,598 boxes (non-ignored) over 5,324 images (test 0.803/0.881, val 0.816/0.885). Recall is an upper bound (only objects the agents noticed). The two tables lack the 307 images of the missing batches; to finish, rerun the workflow (it resumes from cache) and load again with `load_verdicts.py --replace`.
 - Files affected: experiments/object_detection/agent_check/ (verdicts, CSVs), decisions.md
+
+## D-121: Do not commit the agents' per-batch verdict JSON files
+- Date: 2026-12-09
+- Status: Accepted
+- Context: Commit 5452672 (PR 24) included agent_check/verdicts/ (533 batch JSON files, 5.5 MB) next to the flattened CSVs.
+- Options considered: keep committing the JSON files; commit only the flattened CSVs and summaries.
+- Decision: The per-batch verdict JSON files are not committed. verdict_boxes.csv, verdict_missed.csv, the summary CSVs and the BigQuery tables hold the same information.
+- Rationale: The user's call; the JSON files add 564 files to the repo and nothing the CSVs lack.
+- Consequences: Future commits of the agent-check results leave agent_check/verdicts/ out. The 533 files already merged to main with PR 24 stay tracked there (removing them would be a 541-file commit the user did not want, so it was not done); changes to them, and the 31 newer files, are not committed. The folder stays on disk, so flatten_verdicts.py keeps working.
+- Files affected: none yet
+
+## D-122: Agent check finished; verdict tables reloaded with all 564 batches
+- Date: 2026-12-09
+- Status: Accepted
+- Context: After D-120 (stopped at 533 of 564 batches) the user asked to finish the last batches. The workflow was resumed from cache and judged the remaining 31; all 564 verdict files flattened with 0 bad batches.
+- Options considered: keep the 533-batch tables; reload with the final results.
+- Decision: Reload finetuned_verdict_boxes (52,027 rows: every detected box, including 2,716 duplicates marked `ignored`) and finetuned_verdict_missed (5,270 rows) with `load_verdicts.py --replace`. Final result over 5,625 images and 49,311 non-ignored boxes: precision 0.810, recall 0.883 (test 0.803/0.882, val 0.816/0.885). Following D-121, no verdict JSON files are committed any more (those already on main stay); the flattened and summary CSVs are committed.
+- Rationale: The tables should hold the complete check; the user approved the reload and the removal.
+- Consequences: Supersedes the partial numbers in D-120 (0.809/0.883 on 533 batches). Recall is an upper bound (only objects the agents noticed). The 6 images with no detections have no box rows.
+- Files affected: experiments/object_detection/agent_check/ CSVs, decisions.md

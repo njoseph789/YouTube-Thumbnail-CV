@@ -28,3 +28,8 @@ token_upload.json
 experiments/thumbnail_entropy/data/thumbs_64x36.npy
 experiments/thumbnail_entropy/data/*.log
 generation/cache/
+
+# agent check: regenerated or bulky (annotated images, input batches, per-batch verdicts; D-121)
+experiments/object_detection/agent_check/annotated/
+experiments/object_detection/agent_check/batches/
+experiments/object_detection/agent_check/verdicts/
